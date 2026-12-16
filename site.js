@@ -61,9 +61,6 @@ if (anmal) {
 // Kontaktformuläret. Skiss: skickar inget än.
 const kontakt = document.querySelector('.kontakt form');
 kontakt?.addEventListener('submit', e => { e.preventDefault(); kontakt.querySelector('small').textContent = 'Tack! Vi hör av oss inom en arbetsdag.'; kontakt.reset(); });
-// Dagar kvar till kraven. Från och med den 1 januari 2027 står årtalet i html-koden kvar.
-const dagar = document.querySelector('.dagar'), kvar = Math.ceil((new Date(2027, 0, 1) - Date.now()) / 864e5);
-if (dagar && kvar > 0) { dagar.firstChild.textContent = kvar; dagar.lastChild.textContent = `${kvar === 1 ? 'dag' : 'dagar'} kvar till den 1 januari 2027`; }
 // Siffrorna rullar på plats som i en mätare: varje siffra är ett band 0–9 som glider upp, från höger till vänster, ett kort i taget. I årtalet rullar bara de två sista. De väntar tills raden har tonat in.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const rulla = new IntersectionObserver(alla => alla.filter(e => e.isIntersecting).forEach(({ target: t }) => {
