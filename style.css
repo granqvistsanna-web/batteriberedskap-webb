@@ -358,10 +358,10 @@ html:has(.meny[open]) { overflow: hidden; }
 
 /* Varumärken från Cebon. Loggorna är masker, så att de tar textens färg. */
 /* Ett rullande band: listan står två gånger i rad (kopian läggs till i site.js) och glider en lista åt vänster, sedan börjar den om. Kanterna tonar ut. */
-.loggor { padding-block: clamp(56px, 6vw, 88px); text-align: center; }
-.loggor p { margin-bottom: 28px; font: 500 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #292929B3; }
+.loggor { padding-block: clamp(80px, 8vw, 120px); text-align: center; }
+.loggor p { margin-bottom: clamp(36px, 3.5vw, 48px); font: 500 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #292929B3; }
 .loggband { display: flex; overflow: hidden; -webkit-mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); }
-.loggor ul { display: flex; flex: none; align-items: center; gap: clamp(40px, 4.5vw, 64px); padding-right: clamp(40px, 4.5vw, 64px); }
+.loggor ul { display: flex; flex: none; align-items: center; gap: clamp(56px, 6vw, 88px); padding-right: clamp(56px, 6vw, 88px); }
 .loggor:hover ul { animation-play-state: paused; }
 @media (prefers-reduced-motion: no-preference) {
   .loggor ul { animation: rulla 40s linear infinite; }
