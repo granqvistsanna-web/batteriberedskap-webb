@@ -48,6 +48,9 @@ h3 { font: 600 16px/1.5 var(--body); }
   /* Det som ligger under skärmkanten när sidan öppnas kommer fram när man rullar dit (skriptet sätter klasserna) */
   .vantar:not(.syns) { opacity: 0; }
   .vantar.syns { animation: upp .8s cubic-bezier(.2, .75, .15, 1) backwards; }
+  /* I artiklarna stör det läsningen: bara en kort, lätt toning, utan kö */
+  @keyframes lite { from { opacity: 0; translate: 0 6px; } }
+  .artikel > .vantar.syns { animation: lite .4s ease-out backwards; animation-delay: 0s !important; }
   @keyframes ljusna { from { filter: brightness(.35); } }
   .delad > img.vantar:not(.syns) { opacity: 1; filter: brightness(.35); }
   .delad > img.vantar.syns { animation: ljusna 1.4s ease-out backwards; }
@@ -288,7 +291,7 @@ html:has(.meny[open]) { overflow: hidden; }
 }
 
 /* Undersidor (Figma: PRIVATPERSON, FÖRETAG, MYNDIGHET/ORGANISATION): foto överst, en smal textspalt i mitten, brett foto, text bredvid foto, länkar till de andra sidorna */
-.sida { position: relative; isolation: isolate; display: flex; align-items: end; min-height: clamp(540px, 47vw, 800px); margin-top: calc(-1 * var(--topp)); padding-block: 160px clamp(64px, 9vw, 150px); color: var(--paper); }
+.sida { position: relative; isolation: isolate; display: flex; align-items: end; min-height: clamp(460px, 38vw, 640px); margin-top: calc(-1 * var(--topp)); padding-block: 160px clamp(56px, 7vw, 112px); color: var(--paper); }
 .sida::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(15deg, #04141CD9, #04141C00 65%), linear-gradient(#04141C99, #04141C00 30%); }
 .sida > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sida .in p { margin-bottom: 16px; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
@@ -354,9 +357,22 @@ html:has(.meny[open]) { overflow: hidden; }
 }
 
 /* Varumärken från Cebon. Loggorna är masker, så att de tar textens färg. */
-.loggor { padding-block: 96px; text-align: center; }
-.loggor p { margin-bottom: 40px; font: 500 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #292929B3; }
-.loggor ul { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px 48px; }
+/* Ett rullande band: listan står två gånger i rad (kopian läggs till i site.js) och glider en lista åt vänster, sedan börjar den om. Kanterna tonar ut. */
+.loggor { padding-block: clamp(56px, 6vw, 88px); text-align: center; }
+.loggor p { margin-bottom: 28px; font: 500 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #292929B3; }
+.loggband { display: flex; overflow: hidden; -webkit-mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); }
+.loggor ul { display: flex; flex: none; align-items: center; gap: clamp(40px, 4.5vw, 64px); padding-right: clamp(40px, 4.5vw, 64px); }
+.loggor:hover ul { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .loggor ul { animation: rulla 40s linear infinite; }
+  @keyframes rulla { to { translate: -100% 0; } }
+}
+/* Utan rörelse: en vanlig rad som bryts, utan kopian */
+@media (prefers-reduced-motion: reduce) {
+  .loggband { flex-wrap: wrap; justify-content: center; gap: 32px 48px; -webkit-mask: none; mask: none; }
+  .loggor ul { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; gap: 32px 48px; padding: 0; }
+  .loggor ul + ul { display: none; }
+}
 .logga { display: block; width: calc(var(--b) * .85px); height: calc(var(--h) * .85px); background: #292929CC; -webkit-mask: var(--l) center / contain no-repeat; mask: var(--l) center / contain no-repeat; }
 
 /* Nyheter och Kontakt: mörkblått band överst i stället för foto */
@@ -376,6 +392,13 @@ html:has(.meny[open]) { overflow: hidden; }
 .nyheter:has([value=foretag]:checked) .lista li:not([data-kat=foretag]),
 .nyheter:has([value=privat]:checked) .lista li:not([data-kat=privat]) { display: none; }
 .lista li { display: grid; grid-template-columns: 140px 1fr; gap: 8px 32px; padding-block: 32px; border-top: 1px solid var(--linje); }
+/* Hela raden är länken: rubrikens länk täcker raden, som blir vit vid hovring */
+.lista li { --ut: min(20px, var(--marginal)); position: relative; margin-inline: calc(-1 * var(--ut)); padding-inline: var(--ut); transition: background .2s; }
+.lista h2 a::after { content: ""; position: absolute; inset: 0; }
+.lista li:hover { background: #fff; }
+.lista li:hover h2 a { text-decoration: underline 2px; text-underline-offset: 4px; }
+.lista h2 a:focus-visible { outline: none; }
+.lista li:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
 .lista li:last-child { border-bottom: 1px solid var(--linje); }
 .lista time { padding-top: 4px; color: #292929A6; font-size: 14px; }
 .lista small { display: block; margin-bottom: 8px; color: #292929A6; font: 500 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
@@ -415,7 +438,6 @@ html:has(.meny[open]) { overflow: hidden; }
   .kontakt.huvud { padding-bottom: 48px; background: var(--ink); } /* staplat: hela formuläret på det mörka bandet */
 }
 @media (max-width: 820px) {
-  .loggor ul { justify-content: center; }
   .lista li { grid-template-columns: 1fr; }
   .vagar { grid-template-columns: 1fr; padding-top: 64px; }
 }
@@ -473,6 +495,8 @@ html:has(.meny[open]) { overflow: hidden; }
 .senaste h3 { font: 900 20px/1.1 var(--display); text-transform: uppercase; text-wrap: balance; }
 .senaste time { color: #292929A6; font-size: 14px; }
 .senaste p { color: #292929B3; font-size: 15px; }
+.senaste a:not(.btn) { transition: translate .25s cubic-bezier(.2, .75, .15, 1), box-shadow .25s; }
+.senaste a:not(.btn):hover { translate: 0 -4px; box-shadow: 0 12px 28px #2929291F; }
 .senaste a:hover h3 { text-decoration: underline 2px; text-underline-offset: 4px; }
 @media (max-width: 1180px) {
   .senaste ul { grid-template-columns: repeat(2, 1fr); }
