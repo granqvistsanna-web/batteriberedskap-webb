@@ -2,7 +2,7 @@ const topp = document.querySelector('.topp'), meny = topp.querySelector('.meny')
 // Esc stänger menyn på smala skärmar, och den ska inte ligga kvar öppen när fönstret blir brett
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && meny.open) { meny.open = false; meny.querySelector('summary').focus(); } });
 matchMedia('(min-width: 1181px)').addEventListener('change', () => { meny.open = false; });
-// Toppen göms på väg ner och visas på väg upp. Över herons himmel är den genomskinlig, efter den vit.
+// Toppen göms på väg ner och visas på väg upp. Över herons himmel är den genomskinlig, efter den beige som sidan.
 const hero = document.querySelector('.hero, .sida, .huvud');
 const farg = () => topp.classList.toggle('vit', scrollY > hero.offsetHeight - (parseFloat(getComputedStyle(hero, '::before').bottom) || 0) - 60);
 let forra = scrollY;
@@ -38,12 +38,32 @@ nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka .i
 // Exemplet i e-postfältet följer valet. Skiss: formuläret skickar inget än.
 const anmal = document.querySelector('.anmal form');
 if (anmal) {
-  anmal.addEventListener('change', e => { if (e.target.dataset.ex) anmal.epost.placeholder = e.target.dataset.ex; });
-  anmal.addEventListener('submit', e => { e.preventDefault(); anmal.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; anmal.reset(); });
+  const not = anmal.querySelector('small'), knapp = anmal.querySelector('.btn'), grund = not.textContent;
+  const visa = (text, falt) => { not.textContent = text; not.classList.toggle('fel', !!falt); falt?.focus(); };
+  anmal.noValidate = true; // egna felmeddelanden på svenska i stället för webbläsarens
+  anmal.addEventListener('input', e => { if (e.target.dataset.ex) anmal.epost.placeholder = e.target.dataset.ex; visa(grund); });
+  anmal.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!anmal.vem.value) return visa('Välj vem du är, så skickar vi rätt information.', anmal.vem[0]);
+    if (!anmal.epost.checkValidity()) return visa(`Skriv en e-postadress, till exempel ${anmal.epost.placeholder}.`, anmal.epost);
+    anmal.classList.add('skickar'); knapp.textContent = 'Skickar';
+    setTimeout(() => {
+      anmal.classList.remove('skickar'); knapp.textContent = 'Skicka'; anmal.hidden = true;
+      const tack = document.createElement('div');
+      tack.className = 'tack'; tack.tabIndex = -1;
+      tack.innerHTML = '<h3>Tack!</h3><p></p><button type="button">Ändra uppgifterna</button>';
+      tack.querySelector('p').textContent = `Vi hör av oss till ${anmal.epost.value}.`;
+      tack.querySelector('button').onclick = () => { tack.remove(); anmal.hidden = false; anmal.epost.focus(); };
+      anmal.after(tack); tack.focus({ preventScroll: true });
+    }, 900);
+  });
 }
 // Kontaktformuläret. Skiss: skickar inget än.
 const kontakt = document.querySelector('.kontakt form');
 kontakt?.addEventListener('submit', e => { e.preventDefault(); kontakt.querySelector('small').textContent = 'Tack! Vi hör av oss inom en arbetsdag.'; kontakt.reset(); });
+// Dagar kvar till kraven. Från och med den 1 januari 2027 står årtalet i html-koden kvar.
+const dagar = document.querySelector('.dagar'), kvar = Math.ceil((new Date(2027, 0, 1) - Date.now()) / 864e5);
+if (dagar && kvar > 0) { dagar.firstChild.textContent = kvar; dagar.lastChild.textContent = `${kvar === 1 ? 'dag' : 'dagar'} kvar till den 1 januari 2027`; }
 // Siffrorna rullar på plats som i en mätare: varje siffra är ett band 0–9 som glider upp, från höger till vänster, ett kort i taget. I årtalet rullar bara de två sista. De väntar tills raden har tonat in.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const rulla = new IntersectionObserver(alla => alla.filter(e => e.isIntersecting).forEach(({ target: t }) => {
