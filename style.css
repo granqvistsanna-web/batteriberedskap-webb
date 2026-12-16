@@ -431,20 +431,26 @@ html:has(.meny[open]) { overflow: hidden; }
 .kontakt .in > div > p:first-child { margin-bottom: 16px; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; opacity: 1; }
 .kontakt .in > div > p + h1 + p { margin-top: 24px; }
 .kontakt form { padding: clamp(28px, 3.4vw, 48px); border-radius: 20px; background: #fff; color: var(--svart); box-shadow: 0 30px 60px -30px #04141C66; }
-.kontakt form h2 { margin-bottom: 28px; font-size: 30px; }
-.kontakt label:not(.val) { display: block; margin-bottom: 18px; font-size: 13px; font-weight: 500; }
-.kontakt :is(input:not([type=radio]), textarea) { display: block; width: 100%; margin-top: 6px; padding: 14px 16px; border: 0; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--linje); color: inherit; font: 400 16px var(--body); }
-.kontakt textarea { min-height: 150px; resize: vertical; }
-.kontakt :is(input, textarea):focus { outline: 2px solid var(--svart); outline-offset: 1px; }
-.kontakt fieldset { margin: 4px 0 28px; padding: 0; border: 0; }
-.kontakt legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 500; }
-.kontakt fieldset div { display: flex; flex-wrap: wrap; gap: 8px; }
-.kontakt .val { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linje); font-size: 14px; cursor: pointer; }
+.kontakt form h2 { margin-bottom: 32px; font-size: clamp(26px, 2.2vw, 32px); }
+.kontakt label:not(.val), .kontakt legend { display: block; margin-bottom: 20px; padding: 0; font: 500 14px/1.4 var(--body); }
+.kontakt :is(input:not([type=radio]), textarea) { display: block; width: 100%; margin-top: 8px; padding: 14px 16px; border: 0; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--linje); color: inherit; font: 400 16px/1.5 var(--body); }
+.kontakt :is(input:not([type=radio]), textarea):hover { box-shadow: inset 0 0 0 1px #29292966; }
+.kontakt :is(input:not([type=radio]), textarea):focus { outline: none; background: #fff; box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 4px #0F3E511F; }
+.kontakt textarea { min-height: 160px; resize: vertical; }
+.kontakt fieldset { min-width: 0; margin: 4px 0 32px; padding: 0; border: 0; }
+.kontakt legend { margin-bottom: 8px; }
+/* Valen: fyra lika breda i en rad, två och två på telefon */
+.kontakt fieldset div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.kontakt .val { position: relative; display: flex; justify-content: center; align-items: center; min-height: 48px; padding: 0 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linje); font-size: 14px; cursor: pointer; }
 .kontakt .val input { position: absolute; opacity: 0; }
-.kontakt .val:has(:checked) { background: #FD92151A; box-shadow: inset 0 0 0 2px var(--orange); }
-.kontakt .val:has(:focus-visible) { outline: 2px solid var(--svart); outline-offset: 3px; }
-.kontakt .btn { border: 0; cursor: pointer; }
+.kontakt .val:hover { background: var(--paper); box-shadow: inset 0 0 0 1px #29292966; }
+.kontakt .val:has(:checked) { background: #FD92151A; box-shadow: inset 0 0 0 2px var(--orange); font-weight: 500; }
+.kontakt .val:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.kontakt .btn { min-height: 52px; padding-inline: 36px; border: 0; cursor: pointer; }
 .kontakt form small { display: block; margin-top: 14px; color: #292929A6; font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) {
+  .kontakt :is(input:not([type=radio]), textarea, .val) { transition: background .15s, box-shadow .15s; }
+}
 /* Vägarna vidare: samma kort med foto som på Aktuellt (.lista), tre i bredd */
 .vagar { padding-block: 120px var(--luft); }
 .vagar .lista { grid-template-columns: repeat(3, 1fr); }
@@ -467,6 +473,13 @@ html:has(.meny[open]) { overflow: hidden; }
 }
 @media (max-width: 600px) {
   .lista { grid-template-columns: 1fr; }
+  .kontakt .in { gap: 40px; }
+  .kontakt .in > div > p + h1 + p { margin-top: 20px; font-size: 17px; }
+  .kontakt form { padding: 28px 22px 24px; border-radius: 16px; }
+  .kontakt form h2 { margin-bottom: 24px; }
+  .kontakt fieldset div { grid-template-columns: 1fr 1fr; }
+  .kontakt .btn { justify-content: center; width: 100%; }
+  .kontakt form small { text-align: center; }
 }
 
 /* E-postuppmaningen på undersidorna: ett mörkblått kort med ett erbjudande till just den målgruppen */
