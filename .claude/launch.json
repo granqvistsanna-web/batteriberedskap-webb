@@ -40,6 +40,66 @@
         "import os,http.server as h;os.chdir('/private/tmp/claude-501/s/202507439723/scratchpad/webb');h.test(HandlerClass=h.SimpleHTTPRequestHandler,port=8126)"
       ],
       "port": 8126
+    },
+    {
+      "name": "webb-mobil",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-c",
+        "import os,http.server as h;os.chdir('/private/tmp/claude-501/s/516680456917/scratchpad/webb');h.test(HandlerClass=h.SimpleHTTPRequestHandler,port=8127)"
+      ],
+      "port": 8127
+    },
+    {
+      "name": "webb-artiklar",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-c",
+        "import os,http.server as h;os.chdir('/private/tmp/claude-501/s/359675221320/scratchpad/webb');h.test(HandlerClass=h.SimpleHTTPRequestHandler,port=8128)"
+      ],
+      "port": 8128
+    },
+    {
+      "name": "webb-puffar",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-c",
+        "import os,http.server as h;os.chdir('/private/tmp/claude-501/s/919329146367/scratchpad/webb');h.test(HandlerClass=h.SimpleHTTPRequestHandler,port=8129)"
+      ],
+      "port": 8129
+    },
+    {
+      "name": "webb-loggor",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-c",
+        "import os,http.server as h;os.chdir('/private/tmp/claude-501/s/303077981596/scratchpad/webb');h.test(HandlerClass=h.SimpleHTTPRequestHandler,port=8191)"
+      ],
+      "port": 8191
+    },
+    {
+      "name": "webb-appear",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-c",
+        "import os,http.server as h;os.chdir('/private/tmp/claude-501/s/800190414092/scratchpad/webb');h.test(HandlerClass=h.SimpleHTTPRequestHandler,port=8140)"
+      ],
+      "port": 8140
+    },
+    {
+      "name": "webb-telefon",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-c",
+        "import os,http.server as h;os.chdir('/private/tmp/claude-501/s/182736812459/scratchpad/webb');h.test(HandlerClass=h.SimpleHTTPRequestHandler,port=8157)"
+      ],
+      "port": 8157
     }
   ]
 }
