@@ -1,0 +1,45 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "webb",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8123"
+      ],
+      "port": 8123
+    },
+    {
+      "name": "webb-kopia",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-c",
+        "import os,http.server as h;os.chdir('/private/tmp/claude-501/s/935698035796/scratchpad/webb');h.test(HandlerClass=h.SimpleHTTPRequestHandler,port=8124)"
+      ],
+      "port": 8124
+    },
+    {
+      "name": "webb-logo",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-c",
+        "import os,http.server as h;os.chdir('/private/tmp/claude-501/s/631595249819/scratchpad/webb');h.test(HandlerClass=h.SimpleHTTPRequestHandler,port=8125)"
+      ],
+      "port": 8125
+    },
+    {
+      "name": "webb-rulle",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-c",
+        "import os,http.server as h;os.chdir('/private/tmp/claude-501/s/202507439723/scratchpad/webb');h.test(HandlerClass=h.SimpleHTTPRequestHandler,port=8126)"
+      ],
+      "port": 8126
+    }
+  ]
+}

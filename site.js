@@ -34,12 +34,12 @@ const nar = (delar, val) => {
 nar([document.querySelector('.scen')], { threshold: .5 });
 // Bara det som ligger under skärmkanten väntar, så att inget som redan syns försvinner
 const under = urval => [...document.querySelectorAll(urval)].filter(d => d.getBoundingClientRect().top > innerHeight && (d.classList.add('vantar'), true));
-nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka .in > ul > li, .anmal .in > *, .fragor .in > *, .text > *, .puffar a, .loggor, .lista li, .vagar a, .bild, .senaste li'));
+nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka .in > ul > li, .anmal .in > *, .fragor .in > *, .text > *, .puffar a, .lead .in > *, .loggor, .lista li, .vagar a, .bild, .senaste li'));
 // Exemplet i e-postfältet följer valet. Skiss: formuläret skickar inget än.
 const anmal = document.querySelector('.anmal form');
 if (anmal) {
-anmal.addEventListener('change', e => { if (e.target.dataset.ex) anmal.epost.placeholder = e.target.dataset.ex; });
-anmal.addEventListener('submit', e => { e.preventDefault(); anmal.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; anmal.reset(); });
+  anmal.addEventListener('change', e => { if (e.target.dataset.ex) anmal.epost.placeholder = e.target.dataset.ex; });
+  anmal.addEventListener('submit', e => { e.preventDefault(); anmal.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; anmal.reset(); });
 }
 // Kontaktformuläret. Skiss: skickar inget än.
 const kontakt = document.querySelector('.kontakt form');
@@ -59,3 +59,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     rulla.observe(t);
   });
 }
+
+// E-postuppmaningen på undersidorna. Skiss: skickar inget än.
+const lead = document.querySelector('.lead form');
+lead?.addEventListener('submit', e => { e.preventDefault(); lead.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; lead.reset(); });

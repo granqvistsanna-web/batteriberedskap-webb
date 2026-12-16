@@ -24,8 +24,8 @@
       <li><a href="myndigheter.html">Myndigheter</a></li>
       <li><a href="privatpersoner.html">Privatpersoner</a></li>
       <li><a href="foretag.html">Företag</a></li>
-      <li><a href="#kunskap">Aktuellt</a></li>
-      <li><a href="#om">Om oss</a></li>
+      <li><a href="nyheter.html">Aktuellt</a></li>
+      <li><a href="om.html">Om oss</a></li>
     </ul>
   </nav>
   <!-- Smala skärmar: hela skärmen blir meny. Bara en av menyerna visas åt gången. -->
@@ -36,9 +36,9 @@
       <a href="myndigheter.html">Myndigheter</a>
       <a href="privatpersoner.html">Privatpersoner</a>
       <a href="foretag.html">Företag</a>
-      <a href="#kunskap">Aktuellt</a>
-      <a href="#om">Om oss</a>
-      <a class="btn" href="#om">Kontakta oss</a>
+      <a href="nyheter.html">Aktuellt</a>
+      <a href="om.html">Om oss</a>
+      <a class="btn" href="kontakt.html">Kontakta oss</a>
     </nav>
   </details>
 </header>
@@ -90,30 +90,41 @@
     <img src="img/sida-delad-kommuner.webp" width="845" height="600" alt="" loading="lazy">
   </section>
 
-  <section class="anmal" id="om">
+  <section class="lead" id="kom-igang">
     <div class="in">
       <div>
-        <h2>Bli först med att veta mer</h2>
-        <p>Anmäl dig till vårt nyhetsbrev. Berätta vem du är, så får du det som gäller just dig.</p>
+        <p class="e">Inför 2027</p>
+        <h2>Är kommunen redo för lagkravet?</h2>
+        <p>Lämna din e-post så hör vi av oss och går igenom vad kravet betyder för era verksamheter.</p>
+        <ul>
+          <li>Vilka verksamheter som behöver reservkraft</li>
+          <li>Hur stort batterilager som behövs, och hur länge det räcker</li>
+          <li>Vad ni bör ställa krav på i upphandlingen</li>
+        </ul>
       </div>
       <form>
-        <fieldset>
-          <legend>Jag vill ha information för mig som</legend>
-          <div class="vem">
-            <label><input type="radio" name="vem" value="kommun" checked data-ex="namn@kommun.se" required><span>Kommun</span></label>
-            <label><input type="radio" name="vem" value="myndighet" data-ex="namn@myndighet.se"><span>Myndighet</span></label>
-            <label><input type="radio" name="vem" value="privatperson" data-ex="namn@mail.se"><span>Privat&shy;person</span></label>
-            <label><input type="radio" name="vem" value="foretag" data-ex="namn@foretag.se"><span>Företag</span></label>
-          </div>
-        </fieldset>
+        <input type="hidden" name="malgrupp" value="kommuner">
+        <label for="lead-epost">Din e-post</label>
         <div class="falt">
-          <label for="epost" style="position: absolute; clip-path: inset(50%)">E-post</label>
-          <input id="epost" type="email" name="epost" placeholder="namn@kommun.se" autocomplete="email" required>
-          <button class="btn">Skicka</button>
+          <input id="lead-epost" type="email" name="epost" placeholder="namn@kommun.se" autocomplete="email" required>
+          <button class="btn">Kontakta mig</button>
         </div>
-        <small role="status">Vi använder bara adressen för att kontakta er.</small>
+        <small role="status">Vi använder bara adressen för att kontakta dig.</small>
       </form>
     </div>
+  </section>
+
+  <section class="loggor in">
+    <p>Varumärken från Cebon som stärker din beredskap</p>
+    <ul>
+      <li><i class="logga" role="img" aria-label="Aqiila" style="--l: url(img/logos/aqiila.svg); --b: 100; --h: 38"></i></li>
+      <li><i class="logga" role="img" aria-label="CGS" style="--l: url(img/logos/cgs.svg); --b: 80; --h: 27"></i></li>
+      <li><i class="logga" role="img" aria-label="Exo Industry" style="--l: url(img/logos/exo.svg); --b: 183; --h: 29"></i></li>
+      <li><i class="logga" role="img" aria-label="GP" style="--l: url(img/logos/gp.svg); --b: 52; --h: 52"></i></li>
+      <li><i class="logga" role="img" aria-label="GPBM Industry" style="--l: url(img/logos/gpbm.svg); --b: 141; --h: 49"></i></li>
+      <li><i class="logga" role="img" aria-label="Housegard" style="--l: url(img/logos/housegard.svg); --b: 122; --h: 37"></i></li>
+      <li><i class="logga" role="img" aria-label="Sparq" style="--l: url(img/logos/sparq.svg); --b: 122; --h: 27"></i></li>
+    </ul>
   </section>
 
   <nav class="puffar" aria-label="Andra sidor">
@@ -135,8 +146,9 @@
         <li><a href="myndigheter.html">Myndigheter</a></li>
         <li><a href="privatpersoner.html">Privatpersoner</a></li>
         <li><a href="foretag.html">Företag</a></li>
-        <li><a href="#kunskap">Aktuellt</a></li>
-        <li><a href="#om">Om oss</a></li>
+        <li><a href="nyheter.html">Aktuellt</a></li>
+        <li><a href="om.html">Om oss</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </div>
     <!-- Lagren ligger i ordning bakifrån. Görs om med render/landskap.py och render/stad_slackt.py. -->
