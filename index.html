@@ -67,8 +67,7 @@ h3 { font: 600 16px/1.5 var(--body); }
   .mer::after { transition: translate .2s cubic-bezier(.2, .75, .15, 1); }
   .kort a { transition: translate .25s cubic-bezier(.2, .75, .15, 1); }
   .kort a:hover { translate: 0 -4px; }
-  .vem label { transition: translate .25s cubic-bezier(.2, .75, .15, 1), filter .25s, box-shadow .2s; }
-  .vem label:hover { translate: 0 -4px; }
+  .vem label { transition: background .2s, box-shadow .2s; }
   .vem label::after { transition: background .2s, border-color .2s; }
 }
 
@@ -175,14 +174,14 @@ html:has(.meny[open]) { overflow: hidden; }
 .anmal p { max-width: 22em; margin-top: 24px; font-size: 20px; line-height: 1.5; }
 .anmal fieldset { min-width: 0; padding: 0; border: 0; }
 .anmal legend { margin-bottom: 16px; font: 500 15px/1.4 var(--body); }
-.vem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.vem label { position: relative; display: flex; align-items: end; aspect-ratio: 3 / 4; padding: 16px; border-radius: 12px; overflow: hidden; cursor: pointer; background: linear-gradient(#04141C00 40%, #04141CE6), var(--bild) 50% 35% / cover var(--card); box-shadow: inset 0 0 0 1px #F5F0E533; font: 900 clamp(15px, 1.2vw, 18px)/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; hyphens: manual; }
+.vem { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vem label { position: relative; display: flex; align-items: center; min-height: 64px; padding: .2em 48px 0 20px; border-radius: 12px; cursor: pointer; background: #F5F0E50D; box-shadow: inset 0 0 0 1px #F5F0E54D; font: 900 clamp(15px, 1.2vw, 18px)/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; hyphens: manual; }
 .vem input { position: absolute; opacity: 0; }
 /* Bocken: en tom ring som fylls orange */
-.vem label::after { content: ""; position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border: 1.5px solid var(--paper); border-radius: 50%; background: #04141C66 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23292929' stroke-width='2.5'%3E%3Cpath d='m7 12.5 3.2 3L17 9'/%3E%3C/svg%3E") center / 0 no-repeat; }
-.vem label:has(:checked) { box-shadow: inset 0 0 0 2px var(--orange); }
+.vem label::after { content: ""; position: absolute; top: calc(50% - 11px); right: 16px; width: 22px; height: 22px; border: 1.5px solid var(--paper); border-radius: 50%; background: #04141C66 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23292929' stroke-width='2.5'%3E%3Cpath d='m7 12.5 3.2 3L17 9'/%3E%3C/svg%3E") center / 0 no-repeat; }
+.vem label:hover { background: #F5F0E51A; }
+.vem label:has(:checked) { background: #FD92151A; box-shadow: inset 0 0 0 2px var(--orange); }
 .vem label:has(:checked)::after { border-color: var(--orange); background-color: var(--orange); background-size: 100%; }
-.vem:has(:checked) label:not(:has(:checked)) { filter: saturate(.5) brightness(.75); }
 .vem label:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 3px; }
 .anmal .falt { display: flex; gap: 8px; margin-top: 24px; padding: 6px; border: 1px solid #F5F0E54D; border-radius: 40px; }
 .anmal .falt:focus-within { border-color: var(--orange); }
@@ -195,7 +194,7 @@ html:has(.meny[open]) { overflow: hidden; }
 .anmal :focus-visible { outline-color: var(--orange); }
 
 /* Natten: himlen bakom sidfoten */
-.natt { position: relative; isolation: isolate; overflow: hidden; background: url(img/stjarnor-stilla.svg) 50% 0 no-repeat, linear-gradient(#04141C, #0A2B39 45%, #17556D 82%); color: var(--paper); }
+.natt { margin-top: -1px; position: relative; isolation: isolate; overflow: hidden; background: url(img/stjarnor-stilla.svg) 50% 0 no-repeat, linear-gradient(#04141C, #0A2B39 45%, #17556D 82%); color: var(--paper); }
 .natt :focus-visible { outline-color: var(--orange); }
 
 /* Sidfot */
@@ -252,9 +251,8 @@ html:has(.meny[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   :root { --luft: 80px; }
   .hero { --kol: 1; --aspekt: 16 / 10; }
-  .vem { grid-template-columns: 1fr 1fr; }
+  .vem { grid-template-columns: 1fr; }
   .fakta { grid-template-columns: 1fr; }
-  .vem label { aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) { .topp, .topp *, .topp *::after, .fot a::after { transition: none !important; } }
 </style>
@@ -377,15 +375,14 @@ html:has(.meny[open]) { overflow: hidden; }
         <h2>Vill ni komma igång?</h2>
         <p>Berätta vem du är och lämna din e&#8209;post, så hör vi av oss med det som gäller just er.</p>
       </div>
-      <!-- Samma fyra foton som i heron: sidan börjar och slutar med korten -->
       <form>
         <fieldset>
           <legend>Jag vill ha information för mig som</legend>
           <div class="vem">
-            <label style="--bild: url(img/kort-kommuner.webp)"><input type="radio" name="vem" value="kommun" data-ex="namn@kommun.se" required><span>Kommun</span></label>
-            <label style="--bild: url(img/kort-myndigheter.webp)"><input type="radio" name="vem" value="myndighet" data-ex="namn@myndighet.se"><span>Myndighet</span></label>
-            <label style="--bild: url(img/kort-privatpersoner.webp)"><input type="radio" name="vem" value="privatperson" data-ex="namn@mail.se"><span>Privat&shy;person</span></label>
-            <label style="--bild: url(img/kort-foretag.webp)"><input type="radio" name="vem" value="foretag" data-ex="namn@foretag.se"><span>Företag</span></label>
+            <label><input type="radio" name="vem" value="kommun" data-ex="namn@kommun.se" required><span>Kommun</span></label>
+            <label><input type="radio" name="vem" value="myndighet" data-ex="namn@myndighet.se"><span>Myndighet</span></label>
+            <label><input type="radio" name="vem" value="privatperson" data-ex="namn@mail.se"><span>Privat&shy;person</span></label>
+            <label><input type="radio" name="vem" value="foretag" data-ex="namn@foretag.se"><span>Företag</span></label>
           </div>
         </fieldset>
         <div class="falt">
