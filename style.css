@@ -64,15 +64,13 @@ h3 { font: 600 16px/1.5 var(--body); }
   .lag a { transition: text-decoration-color .2s; }
   .kort a { transition: translate .25s cubic-bezier(.2, .75, .15, 1); }
   .kort a:hover { translate: 0 -4px; }
-  /* Logotypen laddas när sidan öppnas som ett batteri: de orange fälten fylls ett i taget, det sista blinkar som en laddningslampa, sedan klickar polen i och namnet glider in */
-  @keyframes ladda { from { scale: 0 1; } }
-  @keyframes blinka { 25%, 75% { opacity: .15; } 50% { opacity: 1; } }
-  @keyframes pol { from { opacity: 0; translate: -3px 0; } }
-  @keyframes namn { from { opacity: 0; translate: -6px 0; } }
-  .logo .ladd { transform-box: fill-box; transform-origin: 0 50%; animation: ladda .22s .1s cubic-bezier(.3, 0, .2, 1) backwards; }
-  .logo .ladd + .ladd { animation: ladda .22s .3s cubic-bezier(.3, 0, .2, 1) backwards, blinka .4s .45s steps(1, end); }
-  .logo g path:nth-child(3) { animation: pol .2s .85s cubic-bezier(.2, .75, .15, 1) backwards; }
-  .logo #namn { animation: namn .5s .92s cubic-bezier(.2, .75, .15, 1) backwards; }
+  /* Logotypen laddas när sidan öppnas: batteriets fält tonar på mjukt ett i taget, de orange först och det vita sist, och namnet glider fram */
+  @keyframes tand { from { opacity: 0; } }
+  @keyframes namn { from { opacity: 0; translate: -3px 0; } }
+  .logo g path { animation: tand .34s .08s cubic-bezier(.33, 0, .15, 1) backwards; }
+  .logo g path:nth-child(2) { animation-delay: .18s; }
+  .logo g path:nth-child(3) { animation-delay: .28s; }
+  .logo #namn { animation: namn .6s .4s cubic-bezier(.22, .8, .2, 1) backwards; }
   .vem label { transition: background .2s, box-shadow .2s; }
   .vem label::after { transition: background .2s, border-color .2s; }
   /* Vanliga frågor: svaret glider ut, texten tonar upp och plustecknet vrids till ett kryss */
