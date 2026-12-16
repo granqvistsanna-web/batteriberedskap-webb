@@ -64,6 +64,7 @@ h3 { font: 600 16px/1.5 var(--body); }
   .lag a { transition: text-decoration-color .2s; }
   .kort a { transition: translate .25s cubic-bezier(.2, .75, .15, 1); }
   .kort a:hover { translate: 0 -4px; }
+  .puffar img { transition: scale .6s cubic-bezier(.2, .75, .15, 1); }
   /* Logotypen laddas första gången startsidan öppnas under besöket (klassen sätts i index.html): batteriets fält tonar på mjukt ett i taget, de orange först och det vita sist, och namnet glider fram */
   @keyframes tand { from { opacity: 0; } }
   @keyframes namn { from { opacity: 0; translate: -3px 0; } }
@@ -187,6 +188,7 @@ html:has(.meny[open]) { overflow: hidden; }
 
 /* Vanliga frågor */
 .fragor { background: var(--sand); }
+.fragor.papper { background: none; } /* efter en sektion som redan är sand */
 .fragor .in { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--spalt); align-items: start; padding-block: var(--luft); }
 .fragor details { border-bottom: 1px solid var(--linje); }
 .fragor details:first-child { border-top: 1px solid var(--linje); }
@@ -272,15 +274,27 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Text bredvid foto, på sidans egen färg */
 .delad.ljus > div { background: var(--sand); color: var(--svart); } /* en ton mörkare än sidan, så att text och foto blir ett par */
 
-/* Länkar till de andra undersidorna, foto i bakgrunden */
-.puffar { display: grid; grid-template-columns: 1fr 1fr; }
-.puffar .mer { justify-content: center; min-height: clamp(320px, 34vw, 580px); padding: 32px; background: linear-gradient(#04141C80, #04141C80), var(--bild) 50% 35% / cover var(--card); color: var(--paper); text-align: center; }
-.puffar .mer:focus-visible { outline-color: var(--orange); outline-offset: -6px; }
+/* Länkar till de andra undersidorna: två kort i full bredd, texten på sand och fotot orört bredvid */
+.puffar { padding-block: 24px clamp(72px, 9vw, 128px); }
+.puffar h2 { margin-bottom: clamp(24px, 2.8vw, 40px); }
+.puffar a { display: grid; grid-template-columns: 1fr 1.15fr; min-height: clamp(300px, 27vw, 400px); border-radius: 24px; overflow: hidden; background: var(--sand); }
+.puffar a + a { margin-top: 16px; }
+.puffar a > div { display: flex; flex-direction: column; align-items: start; padding: clamp(28px, 3.6vw, 56px); }
+.puffar h3 { max-width: 13em; font: 900 clamp(24px, 2.5vw, 36px)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; }
+.puffar p { max-width: 26em; margin-block: 16px 24px; font-size: 17px; }
+.puffar .mer { margin-block: auto -12px; }
+.puffar img { width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: var(--x, 50%) 35%; }
+/* Hela kortet är länken, så pilen och strecket svarar på kortet */
+.puffar a:is(:hover, :focus-visible) .mer { text-decoration-color: var(--orange); }
+.puffar a:is(:hover, :focus-visible) .mer::after { translate: 5px 0; }
+.puffar a:hover img { scale: 1.03; }
 
 @media (max-width: 820px) {
   .band { aspect-ratio: 3 / 2; }
-  .puffar { grid-template-columns: 1fr; }
-  .puffar .mer { min-height: 260px; }
+  .puffar { padding-top: 0; }
+  .puffar a { grid-template-columns: 1fr; }
+  .puffar img { order: -1; height: 220px; min-height: 0; }
+  .puffar .mer { margin-top: 0; }
 }
 
 /* Mosaiken: vården över hela bredden, sedan två och två */
@@ -365,6 +379,7 @@ html:has(.meny[open]) { overflow: hidden; }
 
 /* E-postuppmaningen på undersidorna: ett mörkblått kort med ett erbjudande till just den målgruppen */
 .lead { padding-top: var(--luft); }
+.fragor + .lead { padding-top: 0; } /* frågorna har redan luft under sig */
 .lead .in { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px var(--spalt); align-items: end; padding: clamp(36px, 5.5vw, 88px); border-radius: 24px; background: linear-gradient(160deg, #134a60, var(--ink) 55%, #0B3242); color: var(--paper); }
 .lead .e { margin-bottom: 16px; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
 .lead h2 { font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; max-width: 12em; }
