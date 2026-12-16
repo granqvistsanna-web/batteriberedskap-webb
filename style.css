@@ -353,10 +353,10 @@ html:has(.meny[open]) { overflow: hidden; }
 
 /* Varumärken från Cebon. Loggorna är masker, så att de tar textens färg. */
 /* Ett rullande band: listan står två gånger i rad (kopian läggs till i site.js) och glider en lista åt vänster, sedan börjar den om. Kanterna tonar ut. */
-.loggor { padding-block: clamp(56px, 6vw, 88px); text-align: center; }
-.loggor p { margin-bottom: 28px; font: 500 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #292929B3; }
+.loggor { padding-block: clamp(80px, 8vw, 120px); text-align: center; }
+.loggor p { margin-bottom: clamp(36px, 3.5vw, 48px); font: 500 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #292929B3; }
 .loggband { display: flex; overflow: hidden; -webkit-mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); }
-.loggor ul { display: flex; flex: none; align-items: center; gap: clamp(40px, 4.5vw, 64px); padding-right: clamp(40px, 4.5vw, 64px); }
+.loggor ul { display: flex; flex: none; align-items: center; gap: clamp(56px, 6vw, 88px); padding-right: clamp(56px, 6vw, 88px); }
 .loggor:hover ul { animation-play-state: paused; }
 @media (prefers-reduced-motion: no-preference) {
   .loggor ul { animation: rulla 40s linear infinite; }
@@ -368,7 +368,7 @@ html:has(.meny[open]) { overflow: hidden; }
   .loggor ul { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; gap: 32px 48px; padding: 0; }
   .loggor ul + ul { display: none; }
 }
-.logga { display: block; width: calc(var(--b) * .85px); height: calc(var(--h) * .85px); background: #292929CC; -webkit-mask: var(--l) center / contain no-repeat; mask: var(--l) center / contain no-repeat; }
+.logga { display: block; width: calc(var(--b) * .85px); height: calc(var(--h) * .85px); background: var(--l) center / contain no-repeat; opacity: .8; }
 
 /* Nyheter och Kontakt: mörkblått band överst i stället för foto */
 .huvud { margin-top: calc(-1 * var(--topp)); padding: clamp(160px, 14vw, 200px) 0 clamp(64px, 7vw, 96px); background: var(--ink); color: var(--paper); }
