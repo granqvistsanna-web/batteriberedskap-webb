@@ -67,10 +67,10 @@ h3 { font: 600 16px/1.5 var(--body); }
   /* Logotypen laddas när sidan öppnas: batteriets fält tonar på mjukt ett i taget, de orange först och det vita sist, och namnet glider fram */
   @keyframes tand { from { opacity: 0; } }
   @keyframes namn { from { opacity: 0; translate: -3px 0; } }
-  .logo g path { animation: tand .34s .08s cubic-bezier(.33, 0, .15, 1) backwards; }
-  .logo g path:nth-child(2) { animation-delay: .18s; }
-  .logo g path:nth-child(3) { animation-delay: .28s; }
-  .logo #namn { animation: namn .6s .4s cubic-bezier(.22, .8, .2, 1) backwards; }
+  .forsta .logo g path { animation: tand .34s .08s cubic-bezier(.33, 0, .15, 1) backwards; }
+  .forsta .logo g path:nth-child(2) { animation-delay: .18s; }
+  .forsta .logo g path:nth-child(3) { animation-delay: .28s; }
+  .forsta .logo #namn { animation: namn .6s .4s cubic-bezier(.22, .8, .2, 1) backwards; }
   .vem label { transition: background .2s, box-shadow .2s; }
   .vem label::after { transition: background .2s, border-color .2s; }
   /* Vanliga frågor: svaret glider ut, texten tonar upp och plustecknet vrids till ett kryss */
