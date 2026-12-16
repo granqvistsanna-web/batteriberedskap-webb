@@ -34,7 +34,7 @@ const nar = (delar, val) => {
 nar([document.querySelector('.scen')], { threshold: .5 });
 // Bara det som ligger under skärmkanten väntar, så att inget som redan syns försvinner
 const under = urval => [...document.querySelectorAll(urval)].filter(d => d.getBoundingClientRect().top > innerHeight && (d.classList.add('vantar'), true));
-nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka li, .anmal .in > *, .fragor .in > *, .text > *, .puffar a'));
+nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka .in > ul > li, .anmal .in > *, .fragor .in > *, .text > *, .puffar a'));
 // Exemplet i e-postfältet följer valet. Skiss: formuläret skickar inget än.
 const anmal = document.querySelector('.anmal form');
 anmal.addEventListener('change', e => { if (e.target.dataset.ex) anmal.epost.placeholder = e.target.dataset.ex; });
