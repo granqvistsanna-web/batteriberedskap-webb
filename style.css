@@ -393,11 +393,11 @@ html:has(.meny[open]) { overflow: hidden; }
 .lista li > div { display: flex; flex: 1; flex-direction: column; align-items: start; gap: 10px; padding: 24px 24px 16px; }
 .lista .om { display: flex; flex-wrap: wrap; gap: 4px 12px; color: #292929A6; font-size: 13px; }
 .lista .om span { font: 500 12px/1.6 var(--body); letter-spacing: .08em; text-transform: uppercase; }
-.lista h2 { font-size: 20px; line-height: 1.1; }
-.lista h2 a::after { content: ""; position: absolute; inset: 0; }
-.lista h2 a:focus-visible { outline: none; }
+.lista :is(h2, h3) { font: 900 20px/1.1 var(--display); text-transform: uppercase; text-wrap: balance; }
+.lista :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; }
+.lista :is(h2, h3) a:focus-visible { outline: none; }
 .lista li:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
-.lista h2 + p { color: #292929B3; font-size: 15px; }
+.lista :is(h2, h3) + p { color: #292929B3; font-size: 15px; }
 .lista .mer { margin-top: auto; font-size: 14px; }
 .lista li:hover .mer { text-decoration-color: var(--orange); }
 .lista li:hover .mer::after { translate: 5px 0; }
@@ -494,8 +494,12 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Artikeln: en nyhet i textspalten, med delning, en bild och de senaste nyheterna */
 .huvud .ovan { margin-bottom: 20px; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
 .huvud h1 { max-width: 20em; }
-.artikel { padding-block: 96px; }
-.artikel + .in + .artikel { padding-bottom: var(--luft); }
+/* Omslaget: artikelns foto, samma som på kortet, ligger till hälften uppe i det mörka bandet */
+.huvud:has(+ article > .omslag) { padding-bottom: calc(clamp(64px, 7vw, 96px) + var(--upp)); }
+:root { --upp: clamp(96px, 14vw, 240px); }
+.omslag { width: min(1080px, 100% - 2 * var(--marginal)); margin: calc(-1 * var(--upp)) auto 0; }
+.omslag img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; object-fit: cover; box-shadow: 0 30px 60px -30px #04141C66; }
+.artikel { padding-block: 72px var(--luft); }
 .artikel p a { text-decoration: underline 1px; text-underline-offset: 3px; }
 .artikel p a:hover { text-decoration-thickness: 2px; }
 .dela { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--linje); color: #292929A6; font-size: 14px; }
@@ -508,24 +512,13 @@ html:has(.meny[open]) { overflow: hidden; }
 .dela svg { width: 20px; height: 20px; fill: currentColor; }
 .dela svg[fill=none] { fill: none; }
 .dela + * { margin-top: 40px; }
-.bild { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; object-fit: cover; }
 .senaste { padding-bottom: var(--luft); text-align: center; }
 .senaste h2 { text-align: left; }
-.senaste ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 40px 0 56px; text-align: left; }
-.senaste a:not(.btn) { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 28px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px #2929290F; }
-.senaste h3 { font: 900 20px/1.1 var(--display); text-transform: uppercase; text-wrap: balance; }
-.senaste time { color: #292929A6; font-size: 14px; }
-.senaste p { color: #292929B3; font-size: 15px; }
-.senaste a:not(.btn) { transition: translate .25s cubic-bezier(.2, .75, .15, 1), box-shadow .25s; }
-.senaste a:not(.btn):hover { translate: 0 -4px; box-shadow: 0 12px 28px #2929291F; }
-.senaste a:hover h3 { text-decoration: underline 2px; text-underline-offset: 4px; }
-@media (max-width: 1180px) {
-  .senaste ul { grid-template-columns: repeat(2, 1fr); }
-}
+.senaste ul { margin: 40px 0 56px; text-align: left; } /* korten är desamma som på Aktuellt (.lista) */
 @media (max-width: 820px) {
-  .artikel { padding-block: 64px; }
-  .bild { aspect-ratio: 3 / 2; }
-  .senaste ul { grid-template-columns: 1fr; margin-top: 28px; }
+  .artikel { padding-block: 48px var(--luft); }
+  .omslag img { aspect-ratio: 3 / 2; }
+  .senaste ul { margin-top: 28px; }
 }
 
 /* Små bärbara datorer: tätare mellan länkarna, så att knappen får plats */
