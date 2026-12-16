@@ -80,6 +80,7 @@ h3 { font: 600 16px/1.5 var(--body); }
   .vem label { transition: background .2s, box-shadow .2s; }
   @keyframes laddar { from { background-size: 0 100%; } }
   .anmal .skickar .btn { animation: laddar .9s linear; }
+  .anmal :is(.falt, input) { transition: border-color .15s, background .15s, box-shadow .15s; }
   .tack { animation: upp .6s cubic-bezier(.2, .75, .15, 1); }
   .vem label::after { transition: background .2s, border-color .2s; }
   /* Vanliga frågor: svaret glider ut, texten tonar upp och plustecknet vrids till ett kryss */
@@ -242,7 +243,10 @@ html:has(.meny[open]) { overflow: hidden; }
 .vem label:has(:checked)::after { border-color: var(--orange); background-color: var(--orange); background-size: 100%; }
 .vem label:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 3px; }
 .anmal .falt { display: flex; gap: 8px; margin-top: 24px; padding: 6px; border: 1px solid #F5F0E54D; border-radius: 40px; }
-.anmal .falt:focus-within { border-color: var(--orange); }
+.anmal .falt:hover { border-color: #F5F0E580; }
+.anmal .falt:focus-within { border-color: var(--orange); background: #F5F0E50D; box-shadow: 0 0 0 4px #FD921526; }
+.anmal .vem label:not(:has(:checked)):hover { box-shadow: inset 0 0 0 1px #F5F0E580; }
+.anmal .vem label:not(:has(:checked)):hover::after { background-color: #F5F0E51A; }
 .anmal input { flex: 1; width: 0; min-width: 0; padding: 0 18px; border: 0; background: none; color: inherit; font: 400 16px var(--body); }
 .anmal input::placeholder { color: #F5F0E599; }
 .anmal input:focus { outline: none; }
@@ -605,12 +609,13 @@ html:has(.meny[open]) { overflow: hidden; }
   .vem { gap: 8px; }
   .vem label { min-height: 52px; padding-inline: 14px 38px; border-radius: 10px; font-size: 14px; }
   .vem label::after { top: calc(50% - 9px); right: 12px; width: 18px; height: 18px; }
-}
-/* De smalaste telefonerna: e-posten får inte plats bredvid knappen, så de staplas som i uppmaningen på undersidorna */
-@media (max-width: 380px) {
-  .anmal .falt { flex-direction: column; border-radius: 28px; }
-  .anmal input { width: auto; min-height: 48px; }
-  .anmal .falt .btn { justify-content: center; }
+  /* E-post: fältet och knappen som två egna delar, knappen i full bredd */
+  .anmal .falt { flex-direction: column; gap: 10px; padding: 0; border: 0; }
+  .anmal .falt:focus-within { background: none; box-shadow: none; }
+  .anmal input { width: auto; min-height: 52px; border-radius: 26px; background: #F5F0E50D; box-shadow: inset 0 0 0 1px #F5F0E54D; }
+  .anmal input:hover { box-shadow: inset 0 0 0 1px #F5F0E580; }
+  .anmal input:focus { box-shadow: inset 0 0 0 2px var(--orange), 0 0 0 4px #FD921526; }
+  .anmal .falt .btn { justify-content: center; min-height: 52px; }
 }
 /* Pekskärm: hovringen fastnar efter ett tryck (knappen blir svart och kortet står kvar upplyft), så den stängs av där det inte finns någon mus */
 @media (hover: none) {
