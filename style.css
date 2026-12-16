@@ -358,6 +358,41 @@ html:has(.meny[open]) { overflow: hidden; }
 .vagar p { color: #292929B3; font-size: 15px; }
 .vagar .mer { margin-top: auto; font-size: 14px; }
 
+/* Artikeln: en nyhet i textspalten, med delning, en bild och de senaste nyheterna */
+.huvud .ovan { margin-bottom: 20px; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.huvud h1 { max-width: 20em; }
+.artikel { padding-block: 96px; }
+.artikel + .in + .artikel { padding-bottom: var(--luft); }
+.artikel p a { text-decoration: underline 1px; text-underline-offset: 3px; }
+.artikel p a:hover { text-decoration-thickness: 2px; }
+.dela { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--linje); color: #292929A6; font-size: 14px; }
+.dela ul { display: flex; gap: 4px; }
+.text .dela li { padding: 0; }
+.text .dela li::before { content: none; }
+.text .dela li + li { margin: 0; }
+.dela a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--svart); }
+.dela a:hover { background: var(--sand); }
+.dela svg { width: 20px; height: 20px; fill: currentColor; }
+.dela svg[fill=none] { fill: none; }
+.dela + * { margin-top: 40px; }
+.bild { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; object-fit: cover; }
+.senaste { padding-bottom: var(--luft); text-align: center; }
+.senaste h2 { text-align: left; }
+.senaste ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 40px 0 56px; text-align: left; }
+.senaste a:not(.btn) { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 28px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px #2929290F; }
+.senaste h3 { font: 900 20px/1.1 var(--display); text-transform: uppercase; text-wrap: balance; }
+.senaste time { color: #292929A6; font-size: 14px; }
+.senaste p { color: #292929B3; font-size: 15px; }
+.senaste a:hover h3 { text-decoration: underline 2px; text-underline-offset: 4px; }
+@media (max-width: 1180px) {
+  .senaste ul { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 820px) {
+  .artikel { padding-block: 64px; }
+  .bild { aspect-ratio: 3 / 2; }
+  .senaste ul { grid-template-columns: 1fr; margin-top: 28px; }
+}
+
 /* Länkarna får inte plats på en rad: visa menyn */
 @media (max-width: 1180px) {
   .topp > nav { display: none; }
