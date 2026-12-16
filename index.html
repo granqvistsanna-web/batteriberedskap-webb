@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batteriberedskap för kommuner och myndigheter</title>
+<meta name="description" content="Batterier och energilager för kommuner, regioner och myndigheter. Så håller ni samhällsviktig verksamhet igång när elen är borta.">
+<meta name="theme-color" content="#0F3E51">
+<link rel="icon" href="data:image/svg+xml,%3Csvg role='img' xmlns='http://www.w3.org/2000/svg' aria-label='Batteriberedskap' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f3e51' rx='6'/%3E%3Cg fill-rule='evenodd'%3E%3Cpath fill='%23fd9215' d='M8.5 9.75H11v12.5H8.5a2.5 2.5 0 0 1-2.5-2.5v-7.5a2.5 2.5 0 0 1 2.5-2.5m3.75 0h5v12.5h-5z'/%3E%3Cpath fill='%23f5eae5' d='M18.5 9.75H21a2.5 2.5 0 0 1 2.5 2.5v7.5a2.5 2.5 0 0 1-2.5 2.5h-2.5zm5.94 3.75h.81a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-.75.75h-.81z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/uni-sans-heavy.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Färger och typsnitt från Figma: BEIGE, ORANGE, MÖRKBLÅ, BB-svart. Orange är ljus: fönster, laddning och knappen, inget annat. */
+@font-face { font-family: "Uni Sans"; font-weight: 900; font-display: swap; src: url(fonts/uni-sans-heavy.woff2) format("woff2"); }
+:root {
+  --ink: #0F3E51; --paper: #F5F0E5; --orange: #FD9215; --sand: #E9E2D3; --linje: #29292926; --svart: #292929; --card: #0B3242;
+  --display: "Uni Sans", sans-serif;
+  --body: Poppins, sans-serif;
+  --marginal: 64px; --spalt: 96px; --luft: 160px; --topp: 84px; --tunn: 60px;
+  --pil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M0 6h12.5M7.5 1l5 5-5 5'/%3E%3C/svg%3E");
+}
+
+/* Grund */
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--ink); }
+body { overflow-x: clip; background: var(--paper); color: var(--svart); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+ul { list-style: none; padding: 0; }
+p { text-wrap: pretty; }
+h1, h2 { font: 900 clamp(26px, 2.25vw, 32px)/1.1 var(--display); text-transform: uppercase; text-wrap: balance; }
+h1 { font-size: clamp(min(36px, 8.6vw), 4.2vw, 60px); max-width: 13em; line-height: 1.05; }
+h3 { font: 600 16px/1.5 var(--body); }
+:focus-visible { outline: 2px solid var(--svart); outline-offset: 3px; }
+:is(.topp:not(.vit, :has([aria-expanded=true])), .hero) :focus-visible { outline-color: var(--orange); }
+
+.in { width: min(1400px, 100% - 2 * var(--marginal)); margin-inline: auto; }
+.hoppa { position: fixed; z-index: 10; top: 8px; left: 8px; padding: 12px 18px; border-radius: 32px; background: var(--paper); }
+.hoppa:not(:focus) { clip-path: inset(50%); }
+
+/* Mörk text på orange: beige som i Figma går inte att läsa för alla (kontrast 2:1) */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: .2em 28px 0; border-radius: 32px; background: var(--orange); color: var(--svart); font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.btn:hover { background: var(--svart); color: var(--paper); }
+/* Versalerna i Uni Sans sitter .1em över radens mitt. Marginalen under lyfter pilen lika mycket. */
+.mer::after, .kort a::after { content: ""; margin-bottom: .2em; flex: none; width: 18px; height: 15px; background: currentColor; -webkit-mask: var(--pil) center/contain no-repeat; mask: var(--pil) center/contain no-repeat; }
+:is(.mer, .kort a):hover::after { translate: 5px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background .15s, color .15s; }
+  /* Entré: texten först, sedan korten */
+  @keyframes upp { from { opacity: 0; translate: 0 24px; } }
+  .hero h1, .kort a { animation: upp .8s cubic-bezier(.2, .75, .15, 1) backwards; }
+  .kort a { animation-delay: .08s; }
+  .kort a + a { animation-delay: .16s; }
+  .kort a + a + a { animation-delay: .24s; }
+  /* Det som ligger under skärmkanten när sidan öppnas kommer fram när man rullar dit (skriptet sätter klasserna) */
+  .vantar:not(.syns) { opacity: 0; }
+  .vantar.syns { animation: upp .8s cubic-bezier(.2, .75, .15, 1) backwards; }
+  @keyframes ljusna { from { filter: brightness(.35); } }
+  .delad > img.vantar:not(.syns) { opacity: 1; filter: brightness(.35); }
+  .delad > img.vantar.syns { animation: ljusna 1.4s ease-out backwards; }
+  .meny[open] nav > * { animation: upp .5s cubic-bezier(.2, .75, .15, 1) backwards; }
+  .meny nav > :nth-child(2) { animation-delay: .05s; }
+  .meny nav > :nth-child(n + 3) { animation-delay: .1s; }
+  @keyframes blink { 50% { opacity: .1; } }
+  .stjarnor i { animation: blink 5s ease-in-out infinite; }
+  .stjarnor i:nth-child(2) { animation-duration: 7s; animation-delay: -2s; }
+  .stjarnor i:nth-child(3) { animation-duration: 8.5s; animation-delay: -5s; }
+  .stjarnor i:nth-child(4) { animation-duration: 11s; animation-delay: -4s; }
+  .sim { transition: opacity .3s, translate .3s cubic-bezier(.2, .75, .15, 1), visibility .3s; }
+  @keyframes avbrott { 12% { opacity: .9; } 30% { opacity: .25; } 45%, to { opacity: 1; } }
+  .sim .oppna:is(:hover, :focus-visible) img + img { animation: avbrott .7s ease-out; }
+  .sim img + img { transition: opacity .4s; }
+  .sim .oppna > svg { transition: scale .25s cubic-bezier(.2, .75, .15, 1), background .25s; }
+  @keyframes ladda { 50% { opacity: 1; scale: 1.12; } }
+  .hus i { animation: ladda 3.6s ease-in-out infinite; }
+  .hus i + i { animation-delay: -1.2s; }
+  .mer::after, .kort a::after, .guider li { transition: translate .2s cubic-bezier(.2, .75, .15, 1); }
+  .guider li:hover { translate: 0 -4px; }
+}
+
+/* Toppen: genomskinlig över bilden. Göms när man rullar ner, kommer tillbaka smalare när man rullar upp: genomskinlig över heron, vit på resten av sidan. Varje val fäller ner en duk med sin plats i 3D. */
+.topp { --hojd: var(--topp); --kant: max(var(--marginal), (100% - 1400px) / 2); position: sticky; z-index: 5; top: 0; height: var(--hojd); margin-bottom: calc(var(--topp) - var(--hojd)); padding-inline: var(--kant); display: flex; align-items: center; color: var(--paper); transition: color .2s, background .2s, height .25s, margin .25s, translate .3s cubic-bezier(.2, .75, .15, 1); }
+.topp.rullad { --hojd: var(--tunn); }
+.topp.dold { translate: 0 -100%; }
+/* Mörk toning bakom den smala raden över heron, så att länkarna syns när rubriken passerar under */
+.topp::before { content: ""; position: absolute; z-index: -2; inset: 0 0 -24px; background: linear-gradient(#04141Ce6 30%, #04141C00); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.topp.rullad:not(.vit)::before { opacity: 1; }
+.topp.vit { background: #fff; color: var(--svart); box-shadow: 0 1px var(--linje); }
+.topp:has(.meny[open]) { background: var(--ink); color: var(--paper); box-shadow: none; }
+.topp:has([aria-expanded=true]) { color: var(--svart); }
+/* Logotypen: Uni Sans Heavy som konturer. Källa i sketches/logo/batteri/ */
+.logo { display: flex; margin-right: auto; padding-block: 8px; }
+.logo svg { width: 216px; height: auto; transition: width .25s; }
+.topp.rullad .logo svg { width: 184px; }
+.logo .ladd { fill: var(--orange); }
+.topp > nav > ul { display: flex; margin-right: -18px; }
+.topp > nav > ul > li > :is(button, a) { position: relative; display: block; padding: 16px 18px; border: 0; background: none; color: inherit; font: 500 14px/1 var(--body); letter-spacing: .02em; text-transform: uppercase; cursor: pointer; transition: opacity .15s; }
+/* Strecket fylls från vänster, som ett batteri som laddas, och åker ut åt höger. Samma i sidfoten. */
+:is(.topp > nav > ul > li > :is(button, a), .fot li a)::after { content: ""; position: absolute; inset: auto 18px 6px; height: 3px; border-radius: 2px; background: var(--orange); scale: 0 1; transform-origin: 100% 50%; transition: scale .35s cubic-bezier(.2, .75, .15, 1); }
+:is(.topp > nav > ul > li > :is(button, a), .fot li a):is(:hover, :focus-visible, [aria-expanded=true])::after { scale: 1; transform-origin: 0 50%; }
+/* Duken ligger under raden men ovanför sidan */
+.duk { position: absolute; z-index: -1; inset: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 32px var(--spalt); padding: calc(var(--hojd) + 40px) var(--kant) 56px; background: #fff; color: var(--svart); border-bottom: 1px solid var(--linje); visibility: hidden; clip-path: inset(0 0 100%); transition: clip-path .2s ease-in, visibility 0s .2s; }
+[aria-expanded=true] + .duk { visibility: visible; clip-path: inset(0); transition: clip-path .38s cubic-bezier(.2, .75, .15, 1); }
+.topp.byter .duk { transition: none; }
+.duk .rubrik { font: 900 clamp(26px, 2.25vw, 32px)/1.1 var(--display); text-transform: uppercase; }
+.duk p { max-width: 24em; margin-top: 12px; }
+.duk li a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid var(--linje); font-weight: 500; line-height: 1.3; }
+.duk li:first-child a { min-height: 44px; padding-bottom: 12px; }
+.duk li:last-child a { border: 0; }
+.duk li a::after { content: ""; flex: none; width: 18px; height: 15px; background: currentColor; -webkit-mask: var(--pil) center/contain no-repeat; mask: var(--pil) center/contain no-repeat; }
+.duk li a:hover::after { translate: 5px 0; }
+
+.meny { display: none; }
+.meny summary { position: relative; z-index: 1; display: flex; align-items: center; min-height: 48px; margin-right: -12px; padding: .2em 12px 0; font: 900 15px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; cursor: pointer; list-style: none; }
+.meny summary::-webkit-details-marker { display: none; }
+.meny:not([open]) summary span + span, .meny[open] summary span:first-child { display: none; }
+.meny nav { position: fixed; z-index: -1; inset: 0; display: flex; flex-direction: column; padding: calc(var(--hojd) + 16px) var(--marginal) 32px; overflow-y: auto; background: url(img/stjarnor.svg) 22% 0, linear-gradient(#04141C, #0A2B39 45%, var(--ink)); }
+.meny nav > a:not(.btn) { display: flex; flex: none; justify-content: space-between; align-items: center; min-height: 112px; border-bottom: 1px solid #F5F0E533; font: 900 30px/1 var(--display); text-transform: uppercase; }
+.meny nav small { display: block; margin-top: 10px; font: 400 15px/1.4 var(--body); text-transform: none; }
+.meny nav > a:not(.btn)::after { content: ""; flex: none; width: 18px; height: 15px; margin-bottom: .2em; background: currentColor; -webkit-mask: var(--pil) center/contain no-repeat; mask: var(--pil) center/contain no-repeat; }
+.meny nav > .liten:not(.btn) { min-height: 72px; font-size: 20px; }
+.meny nav > div { display: flex; gap: 32px; padding-block: 16px 32px; }
+.meny nav > div a { padding: 12px 0; font-size: 16px; font-weight: 500; }
+.meny .btn { flex: none; justify-content: center; width: 100%; max-width: 420px; min-height: 56px; margin-top: auto; }
+html:has(.meny[open]) { overflow: hidden; }
+
+/* Hero: natthimmel, korten går ner över kanten */
+.hero { --kort: clamp(370px, 33vw, 520px); position: relative; isolation: isolate; margin-top: calc(-1 * var(--topp)); padding-top: clamp(160px, 17vw, 310px); color: var(--paper); }
+.hero::before, .stjarnor { content: ""; position: absolute; z-index: -2; inset: 0 0 230px; background: linear-gradient(#04141C, #0A2B39 45%, var(--ink)); }
+.stjarnor { z-index: -1; background: url(img/stjarnor-stilla.svg) 50% 0; -webkit-mask: linear-gradient(#000 30%, #0000 85%); mask: linear-gradient(#000 30%, #0000 85%); }
+/* Fyra lager med var sin grupp stjärnor som bleknar och tänds i egen takt */
+.stjarnor i { position: absolute; inset: 0; background: url(img/stjarnor-1.svg) 50% 0; }
+.stjarnor i:nth-child(2) { background-image: url(img/stjarnor-2.svg); }
+.stjarnor i:nth-child(3) { background-image: url(img/stjarnor-3.svg); }
+.stjarnor i:nth-child(4) { background-image: url(img/stjarnor-4.svg); }
+.kort { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(1400px, 100% - 2 * var(--marginal)); margin: clamp(56px, 5.5vw, 88px) auto 0; }
+.kort a { position: relative; isolation: isolate; overflow: hidden; display: flex; justify-content: space-between; height: var(--kort); padding: 32px; border-radius: 16px; background: var(--card); }
+.kort a::after { margin-top: 27.5px; } /* mitt för versalerna i rubriken */
+.kort a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #F5F0E526; }
+/* Byggnaden: stillbild, vid pekning samma byggnad i 3D ovanpå (snurra.js). Bildernas bakgrund är samma färg som kortet. */
+.hus { position: absolute; z-index: -1; bottom: 0; left: 50%; height: 86%; aspect-ratio: 15 / 11; translate: -50% 0; }
+.hus :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(90deg, #0000, #000 5% 95%, #0000); mask: linear-gradient(90deg, #0000, #000 5% 95%, #0000); } /* mjuka sidor: komprimeringen ändrar färgen en aning */
+/* Skenet runt batterierna andas, som vid laddning. När huset har börjat snurra sköter 3D-scenen skenet, för då kan batterierna stå någon annanstans. */
+.hus span { transition: opacity .2s; }
+.hus.snurrar span { opacity: 0; }
+.hus i { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 34%; aspect-ratio: 1.73; margin: -9.8% 0 0 -17%; opacity: 0; mix-blend-mode: screen; background: radial-gradient(closest-side, #FD921526, #FD921599 34%, #FD921533 62%, #FD921500); }
+.kort small { display: block; font: 400 15px/20px var(--body); }
+.kort h2 { margin-top: 4px; font-size: 24px; line-height: 28px; }
+/* Privatpersoner: en låg rad under de två korten, samma blå men mindre plats */
+.kort .privat { grid-column: 1 / -1; height: auto; align-items: center; gap: 20px; padding: 14px 32px 14px 24px; }
+.kort .privat::after { margin: 0 0 0 auto; }
+.privat img { flex: none; width: auto; height: 72px; }
+.privat h2 { font-size: 20px; line-height: 24px; }
+
+/* Ingress om lagen */
+.lag { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--spalt); align-items: first baseline; padding-block: var(--luft); }
+.lag h2 { max-width: 14em; }
+.lag p:first-of-type { font-size: 20px; line-height: 1.5; }
+.lag div { display: grid; gap: 20px; max-width: 34em; }
+.lag a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Två paneler: avbrottet med en tänd lykta, vardagen med batterilagret */
+.delad { display: grid; grid-template-columns: 1fr 1fr; }
+.delad > div { display: flex; flex-direction: column; align-items: start; justify-content: center; min-height: clamp(420px, 35.5vw, 600px); padding: 64px calc(var(--spalt) / 2) 64px max(var(--marginal), (100vw - 1400px) / 2); background: var(--ink); color: var(--paper); }
+.delad > img + div { padding-inline: calc(var(--spalt) / 2) max(var(--marginal), (100vw - 1400px) / 2); background: #FFD5A4; color: var(--svart); }
+.delad > img { width: 100%; height: 0; min-height: 100%; object-fit: cover; }
+.delad p { max-width: 33em; margin-block: 16px 12px; }
+.delad .mer { margin-bottom: -14px; }
+.mer { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; font: 900 15px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+
+/* Verksamheter */
+.vilka .in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--spalt); align-items: first baseline; padding-block: var(--luft); }
+.vilka .mer { margin-top: 16px; }
+.vilka li { padding: 24px 0 20px; border-bottom: 1px solid var(--linje); font: 900 clamp(18px, 1.55vw, 22px)/1.2 var(--display); text-transform: uppercase; }
+.vilka li:first-child { padding-top: 0; }
+.vilka li:last-child { border-bottom: 0; }
+
+/* Guider och verktyg: kort där hela ytan är en länk */
+.guider { padding-block: var(--luft); background: var(--sand); box-shadow: 0 0 0 100vmax var(--sand); clip-path: inset(0 -100vmax); } /* sandfärgen går ut till fönstrets kanter */
+.guider header { display: grid; grid-template-columns: 1fr 1fr; gap: 16px var(--spalt); align-items: first baseline; }
+.guider header p { max-width: 25em; font-size: 20px; line-height: 1.5; }
+.guider ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 72px; }
+.guider li { position: relative; display: flex; flex-direction: column; align-items: start; min-height: 412px; padding: 32px; border-radius: 16px; background: #fff; }
+.guider li img { width: 100%; height: 100px; margin-bottom: 40px; object-fit: contain; object-position: 0 100%; }
+.guider small { font: 400 14px/1.3 var(--body); color: #5C5A54; }
+.guider h3 { min-height: 2.4em; margin-top: 10px; font: 900 19px/1.2 var(--display); text-transform: uppercase; hyphens: manual; }
+.guider .enheter { font: 700 18px/1.25 var(--body); letter-spacing: -.01em; text-transform: none; } /* mAh får inte bli MAH */
+.guider li p { margin-block: 10px 24px; font-size: 15px; }
+.guider .mer { margin: auto 0 -14px; }
+.guider .mer::before { content: ""; position: absolute; inset: 0 0 -4px; border-radius: 16px; } /* 4px extra under, så att kortet inte hoppar när det lyfter från musen */
+.guider li:hover .mer::after { translate: 5px 0; }
+.guider li:has(:focus-visible) { outline: 2px solid var(--svart); outline-offset: 3px; }
+.guider .mer:focus-visible { outline: 0; }
+
+.kontakt { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--spalt); align-items: first baseline; padding-block: var(--luft); }
+.kontakt p { max-width: 25em; margin-bottom: 32px; font-size: 20px; line-height: 1.5; }
+
+/* Natten: himlen bakom privatpersoner och sidfot */
+.natt { position: relative; isolation: isolate; overflow: hidden; background: url(img/stjarnor-stilla.svg) 50% 0 no-repeat, linear-gradient(#04141C, #0A2B39 45%, #17556D 82%); color: var(--paper); }
+.natt :focus-visible { outline-color: var(--orange); }
+
+/* Privatpersoner: något extra vid sidan av. Ficklampan lyser upp texten. */
+@property --sken { syntax: "<number>"; inherits: true; initial-value: 1; } /* 0 = släckt, 1 = tänd */
+.hemma { --kant: max(var(--marginal), (100vw - 1400px) / 2); --ton: max(50vw - 420px, 0px); --slut: linear-gradient(90deg, #000 calc(100% - var(--ton)), #000000C7 calc(100% - var(--ton) * .75), #00000073 calc(100% - var(--ton) * .5), #00000026 calc(100% - var(--ton) * .22), #0000); position: relative; height: 560px; background: radial-gradient(circle at calc(var(--kant) + 300px) 280px, rgb(253 146 21 / calc(.25 * var(--sken))), #FD921500 180px); } /* värmen runt linsen */
+/* Ljuset börjar i linsens kant, 85 % in på bilden, och sprider sig lika mycket uppåt och neråt. Den svaga kanten runt om är ströljus.
+   Allt ljus får plats i höjd, och till höger om texten tonar det ut (--slut), så att det aldrig klipps av. */
+.hemma::before, .hemma::after { content: ""; opacity: var(--sken); position: absolute; z-index: -1; inset: 0 0 0 calc(var(--kant) + 290px); background: linear-gradient(#FFD5A4B3, #FFD5A400 38% 62%, #FFD5A4B3), linear-gradient(90deg, #FFCF8A, #FFF1D9 22%, #FFF8EC 45%, #FFE7C2 calc(100% - var(--ton)), #FFB75E); clip-path: polygon(0 201px, 100% 80px, 100% 480px, 0 359px); -webkit-mask: var(--slut); mask: var(--slut); }
+.hemma::after { z-index: -2; background: linear-gradient(90deg, #FFB65C47, #FFE3B51A 45%, #FFE3B50A); clip-path: polygon(0 201px, 100% 16px, 100% 544px, 0 359px); }
+.hemma img { position: absolute; top: 200px; left: var(--kant); width: 345px; height: auto; -webkit-mask: var(--lins); mask: var(--lins); --lins: radial-gradient(11% 39.6% at 85.3% 49.9%, rgb(0 0 0 / calc(4 * var(--sken))) 98%, #000); } /* släckt lins: natten syns igenom. Linsen tänds före strålen, som annars syns genom den */
+.hemma div { position: absolute; top: 50%; left: calc(50% + var(--spalt) / 2); translate: 0 -50%; color: var(--svart); }
+.hemma h2 { max-width: 11em; }
+.hemma p { margin-block: 12px 8px; }
+.hemma .mer:focus-visible { outline-color: var(--svart); }
+
+/* Sidfot */
+/* Samma två spalter som resten av sidan, så att länkarna står under texten i ljuset */
+.fot { display: grid; grid-template-columns: 1fr 1fr; gap: 48px var(--spalt); padding-top: 48px; }
+.fot svg { display: block; width: 168px; height: auto; fill: currentColor; }
+.fot p { max-width: 30em; margin-top: 28px; }
+.fot ul { display: grid; grid-template: repeat(3, auto) / repeat(2, max-content); grid-auto-flow: column; gap: 0 72px; place-content: start; justify-items: start; margin-top: -12px; }
+.fot li a { position: relative; display: flex; align-items: center; min-height: 44px; font: 900 18px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.fot.in li a::after { inset-inline: 0; bottom: 9px; } /* hela ordet och närmare versalerna. .in behövs för att gå före den delade regeln med menyn */
+.fot :focus-visible { outline-color: var(--orange); } /* svart ring syns inte mot natten */
+/* Staden i landskapet. Den stora logotypen står mellan bergen och skogen och laddas cell för cell när den syns. */
+.scen { position: relative; left: 50%; width: max(100%, 1100px); aspect-ratio: 3600 / 1140; margin-top: 112px; translate: -50% 0; }
+.scen img { position: absolute; inset: 0; width: 100%; height: auto; }
+.scen :is(.stad, .slackt) { top: -22.8%; } /* landskapets överkant är 260 av 1140 ner i stadens bild */
+/* Släckta fönster ovanpå den tända staden, en del av staden för varje cell */
+.slackt { opacity: 0; clip-path: inset(0 var(--till) 0 var(--fran)); }
+.jatte { position: absolute; bottom: 81.5%; left: 50%; width: min(1400px, 100vw - 2 * var(--marginal)); height: auto; translate: -50% 0; fill: currentColor; }
+.jatte .tom { opacity: .18; }
+.jatte .cell:not(.cell ~ .cell ~ .cell) { fill: var(--orange); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fyll { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes tand { 35% { opacity: 1; } 50% { opacity: .3; } from { opacity: 0; } }
+  .jatte:not(.syns) :is(.cell, .knopp, .ord) { opacity: 0; }
+  .jatte.syns .cell { animation: fyll .45s .2s cubic-bezier(.4, 0, .2, 1) backwards; }
+  .jatte.syns .cell ~ .cell { animation-delay: .7s; }
+  .jatte.syns .cell ~ .cell ~ .cell { animation-delay: 1.2s; }
+  .jatte.syns .knopp { animation: tand .4s 1.6s backwards; }
+  .jatte.syns .ord { animation: fyll .9s 1.75s cubic-bezier(.2, .75, .15, 1) backwards; }
+  /* Strömmen når en del av staden när varje cell är full */
+  @keyframes slack { from { opacity: 1; } 35% { opacity: 0; } 50% { opacity: .7; } }
+  .jatte:not(.syns) ~ .slackt { opacity: 1; }
+  .jatte.syns ~ .slackt { animation: slack .5s var(--nar) backwards; }
+  /* Ficklampan blinkar till och tänds */
+  @keyframes lampa { from { --sken: 0; } 14% { --sken: .7; } 28% { --sken: .08; } }
+  .hemma.vantar:not(.syns) { --sken: 0; opacity: 1; }
+  .hemma.vantar.syns { animation: lampa .9s .15s ease-out backwards; }
+}
+
+/* Länkarna får inte plats på en rad: visa menyn */
+/* Simuleringen: litet kort i hörnet, från slutet av heron till natten längst ner. Krysset gömmer det under besöket.
+   Vid pekning går strömmen i den lilla bilden, och bara skolan med batteri lyser. */
+.sim { position: fixed; z-index: 4; right: 24px; bottom: 24px; border-radius: 16px; background: var(--card); color: var(--paper); box-shadow: 0 0 0 1px #F5F0E533, 0 16px 40px #04141C40; }
+.sim:not(.fram) { visibility: hidden; opacity: 0; translate: 0 16px; }
+.sim .oppna { width: 100%; padding-left: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 18px; height: 96px; padding-right: 22px; border-radius: inherit; }
+/* Bilden går ut till kortets kant och tonar in i det */
+.sim .oppna > span:first-child { position: relative; flex: none; overflow: hidden; width: 118px; height: 100%; border-radius: 16px 0 0 16px; -webkit-mask: linear-gradient(90deg, #000 62%, #0000); mask: linear-gradient(90deg, #000 62%, #0000); }
+.sim img { width: 100%; height: 100%; object-fit: cover; }
+.sim img + img { position: absolute; inset: 0; opacity: 0; }
+.sim .oppna:is(:hover, :focus-visible) img + img { opacity: 1; }
+.sim small { display: block; font-size: 14px; line-height: 20px; color: #C5D8DD; }
+.sim strong { display: block; margin-top: 5px; font: 900 17px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+/* Startknappen. Hela kortet är länken. */
+.sim .oppna > svg { box-sizing: border-box; flex: none; width: 48px; height: 48px; padding: 15px 13px 15px 17px; border-radius: 50%; background: var(--orange); color: var(--svart); }
+.sim .oppna:is(:hover, :focus-visible) > svg { scale: 1.08; background: var(--paper); }
+/* Krysset sitter på hörnet. Ytan att trycka på är 44 px. */
+.sim .bort { position: absolute; top: -22px; right: -14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.sim .bort svg { box-sizing: content-box; width: 8px; height: 8px; padding: 8px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 1px #F5F0E540; }
+.sim .bort:hover svg { background: var(--paper); color: var(--svart); }
+/* Dialogen bakom hörnkortet */
+.samhalle { width: min(960px, 100% - 32px); max-width: none; margin: auto; /* nollställningen överst tar bort dialogens centrering */ max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: var(--card); color: var(--paper); box-shadow: 0 0 0 1px #F5F0E533, 0 24px 64px #04141C80; }
+.samhalle::backdrop { background: #04141CB3; }
+.samhalle img { box-sizing: content-box; width: 100%; height: auto; padding-top: clamp(40px, 8vw, 96px); background: linear-gradient(#04141C, #0A2B39 45%, var(--ink)); }
+.samhalle div { padding: 28px 32px 32px; }
+.samhalle small { display: inline-block; padding: 6px 12px 5px; border-radius: 32px; background: #F5F0E51A; color: #C5D8DD; font-size: 13px; line-height: 1; }
+.samhalle h2 { margin-top: 14px; }
+.samhalle form button { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #0B3242CC; color: var(--paper); cursor: pointer; }
+.samhalle form button:hover { background: var(--paper); color: var(--svart); }
+.samhalle :focus-visible { outline-color: var(--orange); }
+.sim :focus-visible { outline-color: var(--orange); outline-offset: 2px; }
+
+@media (max-width: 1180px) {
+  .topp > nav { display: none; }
+  .meny { display: block; }
+  .guider ul { grid-template-columns: 1fr 1fr; }
+  .guider li { min-height: 372px; }
+}
+
+@media (max-width: 820px) {
+  :root { --marginal: 20px; --luft: 104px; --topp: 72px; --tunn: 56px; }
+  .logo svg { width: 190px; }
+  .topp.rullad .logo svg { width: 172px; }
+  .hero { --kort: 340px; padding-top: 112px; }
+  .hero::before, .stjarnor { bottom: 170px; }
+  .kort { margin-top: 48px; gap: 12px; }
+  .kort a { padding: 24px; }
+  .kort .privat { padding: 12px 24px 12px 20px; gap: 16px; }
+  .hus { height: 78%; }
+  .lag { grid-template-columns: 1fr; }
+  .lag p:first-of-type, .guider header p, .kontakt p { font-size: 18px; }
+  .delad { grid-template-columns: 1fr; }
+  .delad > div:nth-child(n) { min-height: 0; padding: 48px var(--marginal) 56px; }
+  .delad > img { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+  .delad > div:first-child { order: 1; }
+  .delad > div:first-child + img ~ * { order: 2; }
+  .vilka .in { grid-template-columns: 1fr; }
+  .guider header { grid-template-columns: 1fr; }
+  .guider ul { margin-top: 36px; gap: 12px; }
+  .kontakt { grid-template-columns: 1fr; }
+  .fot { grid-template-columns: 1fr; padding-top: 24px; }
+  .fot ul { gap: 0 48px; }
+  .scen { margin-top: 88px; }
+  /* Ljuset faller neråt i stället, över hela bredden */
+  .hemma { --slut: linear-gradient(#000 calc(100% - 120px), #000000B3 calc(100% - 84px), #0000004D calc(100% - 42px), #0000); height: auto; padding: 244px var(--marginal) 124px; background: radial-gradient(circle at 50% 152px, rgb(253 146 21 / calc(.2 * var(--sken))), #FD921500 110px); }
+  .hemma::before, .hemma::after { inset: 0; background: linear-gradient(90deg, #FFD5A499, #FFD5A400 38% 62%, #FFD5A499), linear-gradient(#FFCF8A 150px, #FFF1D9 220px, #FFF8EC 320px, #FFE7C2 calc(100% - 120px), #FFB75E); clip-path: polygon(calc(50% - 34px) 152px, calc(50% + 34px) 152px, 100% 232px, 100% 100%, 0 100%, 0 232px); }
+  .hemma::after { inset: 0; background: linear-gradient(#FFB65C47 150px, #FFE3B517 240px); clip-path: polygon(calc(50% - 34px) 152px, calc(50% + 34px) 152px, 100% 196px, 100% 100%, 0 100%, 0 196px); }
+  .hemma img { top: 64px; left: calc(50% - 75px); width: 150px; rotate: 90deg; }
+  .hemma div { position: static; translate: none; }
+}
+@media (max-width: 600px) {
+  :root { --luft: 80px; }
+  .sim { right: 16px; bottom: 16px; }
+  .sim .oppna { gap: 12px; height: 76px; padding-right: 16px; }
+  .sim .oppna > span:first-child { width: 84px; }
+  .sim small { font-size: 13px; line-height: 18px; }
+  .sim strong { font-size: 15px; }
+  .sim .oppna > svg { width: 44px; height: 44px; padding: 14px 12px 14px 16px; }
+  .hero { --kort: 310px; }
+  .hero::before, .stjarnor { bottom: 300px; }
+  .kort { grid-template-columns: 1fr; }
+  .privat img { width: 72px; height: auto; } /* bred bild: bredden styr, så att pilen får plats */
+  .guider ul { grid-template-columns: 1fr; }
+  .guider li { display: grid; grid-template-columns: 76px 1fr; column-gap: 20px; min-height: 0; padding: 24px 20px 14px; }
+  .guider li img { grid-row: 1 / 6; height: 76px; margin: 0; object-position: 50% 0; }
+  .guider li > :not(img) { grid-column: 2; }
+  .guider h3 { min-height: 0; margin-top: 4px; font-size: 18px; }
+  .guider li p { margin-block: 6px 4px; }
+  .guider .mer { margin: 0; }
+}
+/* De minsta telefonerna: rubriken och pilen får platsen */
+@media (max-width: 359px) { .privat img { display: none; } }
+@media (prefers-reduced-motion: reduce) { .topp, .topp *, .topp *::after, .fot a::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+
+<header class="topp">
+  <a class="logo" href="./"><svg role="img" aria-label="Batteriberedskap" viewBox="0 0 160.02 15"><g fill-rule="evenodd"><path class="ladd" d="M2.6 1h2.6v13H2.6A2.6 2.6 0 0 1 0 11.4V3.6A2.6 2.6 0 0 1 2.6 1m3.9 0h5.2v13H6.5z"/><path fill="currentColor" d="M13 1h2.6a2.6 2.6 0 0 1 2.6 2.6v7.8a2.6 2.6 0 0 1-2.6 2.6H13zm6.18 3.9h.84a.8.8 0 0 1 .78.78v3.64a.8.8 0 0 1-.78.78h-.85z"/></g><path id="namn" fill="currentColor" d="M33.06 5.55c.06-1.9-1.34-3.05-3.25-3.05H25.8v10h4.08c2.22 0 3.3-.97 3.56-2.58a2.54 2.54 0 0 0-1.41-2.74 2 2 0 0 0 1.03-1.63m-4.72.86V4.63h1.47c1.27 0 1.23 1.78 0 1.78m-1.47 3.87V8.23h1.47c1.5 0 1.53 2.05 0 2.05m9.66-7.78h-2.3l-3.49 10h2.71l.62-2h2.67l.65 2h2.72m-5.47-4.25.73-2.93h.07l.7 2.93m10.97-3.36v-2.4h-7.87v2.4h2.66v7.61h2.56V4.89m11.06 0v-2.4h-7.87v2.4h2.65v7.61h2.56V4.89m6.34-.02h4.4V2.5H59.6v10h6.96v-2.39h-4.4v-1.5h4.05V6.44h-4.06m11.22 6.07h3.15l-2.73-3.43C75 8.7 75.75 7.65 75.75 5.8c-.05-2.34-1.65-3.29-3.71-3.29h-4v10h2.56V9.32h.45m-.45-2.17v-2.3h1.48c1.6 0 1.6 2.3 0 2.3m7.76-4.65H77.3v10h2.53m8.98-6.95c.05-1.9-1.34-3.05-3.25-3.05h-4.01v10h4.08c2.22 0 3.3-.97 3.56-2.58a2.54 2.54 0 0 0-1.41-2.74 2 2 0 0 0 1.03-1.63m-4.72.86V4.63h1.47c1.27 0 1.23 1.78 0 1.78m-1.47 3.87V8.23h1.47c1.5 0 1.53 2.05 0 2.05m7.5-5.4h4.4V2.5H90.5v10h6.97v-2.39h-4.41v-1.5h4.05V6.44h-4.05m11.21 6.07h3.15l-2.72-3.43c1.21-.38 1.96-1.43 1.96-3.28-.05-2.34-1.65-3.29-3.71-3.29h-4v10h2.56V9.32h.45m-.45-2.17v-2.3h1.48c1.6 0 1.6 2.3 0 2.3m7.78-2.28h4.4V2.5h-6.95v10h6.96v-2.39h-4.4v-1.5h4.05V6.44h-4.06m5.9-3.93v10h3.73c2.01.01 3.89-.99 3.89-3.3V5.86c0-2.33-1.88-3.35-3.89-3.35m-1.2 7.63V4.86h1.29c.85 0 1.26.4 1.26 1.06v3.12c0 .65-.4 1.09-1.26 1.09m4.82.7a4.4 4.4 0 0 0 3.4 1.81c1.84 0 3.87-1.06 3.95-3 .12-2.45-1.66-3.07-3.44-3.4-.78-.17-1.3-.45-1.33-.93.04-1.16 1.84-1.2 2.88-.08l1.65-1.28a4.1 4.1 0 0 0-3.41-1.6c-1.84 0-3.62 1.04-3.62 3 0 1.91 1.47 2.93 3.08 3.18.82.11 1.74.44 1.7 1-.06 1.08-2.27 1.02-3.27-.2m9.54-3.13V2.5h-2.55v10h2.55V9.04l.08-.11 2.56 3.57h3.2l-3.94-5.17 3.96-4.83h-3.15m8.84 0h-2.3l-3.5 10h2.72l.62-2h2.67l.65 2h2.71m-5.46-4.25.73-2.93h.07l.7 2.93m4.77 4.25h2.53V9.58h1.48a3.46 3.46 0 0 0 3.64-3.55 3.45 3.45 0 0 0-3.66-3.53h-4m2.54 4.83V4.86h1.46c1.53-.02 1.53 2.48 0 2.47"/></svg></a>
+  <nav aria-label="Huvudmeny">
+    <!-- Undersidorna finns inte än: länkarna i dukarna går till rätt del av testsidan. -->
+    <ul>
+      <li>
+        <button type="button" aria-expanded="false" aria-controls="duk-kommuner">Kommuner</button>
+        <div class="duk" id="duk-kommuner">
+          <div><a class="rubrik" href="https://batteriberedskap.cebonsales.workers.dev/#kommuner">Kommuner</a><p>Reservkraft till äldreomsorg, vatten, avlopp och trygghetspunkter.</p></div>
+          <ul>
+            <li><a href="https://batteriberedskap.cebonsales.workers.dev/#kommuner">Fem steg till batteriberedskap</a></li>
+            <li><a href="https://batteriberedskap.cebonsales.workers.dev/#kommuner">Batterilager eller aggregat?</a></li>
+            <li><a href="https://batteriberedskap.cebonsales.workers.dev/#kommuner">Trygghetspunkter</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <button type="button" aria-expanded="false" aria-controls="duk-myndigheter">Myndigheter</button>
+        <div class="duk" id="duk-myndigheter">
+          <div><a class="rubrik" href="https://batteriberedskap.cebonsales.workers.dev/#myndigheter">Myndigheter</a><p>Håll ledning och samband igång, och ställ rätt krav när ni köper in.</p></div>
+          <ul>
+            <li><a href="https://batteriberedskap.cebonsales.workers.dev/#myndigheter">Upphandla för kris</a></li>
+            <li><a href="https://batteriberedskap.cebonsales.workers.dev/#myndigheter">Ledning, samband och fält</a></li>
+            <li><a href="https://batteriberedskap.cebonsales.workers.dev/#myndigheter">Personalen är en del av beredskapen</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <button type="button" aria-expanded="false" aria-controls="duk-privatpersoner">Privatpersoner</button>
+        <div class="duk" id="duk-privatpersoner">
+          <div><a class="rubrik" href="https://batteriberedskap.cebonsales.workers.dev/#privatpersoner">Privatpersoner</a><p>En checklista för el hemma och råd om hur du förvarar batterier.</p></div>
+          <ul>
+            <li><a href="https://batteriberedskap.cebonsales.workers.dev/#privatpersoner">Checklista</a></li>
+            <li><a href="https://batteriberedskap.cebonsales.workers.dev/#privatpersoner">Vad du behöver driva</a></li>
+            <li><a href="https://batteriberedskap.cebonsales.workers.dev/#privatpersoner">Tre vanor som gör skillnad</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="https://batteriberedskap.cebonsales.workers.dev/#kunskap">Aktuellt</a></li>
+      <li><a href="https://batteriberedskap.cebonsales.workers.dev/#om">Om oss</a></li>
+    </ul>
+  </nav>
+  <!-- Smala skärmar: hela skärmen blir meny. Bara en av menyerna visas åt gången. -->
+  <details class="meny">
+    <summary><span>Meny</span><span>Stäng</span></summary>
+    <nav aria-label="Huvudmeny">
+      <a href="https://batteriberedskap.cebonsales.workers.dev/#kommuner"><span>Kommuner<small>Reservkraft till omsorg och vatten.</small></span></a>
+      <a href="https://batteriberedskap.cebonsales.workers.dev/#myndigheter"><span>Myndigheter<small>Håll ledning och samband igång.</small></span></a>
+      <a class="liten" href="https://batteriberedskap.cebonsales.workers.dev/#privatpersoner">Privatpersoner</a>
+      <div><a href="https://batteriberedskap.cebonsales.workers.dev/#kunskap">Aktuellt</a><a href="https://batteriberedskap.cebonsales.workers.dev/#om">Om oss</a></div>
+      <a class="btn" href="https://batteriberedskap.cebonsales.workers.dev/#om">Kontakta oss</a>
+    </nav>
+  </details>
+</header>
+
+<main id="innehall">
+  <section class="hero">
+    <div class="stjarnor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="in">
+      <h1>Smart energiplanering gör dig mer beredd</h1>
+    </div>
+    <div class="kort">
+      <a href="https://batteriberedskap.cebonsales.workers.dev/#kommuner">
+        <span class="hus" data-hus="skola"><img src="img/skola-kort.webp" width="1200" height="880" alt=""><span><i style="--x:75.4;--y:68.5"></i></span></span>
+        <div><small>Beredskap för</small><h2>Kommuner</h2></div>
+      </a>
+      <a href="https://batteriberedskap.cebonsales.workers.dev/#myndigheter">
+        <span class="hus" data-hus="sjukhus"><img src="img/sjukhus-kort.webp" width="1200" height="880" alt=""><span><i style="--x:21.2;--y:59.2"></i><i style="--x:56.3;--y:86.8"></i></span></span>
+        <div><small>Beredskap för</small><h2>Myndigheter</h2></div>
+      </a>
+      <a class="privat" href="https://batteriberedskap.cebonsales.workers.dev/#privatpersoner">
+        <img src="img/mobil-natt.webp" width="480" height="275" alt="">
+        <div><small>Beredskap för</small><h2>Privatpersoner</h2></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="lag in">
+    <h2>Nya krav på beredskap från 2027</h2>
+    <div>
+      <p>Från den 1 januari 2027 ska kommuner och regioner kunna upprätthålla sin samhällsviktiga verksamhet vid kriser och höjd beredskap.</p>
+      <p>Lagen säger inte hur elen ska lösas. Men äldreomsorg, vatten, avlopp och ledning stannar utan el, så reservkraften behöver finnas med i planeringen. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_he01f%C3%B6u5/">Läs beslutet hos riksdagen</a></p>
+    </div>
+  </section>
+
+  <section class="delad">
+    <div>
+      <h2>När inget fungerar</h2>
+      <p>I en kris måste det viktigaste fortsätta gå: medicinteknik, servrar, kylar och kommunikation. Med rätt batterilager klarar verksamheten avbrottet.</p>
+      <a class="mer" href="https://batteriberedskap.cebonsales.workers.dev/#kommuner" aria-label="Läs mer: När inget fungerar">Läs mer</a>
+    </div>
+    <img src="img/foto-avbrott.webp" width="640" height="427" alt="" loading="lazy">
+    <img src="img/foto-vardag.webp" width="1280" height="854" alt="" loading="lazy">
+    <div>
+      <h2>Ta kontroll över vardagen</h2>
+      <p>Ett batterilager gör nytta även när elnätet fungerar. Det lagrar egen solel, kapar dyra effekttoppar och jämnar ut elanvändningen över dygnet. För offentlig sektor är det ett sätt att ta ansvar för sin egen förmåga att leverera samhällsservice.</p>
+      <a class="mer" href="https://batteriberedskap.cebonsales.workers.dev/#kunskap" aria-label="Läs mer: Ta kontroll över vardagen">Läs mer</a>
+    </div>
+  </section>
+
+  <section class="vilka">
+    <div class="in">
+      <div>
+        <h2>Vilka verksamheter behöver batteriberedskap?</h2>
+        <a class="mer" href="https://batteriberedskap.cebonsales.workers.dev/#kommuner">Se de fem stegen för kommuner</a>
+      </div>
+      <ul>
+        <li>Sjukhus och vårdcentraler</li>
+        <li>Äldreboenden och <span style="white-space: nowrap">LSS-boenden</span></li>
+        <li>Skolor och kommunala fastigheter</li>
+        <li>Räddningstjänst</li>
+        <li>Teknisk förvaltning</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="guider in">
+    <header>
+      <h2>Guider och verktyg</h2>
+      <p>Räkna ut hur mycket el ni behöver, och läs på innan ni väljer lösning.</p>
+    </header>
+    <ul>
+      <li>
+        <img src="img/powerstation-dag.webp" width="480" height="440" alt="" loading="lazy">
+        <small>Verktyg</small>
+        <h3>Elbehovs&shy;kalkylator</h3>
+        <p>Välj apparater och antal dagar. Du får svaret i wattimmar.</p>
+        <a class="mer" href="https://batteriberedskap.cebonsales.workers.dev/#verktyg" aria-label="Räkna nu: Elbehovskalkylator">Räkna nu</a>
+      </li>
+      <li>
+        <img src="img/energilager-dag.webp" width="560" height="462" alt="" loading="lazy">
+        <small>Guide</small>
+        <h3>Batterilager eller aggregat?</h3>
+        <p>Två sätt att ordna reservkraft, och vad som passar när.</p>
+        <a class="mer" href="https://batteriberedskap.cebonsales.workers.dev/#kommuner" aria-label="Läs guiden: Batterilager eller aggregat?">Läs guiden</a>
+      </li>
+      <li>
+        <img src="img/engangsbatterier-dag.webp" width="480" height="465" alt="" loading="lazy">
+        <small>Guide</small>
+        <h3 class="enheter">Wh, mAh och W</h3>
+        <p>Vad enheterna på batteriet betyder och hur du jämför produkter.</p>
+        <a class="mer" href="https://batteriberedskap.cebonsales.workers.dev/#kunskap" aria-label="Läs guiden: Wh, mAh och W">Läs guiden</a>
+      </li>
+      <li>
+        <img src="img/brandslackare-dag.webp" width="317" height="480" alt="" loading="lazy">
+        <small>Guide</small>
+        <h3>Ladda litium&shy;batterier säkert</h3>
+        <p>Fler batterier betyder mer laddning. Så minskar ni brandrisken.</p>
+        <a class="mer" href="https://batteriberedskap.cebonsales.workers.dev/#kunskap" aria-label="Läs guiden: Ladda litiumbatterier säkert">Läs guiden</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="kontakt in">
+    <h2>Vill ni komma igång?</h2>
+    <div>
+      <p>Berätta vilka verksamheter som måste fungera, så hjälper vi er att ta reda på vad som krävs.</p>
+      <a class="btn" href="https://batteriberedskap.cebonsales.workers.dev/#om">Kontakta oss</a>
+    </div>
+  </section>
+</main>
+
+<!-- Natten: privatpersoner och sidfot delar himmel -->
+<div class="natt">
+  <aside class="hemma" aria-labelledby="hemma">
+    <img src="img/ficklampa-natt.webp" width="760" height="353" alt="" loading="lazy">
+    <div>
+      <h2 id="hemma">Vill du förbereda dig hemma?</h2>
+      <p>Vi har en checklista för privatpersoner också.</p>
+      <a class="mer" href="https://batteriberedskap.cebonsales.workers.dev/#privatpersoner">Till checklistan</a>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="fot in">
+      <div>
+        <a href="https://www.cebon.com/" aria-label="Cebon"><svg viewBox="0 0 1279 283" aria-hidden="true"><path d="M141.6,0C62.8,0,0,61.3,0,141.3c0,80.4,62.8,141.3,141.6,141.3c50.6,0,93-24.9,115.4-63l-32.6-24.4c-18.8,29.4-46.5,47.2-82.4,47.2c-55.5,0-97.1-42.7-97.1-101.1S86.5,40.2,142,40.2c35.9,0,63.6,17.8,82.4,47.2L257,63C234.2,24.9,192.1,0,141.6,0z"/><path d="M477.6,4.6h-177V278h181.9v-39.4H343.8V152h100.8v-38.1H343.8v-70h133.8L477.6,4.6L477.6,4.6z"/><path fill-rule="evenodd" d="M699.7,77.5c0,21.1-8.2,38.9-22.8,51.4c31.8,10.4,50.6,35.6,50.6,69.6c0,46-34.3,79.6-87.3,79.6H524.7V4.6h94.2C667.9,4.6,699.7,34.8,699.7,77.5z M656.4,79.6c0-22-14.3-36.5-41.6-36.5h-47.7v73.8v18.9v18.9v84.9h69.4c30.6,0,47.3-16.6,47.3-42.3s-16.7-42.7-47.3-42.7h-41.3v-18.9v-18.9h19.7C642.2,116.8,656.4,101.5,656.4,79.6z"/><path d="M1234.3,11.2v164.4L1065.7,10.1v271.3h44.7v-164L1279,282.6V11.2H1234.3z"/><path d="M890.2,0C811.8,0,749,61.3,749,141.3s62.4,141.3,141.2,141.3c77.9,0,141.6-60.9,141.6-141.3C1031.7,61.3,968.1,0,890.2,0z M890.6,40.2c55.1,0,96.7,43.1,96.7,100.7c0,58.8-41.6,101.5-96.7,101.5c-55.9,0-96.7-42.7-96.7-101.5C793.9,82.9,834.7,40.2,890.6,40.2z"/></svg></a>
+        <p>Batteriberedskap är ett initiativ från Cebon Group. Med drygt 40 års erfarenhet av batterier, energilagring och brandsäkerhet hjälper Cebon offentliga verksamheter, företag och hushåll att bygga hållbara energisystem.</p>
+      </div>
+      <ul>
+        <li><a href="https://batteriberedskap.cebonsales.workers.dev/#kommuner">Kommuner</a></li>
+        <li><a href="https://batteriberedskap.cebonsales.workers.dev/#myndigheter">Myndigheter</a></li>
+        <li><a href="https://batteriberedskap.cebonsales.workers.dev/#privatpersoner">Privatpersoner</a></li>
+        <li><a href="https://batteriberedskap.cebonsales.workers.dev/#kunskap">Aktuellt</a></li>
+        <li><a href="https://batteriberedskap.cebonsales.workers.dev/#om">Om oss</a></li>
+      </ul>
+    </div>
+    <!-- Lagren ligger i ordning bakifrån. Görs om med render/landskap.py och render/stad_slackt.py. -->
+    <div class="scen" aria-hidden="true">
+      <img src="img/landskap-langst.svg" width="3600" height="1140" alt="" loading="lazy">
+      <svg class="jatte" viewBox="0 0 160.02 15"><path class="tom" d="M2.6 1h2.6v13H2.6A2.6 2.6 0 0 1 0 11.4V3.6A2.6 2.6 0 0 1 2.6 1M6.5 1h5.2v13H6.5zM13 1h2.6a2.6 2.6 0 0 1 2.6 2.6v7.8a2.6 2.6 0 0 1-2.6 2.6H13z"/><use class="tom" href="#namn"/><path class="cell" d="M2.6 1h2.6v13H2.6A2.6 2.6 0 0 1 0 11.4V3.6A2.6 2.6 0 0 1 2.6 1"/><path class="cell" d="M6.5 1h5.2v13H6.5z"/><path class="cell" d="M13 1h2.6a2.6 2.6 0 0 1 2.6 2.6v7.8a2.6 2.6 0 0 1-2.6 2.6H13z"/><path class="knopp" d="M19.18 4.9h.84a.8.8 0 0 1 .78.78v3.64a.8.8 0 0 1-.78.78h-.85z"/><use class="ord" href="#namn"/></svg>
+      <img src="img/landskap-bakom.svg" width="3600" height="1140" alt="" loading="lazy">
+      <img class="stad" src="img/stad-tat-natt.webp" width="3600" height="1150" alt="" loading="lazy">
+      <img class="slackt" style="--fran:0%;--till:79%;--nar:.55s" src="img/stad-slackt.webp" width="3600" height="1150" alt="" loading="lazy">
+      <img class="slackt" style="--fran:21%;--till:52.6%;--nar:1.05s" src="img/stad-slackt.webp" width="3600" height="1150" alt="" loading="lazy">
+      <img class="slackt" style="--fran:47.4%;--till:22.8%;--nar:1.55s" src="img/stad-slackt.webp" width="3600" height="1150" alt="" loading="lazy">
+      <img class="slackt" style="--fran:77.2%;--till:0%;--nar:1.9s" src="img/stad-slackt.webp" width="3600" height="1150" alt="" loading="lazy">
+      <img src="img/landskap-framfor.svg" width="3600" height="1140" alt="" loading="lazy">
+    </div>
+  </footer>
+</div>
+
+<aside class="sim" aria-label="Simulering">
+  <button type="button" class="oppna" aria-haspopup="dialog">
+    <span><img src="img/sim-natt.webp" width="288" height="288" alt="" loading="lazy"><img src="img/sim-avbrott.webp" width="288" height="288" alt="" loading="lazy"></span>
+    <span><small>Simulering i 3D</small><strong>Starta strömavbrott</strong></span>
+    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2v14l13-7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+  <button type="button" class="bort" aria-label="Stäng"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+</aside>
+<!-- Platshållare tills 3D-samhället är klart att visa -->
+<dialog class="samhalle" aria-labelledby="samhalle-rubrik" closedby="any">
+  <img src="img/stad-tat-natt.webp" width="3600" height="1150" alt="En stad med tända fönster i natten" loading="lazy">
+  <div><small>Koncept · WIP</small><h2 id="samhalle-rubrik">Interaktiv samhällsbild i 3D</h2></div>
+  <form method="dialog"><button aria-label="Stäng"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button></form>
+</dialog>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+<script>
+// Dukarna i toppen: öppnas med mus, tryck eller tangentbord. Esc, klick utanför eller lämnat fokus stänger.
+const topp = document.querySelector('.topp'), val = [...topp.querySelectorAll('[aria-controls]')], meny = topp.querySelector('.meny');
+let vantar;
+const visa = knapp => {
+  clearTimeout(vantar);
+  topp.classList.toggle('byter', !!knapp && val.some(v => v.ariaExpanded === 'true'));
+  val.forEach(v => v.setAttribute('aria-expanded', v === knapp));
+};
+topp.querySelectorAll('nav > ul > li').forEach(li => li.addEventListener('pointerenter', e => {
+  if (e.pointerType !== 'mouse') return;
+  clearTimeout(vantar);
+  vantar = setTimeout(visa, 90, li.querySelector('[aria-controls]'));
+}));
+topp.addEventListener('pointerleave', e => {
+  if (e.pointerType !== 'mouse') return;
+  clearTimeout(vantar);
+  vantar = setTimeout(visa, 200);
+});
+// Musen har redan öppnat duken, så ett musklick ska inte stänga den igen
+val.forEach(v => v.addEventListener('click', e => visa(v.ariaExpanded === 'true' && e.pointerType !== 'mouse' ? null : v)));
+topp.addEventListener('focusout', e => { if (e.relatedTarget && !topp.contains(e.relatedTarget)) visa(); });
+document.addEventListener('pointerdown', e => { if (!topp.contains(e.target)) visa(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const oppen = val.find(v => v.ariaExpanded === 'true');
+  if (oppen?.nextElementSibling.contains(document.activeElement)) oppen.focus();
+  visa();
+  if (meny.open) { meny.open = false; meny.querySelector('summary').focus(); }
+});
+// Menyn på smala skärmar ska inte ligga kvar öppen när fönstret blir brett
+matchMedia('(min-width: 1181px)').addEventListener('change', () => { meny.open = false; visa(); });
+// Toppen göms på väg ner och visas på väg upp. Över herons himmel är den genomskinlig, efter den vit.
+const hero = document.querySelector('.hero');
+const farg = () => topp.classList.toggle('vit', scrollY > hero.offsetHeight - parseFloat(getComputedStyle(hero, '::before').bottom) - 60);
+let forra = scrollY;
+const rulla = () => {
+  const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight)); // studsen i Safari räknas inte
+  farg();
+  if (y <= 40) topp.classList.remove('rullad', 'dold');
+  else if (Math.abs(y - forra) < 6) return; // små darrningar
+  else if (y < forra) { topp.classList.remove('dold'); topp.classList.add('rullad'); }
+  else if (!meny.open && !topp.querySelector(':focus-visible')) { topp.classList.add('dold'); visa(); }
+  forra = y;
+};
+addEventListener('scroll', rulla, { passive: true });
+topp.addEventListener('focusin', () => topp.classList.remove('dold'));
+// Byt till smal först när den är utom synhåll
+topp.addEventListener('transitionend', e => { if (e.target === topp && topp.matches('.dold')) topp.classList.add('rullad'); });
+if (scrollY > 40) topp.classList.add('rullad');
+farg();
+// Kortet i hörnet: visas efter heron, göms i natten längst ner så att det inte täcker texten där
+const sim = document.querySelector('.sim'), fot = document.querySelector('.natt');
+const visaSim = () => sim.classList.toggle('fram', scrollY > hero.offsetHeight - innerHeight / 2 && fot.getBoundingClientRect().top > innerHeight);
+if (sessionStorage.getItem('sim') === 'stangd') sim.remove();
+else { addEventListener('scroll', visaSim, { passive: true }); visaSim(); }
+const samhalle = document.querySelector('.samhalle');
+sim.querySelector('.oppna').addEventListener('click', () => samhalle.showModal());
+samhalle.addEventListener('click', e => { if (e.target === samhalle) samhalle.close(); }); // klick utanför, för webbläsare utan closedby
+sim.querySelector('.bort').addEventListener('click', () => { sessionStorage.setItem('sim', 'stangd'); sim.remove(); });
+
+// Allt som väntar på att komma in i bild får klassen syns, en gång. Det som syns samtidigt kommer efter varandra.
+const nar = (delar, val) => {
+  const oga = new IntersectionObserver(alla => alla.filter(e => e.isIntersecting).forEach((e, i) => {
+    if (!val) e.target.style.animationDelay = `${i * .08}s`;
+    e.target.classList.add('syns');
+    oga.unobserve(e.target);
+  }), val ?? { rootMargin: '0px 0px -12%' });
+  delar.forEach(d => oga.observe(d));
+};
+// Logotypen i sidfoten laddas och staden tänds när man har rullat så långt att båda syns
+nar([document.querySelector('.jatte')], { threshold: .5, rootMargin: '0px 0px -240px' });
+// Bara det som ligger under skärmkanten väntar, så att inget som redan syns försvinner
+const under = urval => [...document.querySelectorAll(urval)].filter(d => d.getBoundingClientRect().top > innerHeight && (d.classList.add('vantar'), true));
+nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka li, .guider header > *, .guider li, .kontakt > *'));
+nar(under('.hemma'), { rootMargin: '0px 0px -35%' });
+
+// Korten: byggnaden snurrar sakta, som på en skivtallrik, när man pekar på kortet eller når det med tangentbordet. Då och då tänds eller släcks ett fönster. three.js och modellerna hämtas när sidan har laddat klart.
+// Vid reducerad rörelse, databesparing och om något inte går att hämta blir stillbilden kvar.
+const FART = 36, lugn = matchMedia('(prefers-reduced-motion: reduce)'), mus = matchMedia('(hover: hover)'); // grader per sekund: ett varv på 10 s
+const kort = [...document.querySelectorAll('.hus')].map(hus => {
+  const lank = hus.closest('a');
+  let rita, hamtad, varv = 0, fart = 0, mal = null, andas = 0, styrka = 0, tid, ram = 0;
+  const bild = nu => {
+    const dt = Math.max(0, Math.min((nu - tid) / 1000, .05)); // efter ett hack fortsätter den där den var
+    tid = nu;
+    const pekad = !lugn.matches && (mus.matches && lank.matches(':hover') || lank.matches(':focus-visible'));
+    if (pekad) {
+      mal = null;
+      fart += (FART - fart) * (1 - Math.exp(-dt / .45));
+      andas += dt;
+    } else { // rullar ut till närmaste hörn, helst framåt: aldrig ett snabbt varv tillbaka. 2,6 är kritiskt dämpat, så den studsar inte.
+      mal ??= Math.round((varv + fart * .5) / 90) * 90;
+      fart += (2.6 * 2.6 * (mal - varv) - 2 * 2.6 * fart) * dt;
+    }
+    varv += fart * dt;
+    styrka += (pekad - styrka) * (1 - Math.exp(-dt / (pekad ? .5 : .15))); // skenet släcks direkt när musen lämnar, före rörelsen
+    const framme = !pekad && Math.abs(mal - varv) < .05 && Math.abs(fart) < .3 && styrka < .01;
+    if (framme) { varv = mal % 360; fart = styrka = andas = 0; mal = null; }
+    const tonar = rita.lampor.tona(dt);
+    rita(varv, styrka * (1 - Math.cos(andas * 1.75)) / 2);
+    if (pekad) hus.classList.add('snurrar');
+    ram = framme && !tonar ? 0 : requestAnimationFrame(bild);
+  };
+  const starta = () => { if (rita && !ram) { tid = performance.now(); ram = requestAnimationFrame(bild); } };
+  for (const h of ['pointerenter', 'pointerleave', 'focus', 'blur']) lank.addEventListener(h, starta);
+  return async () => {
+    if (hamtad) return;
+    hamtad = true;
+    const duk = document.createElement('canvas');
+    duk.style.visibility = 'hidden';
+    duk.addEventListener('webglcontextlost', () => { cancelAnimationFrame(ram); rita = null; duk.remove(); hus.classList.remove('snurrar'); });
+    hus.querySelector('img').after(duk);
+    try {
+      const { bygg } = await import('./snurra.js');
+      const klar = await bygg(duk, `img/${hus.dataset.hus}.modell`);
+      klar(0);
+      rita = klar; duk.style.visibility = '';
+      starta();
+      const lampa = () => {
+        if (!lugn.matches && !document.hidden && rita && scrollY < hero.offsetHeight) { rita.lampor.vaxla(); starta(); }
+        setTimeout(lampa, 900 + Math.random() * 2200);
+      };
+      lampa();
+    } catch { duk.remove(); }
+  };
+});
+const hamta = () => { if (!lugn.matches && !navigator.connection?.saveData) kort.forEach(h => h()); };
+if (document.readyState === 'complete') hamta(); else addEventListener('load', hamta);
+</script>
+</body>
+</html>
