@@ -49,21 +49,30 @@ h3 { font: 600 16px/1.5 var(--body); }
   @keyframes ljusna { from { filter: brightness(.35); } }
   .delad > img.vantar:not(.syns) { opacity: 1; filter: brightness(.35); }
   .delad > img.vantar.syns { animation: ljusna 1.4s ease-out backwards; }
-  .meny[open] nav > * { animation: upp .5s cubic-bezier(.2, .75, .15, 1) backwards; }
-  .meny nav > :nth-child(2) { animation-delay: .05s; }
-  .meny nav > :nth-child(n + 3) { animation-delay: .1s; }
+  /* Telefonmenyn: duken dras ner från raden som en rullgardin och raderna landar en i taget. Vid stängning tonar raderna bort och duken dras upp igen. */
+  .meny::details-content { transition: content-visibility .45s allow-discrete; }
+  .meny nav { clip-path: inset(0 0 100%); transition: clip-path .4s .08s cubic-bezier(.6, 0, .25, 1); }
+  .meny[open] nav { clip-path: inset(0); transition: clip-path .45s cubic-bezier(.2, .75, .15, 1); }
+  @starting-style { .meny[open] nav { clip-path: inset(0 0 100%); } }
+  .meny nav > * { opacity: 0; transition: opacity .12s; }
+  .meny[open] nav > * { opacity: 1; transition: opacity .35s, translate .5s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(.14s + var(--i, 0) * 35ms); }
+  @starting-style { .meny[open] nav > * { opacity: 0; translate: 0 14px; } }
+  .meny nav > :nth-child(2) { --i: 1; } .meny nav > :nth-child(3) { --i: 2; } .meny nav > :nth-child(4) { --i: 3; }
+  .meny nav > :nth-child(5) { --i: 4; } .meny nav > :nth-child(6) { --i: 5; } .meny nav > :nth-child(7) { --i: 6; }
   .mer::after { transition: translate .2s cubic-bezier(.2, .75, .15, 1); }
   .mer { transition: text-decoration-color .2s; }
   .lag a { transition: text-decoration-color .2s; }
   .kort a { transition: translate .25s cubic-bezier(.2, .75, .15, 1); }
   .kort a:hover { translate: 0 -4px; }
-  /* Logotypen laddas när sidan öppnas: fälten fylls ett i taget från vänster, batteriet blinkar till när det är laddat, och laddningen sveper vidare genom namnet */
-  @keyframes ladda { from { scale: 0 1; opacity: .4; } }
-  @keyframes laddad { 35% { fill: color-mix(in oklab, var(--orange), #fff 40%); } }
-  @keyframes namn { from { clip-path: inset(-2px 100% -2px 0); translate: -4px 0; } to { clip-path: inset(-2px -2px -2px 0); } }
-  .logo .ladd { transform-box: fill-box; transform-origin: 0 50%; animation: ladda .38s .25s cubic-bezier(.3, 1.3, .5, 1) backwards, laddad .5s .95s ease-out; }
-  .logo .ladd + .ladd { animation-delay: .5s, .95s; }
-  .logo #namn { animation: namn .8s .85s cubic-bezier(.65, 0, .2, 1) backwards; }
+  /* Logotypen laddas när sidan öppnas som ett batteri: de orange fälten fylls ett i taget, det sista blinkar som en laddningslampa, sedan klickar polen i och namnet glider in */
+  @keyframes ladda { from { scale: 0 1; } }
+  @keyframes blinka { 25%, 75% { opacity: .15; } 50% { opacity: 1; } }
+  @keyframes pol { from { opacity: 0; translate: -3px 0; } }
+  @keyframes namn { from { opacity: 0; translate: -6px 0; } }
+  .logo .ladd { transform-box: fill-box; transform-origin: 0 50%; animation: ladda .22s .1s cubic-bezier(.3, 0, .2, 1) backwards; }
+  .logo .ladd + .ladd { animation: ladda .22s .3s cubic-bezier(.3, 0, .2, 1) backwards, blinka .4s .45s steps(1, end); }
+  .logo g path:nth-child(3) { animation: pol .2s .85s cubic-bezier(.2, .75, .15, 1) backwards; }
+  .logo #namn { animation: namn .5s .92s cubic-bezier(.2, .75, .15, 1) backwards; }
   .vem label { transition: background .2s, box-shadow .2s; }
   .vem label::after { transition: background .2s, border-color .2s; }
   /* Vanliga frågor: svaret glider ut, texten tonar upp och plustecknet vrids till ett kryss */
@@ -218,7 +227,7 @@ html:has(.meny[open]) { overflow: hidden; }
 .fot { display: grid; grid-template-columns: 1fr 1fr; gap: 48px var(--spalt); padding-top: 104px; border-top: 1px solid #F5F0E533; }
 .fot svg { display: block; width: 168px; height: auto; fill: currentColor; }
 .fot p { max-width: 30em; margin-top: 28px; }
-.fot ul { display: grid; grid-template: repeat(3, auto) / repeat(2, max-content); grid-auto-flow: column; gap: 0 72px; place-content: start; justify-items: start; margin-top: 58px; } /* första länken i höjd med brödtexten under logotypen */
+.fot ul { display: grid; grid-template: repeat(4, auto) / repeat(2, max-content); grid-auto-flow: column; gap: 0 72px; place-content: start; justify-items: start; margin-top: 58px; } /* första länken i höjd med brödtexten under logotypen */
 .fot li a { position: relative; display: flex; align-items: center; min-height: 44px; font: 900 18px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
 .fot.in li a::after { inset-inline: 0; bottom: 9px; } /* hela ordet och närmare versalerna. .in behövs för att gå före den delade regeln med menyn */
 .fot :focus-visible { outline-color: var(--orange); } /* svart ring syns inte mot natten */
@@ -268,6 +277,11 @@ html:has(.meny[open]) { overflow: hidden; }
   .band { aspect-ratio: 3 / 2; }
   .puffar { grid-template-columns: 1fr; }
   .puffar .mer { min-height: 260px; }
+  .loggor ul { justify-content: center; }
+  .huvud .in, .kontakt .in { grid-template-columns: 1fr; }
+  .kontakt { background: linear-gradient(var(--ink) 48%, var(--paper) 48%); }
+  .lista li { grid-template-columns: 1fr; }
+  .vagar { grid-template-columns: 1fr; padding-top: 64px; }
 }
 
 /* Mosaiken: vården över hela bredden, sedan två och två */
@@ -282,6 +296,62 @@ html:has(.meny[open]) { overflow: hidden; }
   .vilka .in > ul > li:first-child { padding: 28px; }
   .vilka li:first-child p { font-size: 16px; }
 }
+
+/* Varumärken från Cebon. Loggorna är masker, så att de tar textens färg. */
+.loggor { padding-block: 96px; text-align: center; }
+.loggor p { margin-bottom: 40px; font: 500 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #292929B3; }
+.loggor ul { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px 48px; }
+.logga { display: block; width: calc(var(--b) * .85px); height: calc(var(--h) * .85px); background: #292929CC; -webkit-mask: var(--l) center / contain no-repeat; mask: var(--l) center / contain no-repeat; }
+
+/* Nyheter och Kontakt: mörkblått band överst i stället för foto */
+.huvud { margin-top: calc(-1 * var(--topp)); padding: clamp(160px, 14vw, 200px) 0 clamp(64px, 7vw, 96px); background: var(--ink); color: var(--paper); }
+.huvud .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; }
+.huvud p { max-width: 26em; font-size: 18px; opacity: .85; }
+.nyheter { width: min(692px, 100% - 2 * var(--marginal)); margin-inline: auto; padding-block: 96px var(--luft); }
+/* Filtret: radioknappar, så att det fungerar utan skript */
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; padding: 0; border: 0; }
+.filter legend { position: absolute; clip-path: inset(50%); }
+.filter label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linje); font-size: 14px; cursor: pointer; }
+.filter input { position: absolute; opacity: 0; }
+.filter label:has(:checked) { background: var(--svart); color: var(--paper); box-shadow: none; }
+.filter label:has(:focus-visible) { outline: 2px solid var(--svart); outline-offset: 3px; }
+.nyheter:has([value=kommuner]:checked) .lista li:not([data-kat=kommuner]),
+.nyheter:has([value=myndigheter]:checked) .lista li:not([data-kat=myndigheter]),
+.nyheter:has([value=foretag]:checked) .lista li:not([data-kat=foretag]),
+.nyheter:has([value=privat]:checked) .lista li:not([data-kat=privat]) { display: none; }
+.lista li { display: grid; grid-template-columns: 140px 1fr; gap: 8px 32px; padding-block: 32px; border-top: 1px solid var(--linje); }
+.lista li:last-child { border-bottom: 1px solid var(--linje); }
+.lista time { padding-top: 4px; color: #292929A6; font-size: 14px; }
+.lista small { display: block; margin-bottom: 8px; color: #292929A6; font: 500 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.lista h2 { font-size: clamp(20px, 1.6vw, 22px); line-height: 1.15; }
+.lista p { margin-top: 8px; color: #292929B3; font-size: 15px; }
+
+/* Kontakt: formuläret ligger på kort som sticker ner ur bandet */
+.kontakt { background: linear-gradient(var(--ink) 62%, var(--paper) 62%); }
+.kontakt.huvud { padding-bottom: 0; }
+.kontakt .in { display: grid; grid-template-columns: 1fr minmax(0, 600px); gap: 48px var(--spalt); align-items: start; }
+.kontakt .in > div > p:first-child { margin-bottom: 16px; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; opacity: 1; }
+.kontakt .in > div > p + h1 + p { margin-top: 24px; }
+.kontakt form { padding: clamp(28px, 3.4vw, 48px); border-radius: 20px; background: #fff; color: var(--svart); box-shadow: 0 30px 60px -30px #04141C66; }
+.kontakt form h2 { margin-bottom: 28px; font-size: 30px; }
+.kontakt label:not(.val) { display: block; margin-bottom: 18px; font-size: 13px; font-weight: 500; }
+.kontakt :is(input:not([type=radio]), textarea) { display: block; width: 100%; margin-top: 6px; padding: 14px 16px; border: 0; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--linje); color: inherit; font: 400 16px var(--body); }
+.kontakt textarea { min-height: 150px; resize: vertical; }
+.kontakt :is(input, textarea):focus { outline: 2px solid var(--svart); outline-offset: 1px; }
+.kontakt fieldset { margin: 4px 0 28px; padding: 0; border: 0; }
+.kontakt legend { margin-bottom: 8px; font-size: 13px; font-weight: 500; }
+.kontakt fieldset div { display: flex; flex-wrap: wrap; gap: 8px; }
+.kontakt .val { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linje); font-size: 14px; cursor: pointer; }
+.kontakt .val input { position: absolute; opacity: 0; }
+.kontakt .val:has(:checked) { background: #FD92151A; box-shadow: inset 0 0 0 2px var(--orange); }
+.kontakt .val:has(:focus-visible) { outline: 2px solid var(--svart); outline-offset: 3px; }
+.kontakt .btn { border: 0; cursor: pointer; }
+.kontakt form small { display: block; margin-top: 14px; color: #292929A6; font-size: 13px; }
+.vagar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-block: 120px var(--luft); }
+.vagar a { display: flex; flex-direction: column; gap: 8px; min-height: 160px; padding: 28px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px #2929290F; }
+.vagar h2 { font-size: 20px; line-height: 1.1; }
+.vagar p { color: #292929B3; font-size: 15px; }
+.vagar .mer { margin-top: auto; font-size: 14px; }
 
 /* Länkarna får inte plats på en rad: visa menyn */
 @media (max-width: 1180px) {

@@ -3,8 +3,8 @@ const topp = document.querySelector('.topp'), meny = topp.querySelector('.meny')
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && meny.open) { meny.open = false; meny.querySelector('summary').focus(); } });
 matchMedia('(min-width: 1181px)').addEventListener('change', () => { meny.open = false; });
 // Toppen göms på väg ner och visas på väg upp. Över herons himmel är den genomskinlig, efter den vit.
-const hero = document.querySelector('.hero, .sida');
-const farg = () => topp.classList.toggle('vit', scrollY > hero.offsetHeight - parseFloat(getComputedStyle(hero, '::before').bottom) - 60);
+const hero = document.querySelector('.hero, .sida, .huvud');
+const farg = () => topp.classList.toggle('vit', scrollY > hero.offsetHeight - (parseFloat(getComputedStyle(hero, '::before').bottom) || 0) - 60);
 let forra = scrollY;
 const rulla = () => {
   const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight)); // studsen i Safari räknas inte
@@ -34,11 +34,16 @@ const nar = (delar, val) => {
 nar([document.querySelector('.scen')], { threshold: .5 });
 // Bara det som ligger under skärmkanten väntar, så att inget som redan syns försvinner
 const under = urval => [...document.querySelectorAll(urval)].filter(d => d.getBoundingClientRect().top > innerHeight && (d.classList.add('vantar'), true));
-nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka .in > ul > li, .anmal .in > *, .fragor .in > *, .text > *, .puffar a'));
+nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka .in > ul > li, .anmal .in > *, .fragor .in > *, .text > *, .puffar a, .loggor, .lista li, .vagar a'));
 // Exemplet i e-postfältet följer valet. Skiss: formuläret skickar inget än.
 const anmal = document.querySelector('.anmal form');
+if (anmal) {
 anmal.addEventListener('change', e => { if (e.target.dataset.ex) anmal.epost.placeholder = e.target.dataset.ex; });
 anmal.addEventListener('submit', e => { e.preventDefault(); anmal.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; anmal.reset(); });
+}
+// Kontaktformuläret. Skiss: skickar inget än.
+const kontakt = document.querySelector('.kontakt form');
+kontakt?.addEventListener('submit', e => { e.preventDefault(); kontakt.querySelector('small').textContent = 'Tack! Vi hör av oss inom en arbetsdag.'; kontakt.reset(); });
 // Siffrorna räknas upp från noll när de kommer in i bild (årtalet rullar från 2002), och saktar in mot slutet. De väntar tills raden har tonat in.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const rakna = new IntersectionObserver(alla => alla.filter(e => e.isIntersecting).forEach(({ target: t }) => {
