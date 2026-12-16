@@ -355,10 +355,10 @@ html:has(.meny[open]) { overflow: hidden; }
 
 /* Varumärken från Cebon. Loggorna är masker, så att de tar textens färg. */
 /* Ett rullande band: listan står två gånger i rad (kopian läggs till i site.js) och glider en lista åt vänster, sedan börjar den om. Kanterna tonar ut. */
-.loggor { padding-block: clamp(96px, 10vw, 144px); text-align: center; }
-.loggor p { margin-bottom: clamp(40px, 4.5vw, 64px); font: 500 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #292929B3; }
-.loggor .band { display: flex; overflow: hidden; -webkit-mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); }
-.loggor ul { display: flex; flex: none; align-items: center; gap: clamp(64px, 7vw, 112px); padding-right: clamp(64px, 7vw, 112px); }
+.loggor { padding-block: clamp(56px, 6vw, 88px); text-align: center; }
+.loggor p { margin-bottom: 28px; font: 500 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #292929B3; }
+.loggband { display: flex; overflow: hidden; -webkit-mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); }
+.loggor ul { display: flex; flex: none; align-items: center; gap: clamp(40px, 4.5vw, 64px); padding-right: clamp(40px, 4.5vw, 64px); }
 .loggor:hover ul { animation-play-state: paused; }
 @media (prefers-reduced-motion: no-preference) {
   .loggor ul { animation: rulla 40s linear infinite; }
@@ -366,7 +366,7 @@ html:has(.meny[open]) { overflow: hidden; }
 }
 /* Utan rörelse: en vanlig rad som bryts, utan kopian */
 @media (prefers-reduced-motion: reduce) {
-  .loggor .band { flex-wrap: wrap; justify-content: center; gap: 32px 48px; -webkit-mask: none; mask: none; }
+  .loggband { flex-wrap: wrap; justify-content: center; gap: 32px 48px; -webkit-mask: none; mask: none; }
   .loggor ul { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; gap: 32px 48px; padding: 0; }
   .loggor ul + ul { display: none; }
 }

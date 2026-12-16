@@ -84,4 +84,4 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const lead = document.querySelector('.lead form');
 lead?.addEventListener('submit', e => { e.preventDefault(); lead.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; lead.reset(); });
 // Loggbandet: en kopia av listan efter originalet, så att bandet rullar utan glapp. Skärmläsare hör bara originalet.
-document.querySelectorAll('.loggor .band').forEach(b => { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', ''); b.append(k); });
+document.querySelectorAll('.loggband').forEach(b => { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', ''); b.append(k); });
