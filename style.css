@@ -99,13 +99,11 @@ h3 { font: 600 16px/1.5 var(--body); }
 .meny summary { position: relative; z-index: 1; display: flex; align-items: center; min-height: 48px; margin-right: -12px; padding: .2em 12px 0; font: 900 15px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; cursor: pointer; list-style: none; }
 .meny summary::-webkit-details-marker { display: none; }
 .meny:not([open]) summary span + span, .meny[open] summary span:first-child { display: none; }
-.meny nav { position: fixed; z-index: -1; inset: 0; display: flex; flex-direction: column; padding: calc(var(--hojd) + 16px) var(--marginal) 32px; overflow-y: auto; background: url(img/stjarnor.svg) 22% 0, linear-gradient(#04141C, #0A2B39 45%, var(--ink)); }
-.meny nav > a:not(.btn) { display: flex; flex: none; justify-content: space-between; align-items: center; min-height: 112px; border-bottom: 1px solid #F5F0E533; font: 900 30px/1 var(--display); text-transform: uppercase; }
-.meny nav small { display: block; margin-top: 10px; font: 400 15px/1.4 var(--body); text-transform: none; }
-.meny nav > a:not(.btn)::after { content: ""; flex: none; width: 18px; height: 15px; margin-bottom: .2em; background: currentColor; -webkit-mask: var(--pil) center/contain no-repeat; mask: var(--pil) center/contain no-repeat; }
-.meny nav > .liten:not(.btn) { min-height: 72px; font-size: 20px; }
-.meny nav > div { display: flex; gap: 32px; padding-block: 16px 32px; }
-.meny nav > div a { padding: 12px 0; font-size: 16px; font-weight: 500; }
+/* Hela skärmen blir en lugn, mörkblå lista: lika rader, ingen himmel, ingen pil. Sidan man är på får samma orange streck som i toppen. */
+.meny nav { position: fixed; z-index: -1; inset: 0; display: flex; flex-direction: column; padding: calc(var(--hojd) + 24px) var(--marginal) 32px; overflow-y: auto; background: var(--ink); }
+.meny nav > a:not(.btn) { display: flex; flex: none; align-items: center; min-height: 64px; padding-top: .2em; border-bottom: 1px solid #F5F0E526; font: 900 24px/1 var(--display); text-transform: uppercase; }
+.meny nav > a:first-child { border-top: 1px solid #F5F0E526; }
+.meny nav > a[aria-current=page] { text-decoration: underline 3px var(--orange); text-underline-offset: 8px; }
 .meny .btn { flex: none; justify-content: center; width: 100%; max-width: 420px; min-height: 56px; margin-top: auto; }
 html:has(.meny[open]) { overflow: hidden; }
 
