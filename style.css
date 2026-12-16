@@ -10,6 +10,7 @@
 
 /* Grund */
 * { box-sizing: border-box; margin: 0; }
+::selection { background: var(--orange); color: var(--svart); } /* markerad text i varumärkets orange */
 html { -webkit-text-size-adjust: 100%; background: var(--ink); }
 body { overflow-x: clip; background: var(--paper); color: var(--svart); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
@@ -354,12 +355,21 @@ html:has(.meny[open]) { overflow: hidden; }
   .vilka .in > ul > li:nth-child(n) { grid-column: span 3; }
   .vilka .in > ul > li:first-child { grid-column: 1 / -1; }
 }
+/* Prickarna under korten behövs bara när raden sveps, på telefon */
+.vilka .in > .prickar { display: none; }
 /* Telefon: korten blir en rad man sveper i, nästa kort tittar fram i kanten */
 @media (max-width: 600px) {
   .vilka .in > div { grid-template-columns: 1fr; margin-bottom: 16px; }
   .vilka .in > ul { grid-column: 1 / -1; display: flex; gap: 12px; margin-inline: calc(-1 * var(--marginal)); padding: 4px var(--marginal) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
   .vilka .in > ul::-webkit-scrollbar { display: none; }
+  .vilka .in > ul { overscroll-behavior-x: contain; } /* svepet ska inte backa sidan i webbläsaren */
   .vilka .in > ul > li:nth-child(n) { flex: 0 0 82%; padding: 24px; scroll-snap-align: start; }
+  .vilka .in > ul > li:last-child { scroll-snap-align: end; }
+  /* Prickar under raden: visar var man är och går att trycka på. Knappen är 24px för fingret, pricken 8px. */
+  .vilka .in > .prickar { grid-column: 1 / -1; display: flex; gap: 0; justify-content: center; margin: 0; }
+  .vilka .prickar button { flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
+  .vilka .prickar button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 4px; background: #29292940; transition: width .25s, background .25s; }
+  .vilka .prickar [aria-current]::before { width: 20px; background: var(--svart); }
 }
 
 /* Varumärken från Cebon. Loggorna är masker, så att de tar textens färg. */
