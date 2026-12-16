@@ -44,8 +44,8 @@ h3 { font: 600 16px/1.5 var(--body); }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: .2em 28px 0; border-radius: 32px; background: var(--orange); color: var(--svart); font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
 .btn:hover { background: var(--svart); color: var(--paper); }
 /* Versalerna i Uni Sans sitter .1em över radens mitt. Marginalen under lyfter pilen lika mycket. */
-.mer::after, .kort a::after { content: ""; margin-bottom: .2em; flex: none; width: 18px; height: 15px; background: currentColor; -webkit-mask: var(--pil) center/contain no-repeat; mask: var(--pil) center/contain no-repeat; }
-:is(.mer, .kort a):hover::after { translate: 5px 0; }
+.mer::after { content: ""; margin-bottom: .2em; flex: none; width: 18px; height: 15px; background: currentColor; -webkit-mask: var(--pil) center/contain no-repeat; mask: var(--pil) center/contain no-repeat; }
+.mer:hover::after { translate: 5px 0; }
 @media (prefers-reduced-motion: no-preference) {
   .btn { transition: background .15s, color .15s; }
   /* Entré: texten först, sedan korten */
@@ -64,15 +64,9 @@ h3 { font: 600 16px/1.5 var(--body); }
   .meny[open] nav > * { animation: upp .5s cubic-bezier(.2, .75, .15, 1) backwards; }
   .meny nav > :nth-child(2) { animation-delay: .05s; }
   .meny nav > :nth-child(n + 3) { animation-delay: .1s; }
-  @keyframes blink { 50% { opacity: .1; } }
-  .stjarnor i { animation: blink 5s ease-in-out infinite; }
-  .stjarnor i:nth-child(2) { animation-duration: 7s; animation-delay: -2s; }
-  .stjarnor i:nth-child(3) { animation-duration: 8.5s; animation-delay: -5s; }
-  .stjarnor i:nth-child(4) { animation-duration: 11s; animation-delay: -4s; }
-  .mer::after, .kort a::after { transition: translate .2s cubic-bezier(.2, .75, .15, 1); }
-  .kort a { transition: box-shadow .2s; }
-  .kort a::before { animation: blink 7s ease-in-out infinite; }
-  .kort a + a::before { animation-delay: -3s; }
+  .mer::after { transition: translate .2s cubic-bezier(.2, .75, .15, 1); }
+  .kort a { transition: translate .25s cubic-bezier(.2, .75, .15, 1); }
+  .kort a:hover { translate: 0 -4px; }
 }
 
 /* Toppen: genomskinlig över bilden. Göms när man rullar ner, kommer tillbaka smalare när man rullar upp: genomskinlig över heron, vit på resten av sidan. */
@@ -109,30 +103,21 @@ h3 { font: 600 16px/1.5 var(--body); }
 .meny .btn { flex: none; justify-content: center; width: 100%; max-width: 420px; min-height: 56px; margin-top: auto; }
 html:has(.meny[open]) { overflow: hidden; }
 
-/* Hero: köket i kvällsljus under natthimlen med stjärnorna kvar. Fyra fotokort som i Figma går ner över kanten, med stjärnor i den mörka överkanten. */
-.hero { --kort: clamp(280px, 30vw, 340px); position: relative; isolation: isolate; margin-top: calc(-1 * var(--topp)); padding-top: clamp(160px, 17vw, 310px); color: var(--paper); }
-.hero::before, .stjarnor { content: ""; position: absolute; z-index: -2; inset: 0 0 calc(var(--kort) / 2); background: linear-gradient(90deg, #04141CB3, #04141C00 65%), linear-gradient(#04141CE6 5%, #04141C80 40%, #0F3E5166 70%, var(--ink)), url(img/hero-kok.webp) 50% 40% / cover; }
-.stjarnor { z-index: -1; background: url(img/stjarnor-stilla.svg) 50% 0; -webkit-mask: linear-gradient(#000 30%, #0000 85%); mask: linear-gradient(#000 30%, #0000 85%); }
-/* Fyra lager med var sin grupp stjärnor som bleknar och tänds i egen takt */
-.stjarnor i { position: absolute; inset: 0; background: url(img/stjarnor-1.svg) 50% 0; }
-.stjarnor i:nth-child(2) { background-image: url(img/stjarnor-2.svg); }
-.stjarnor i:nth-child(3) { background-image: url(img/stjarnor-3.svg); }
-.stjarnor i:nth-child(4) { background-image: url(img/stjarnor-4.svg); }
-.kort { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(1400px, 100% - 2 * var(--marginal)); margin: clamp(56px, 5.5vw, 88px) auto 0; }
-.kort a { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: var(--kort); padding: 32px; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #04141CD9, #04141C00 45%), linear-gradient(#04141C00 70%, #04141C99), var(--bild) 50% 35% / cover var(--card); }
-/* Stjärnorna från himlen fortsätter i kortens mörka överkant */
-.kort a::before { content: ""; position: absolute; inset: 0; background: url(img/stjarnor-1.svg) 0 0 / 900px auto; -webkit-mask: linear-gradient(160deg, #000, #0000 40%); mask: linear-gradient(160deg, #000, #0000 40%); pointer-events: none; }
-.kort a > * { position: relative; }
-.kort a:hover { box-shadow: inset 0 0 0 2px var(--orange); }
-.kort a::after { position: absolute; right: 32px; bottom: 32px; width: 24px; height: 20px; }
-.kort small { display: block; font: 400 15px/20px var(--body); }
-.kort h2 { font-size: clamp(26px, 2.2vw, 34px); line-height: 1.05; }
-/* Brett: fyra stående kort på rad, som i Figma */
-@media (min-width: 1101px) {
-  .hero { --kort: clamp(400px, 34vw, 520px); }
-  .kort { grid-template-columns: repeat(4, 1fr); }
-  .kort a { padding: 28px; }
-  .kort a::after { right: 28px; bottom: 28px; }
+/* Hero: mörkblå platta som slutar mitt i de fyra fotokorten. Rubriken på plattan, titlarna uppe i korten som i Figma. */
+.hero {
+  --kol: 2; --aspekt: 4 / 3; --gap: 16px;
+  --bredd: min(1400px, 100vw - 2 * var(--marginal));
+  --korthojd: calc((var(--bredd) - (var(--kol) - 1) * var(--gap)) / var(--kol) / (var(--aspekt)));
+  position: relative; isolation: isolate; margin-top: calc(-1 * var(--topp)); padding-top: clamp(180px, 16vw, 240px); color: var(--paper);
+}
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0 0 calc(var(--korthojd) / 2); background: var(--ink); }
+.hero h1 { font-size: clamp(min(34px, 8vw), 3.9vw, 56px); line-height: 1.02; max-width: 12em; }
+.kort { display: grid; grid-template-columns: repeat(var(--kol), 1fr); gap: var(--gap); width: var(--bredd); margin: clamp(48px, 5vw, 72px) auto 0; }
+.kort a { position: relative; aspect-ratio: var(--aspekt); padding: 28px; border-radius: 16px; overflow: hidden; background: linear-gradient(170deg, #04141CCC, #04141C00 40%), var(--bild) 50% 35% / cover var(--card); box-shadow: 0 24px 48px -28px #04141C99; }
+.kort small { display: block; margin-bottom: 8px; font: 400 15px/20px var(--body); }
+.kort h2 { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.05; }
+/* Brett: fyra stående kort på rad */
+@media (min-width: 1101px) { .hero { --kol: 4; --aspekt: 3 / 4; } }
 }
 
 /* Ingress om lagen */
@@ -160,14 +145,15 @@ html:has(.meny[open]) { overflow: hidden; }
 
 
 /* Vanliga frågor */
-.fragor { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--spalt); align-items: start; padding-block: var(--luft); }
-.fragor details { border-bottom: 1px solid var(--linje); }
-.fragor details:first-child summary { padding-top: 0; }
-.fragor summary { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 24px 0 20px; cursor: pointer; list-style: none; font: 900 clamp(18px, 1.55vw, 22px)/1.2 var(--display); text-transform: uppercase; }
+.fragor { background: var(--sand); }
+.fragor .in { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--spalt); align-items: start; padding-block: var(--luft); }
+.fragor .in > div { display: grid; gap: 8px; }
+.fragor details { border-radius: 16px; background: var(--paper); }
+.fragor summary { display: flex; justify-content: space-between; gap: 24px; align-items: center; min-height: 72px; padding: 16px 24px; cursor: pointer; list-style: none; font: 600 18px/1.4 var(--body); }
 .fragor summary::-webkit-details-marker { display: none; }
-.fragor summary::after { content: "+"; flex: none; font: 400 28px/1 var(--body); }
-.fragor [open] summary::after { content: "–"; }
-.fragor details p { max-width: 36em; padding-bottom: 24px; }
+.fragor summary::after { content: ""; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='%23292929' stroke-width='1.6'%3E%3Cpath d='M0 6h12M6 0v12'/%3E%3C/svg%3E") center/12px no-repeat; }
+.fragor [open] summary::after { rotate: 45deg; }
+.fragor details p { max-width: 36em; padding: 0 24px 24px; }
 
 /* Sista uppmaningen, med e-postfält */
 .anmal { background: var(--ink); color: var(--paper); }
@@ -219,10 +205,8 @@ html:has(.meny[open]) { overflow: hidden; }
   :root { --marginal: 20px; --luft: 104px; --topp: 72px; --tunn: 56px; }
   .logo svg { width: 190px; }
   .topp.rullad .logo svg { width: 172px; }
-  .hero { --kort: 260px; padding-top: 112px; }
-  .kort { margin-top: 48px; gap: 12px; }
+  .hero { --gap: 12px; padding-top: 112px; }
   .kort a { padding: 24px; }
-  .kort a::after { right: 24px; bottom: 24px; }
   .lag { grid-template-columns: 1fr; }
   .lag p:first-of-type { font-size: 18px; }
   .delad { grid-template-columns: 1fr; }
@@ -231,7 +215,7 @@ html:has(.meny[open]) { overflow: hidden; }
   .delad > div:first-child { order: 1; }
   .delad > div:first-child + img ~ * { order: 2; }
   .vilka .in { grid-template-columns: 1fr; }
-  .anmal .in, .fragor { grid-template-columns: 1fr; }
+  .anmal .in, .fragor .in { grid-template-columns: 1fr; }
   .anmal p { font-size: 18px; }
   .fot { grid-template-columns: 1fr; padding-top: 64px; }
   .fot ul { gap: 0 48px; }
@@ -239,8 +223,7 @@ html:has(.meny[open]) { overflow: hidden; }
 }
 @media (max-width: 600px) {
   :root { --luft: 80px; }
-  .hero { --kort: 220px; }
-  .kort { grid-template-columns: 1fr; }
+  .hero { --kol: 1; --aspekt: 16 / 10; }
 }
 @media (prefers-reduced-motion: reduce) { .topp, .topp *, .topp *::after, .fot a::after { transition: none !important; } }
 </style>
@@ -274,7 +257,6 @@ html:has(.meny[open]) { overflow: hidden; }
 
 <main id="innehall">
   <section class="hero">
-    <div class="stjarnor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="in">
       <h1>Smart energiplanering gör dig mer beredd</h1>
     </div>
@@ -325,7 +307,8 @@ html:has(.meny[open]) { overflow: hidden; }
     </div>
   </section>
 
-  <section class="fragor in" id="fragor">
+  <section class="fragor" id="fragor">
+    <div class="in">
     <h2>Vanliga frågor</h2>
     <div>
       <details>
@@ -348,6 +331,7 @@ html:has(.meny[open]) { overflow: hidden; }
         <summary>Hur kommer vi igång?</summary>
         <p>Berätta vilka verksamheter som måste fungera, så hjälper vi er att ta reda på vad som krävs.</p>
       </details>
+    </div>
     </div>
   </section>
 
@@ -434,7 +418,7 @@ const nar = (delar, val) => {
 nar([document.querySelector('.scen')], { threshold: .5 });
 // Bara det som ligger under skärmkanten väntar, så att inget som redan syns försvinner
 const under = urval => [...document.querySelectorAll(urval)].filter(d => d.getBoundingClientRect().top > innerHeight && (d.classList.add('vantar'), true));
-nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka li, .anmal .in > *, .fragor > *'));
+nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka li, .anmal .in > *, .fragor .in > *'));
 // Skiss: formuläret skickar inget än
 document.querySelector('.anmal form').addEventListener('submit', e => { e.preventDefault(); e.target.nextElementSibling.textContent = 'Tack! Vi hör av oss inom kort.'; e.target.reset(); });
 </script>
