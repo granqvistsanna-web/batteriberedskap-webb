@@ -472,29 +472,36 @@ html:has(.meny[open]) { overflow: hidden; }
 /* E-postuppmaningen på undersidorna: ett mörkblått kort med ett erbjudande till just den målgruppen */
 .lead { padding-top: var(--luft); }
 .fragor + .lead { padding-top: 0; } /* frågorna har redan luft under sig */
-.lead .in { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px var(--spalt); align-items: end; padding: clamp(36px, 5.5vw, 88px); border-radius: 24px; background: linear-gradient(160deg, #134a60, var(--ink) 55%, #0B3242); color: var(--paper); }
-.lead .e { margin-bottom: 16px; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
-.lead h2 { font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; max-width: 12em; }
-.lead h2 + p { max-width: 28em; margin-top: 20px; font-size: 18px; line-height: 1.5; opacity: .9; }
-.lead ul { display: grid; gap: 12px; margin-top: 32px; }
-.lead li { display: flex; gap: 14px; align-items: baseline; font-size: 15px; }
-/* Bocken i en tunn ring, i textens färg */
-.lead li::before { content: ""; flex: none; translate: 0 5px; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #F5F0E580; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5F0E5' stroke-width='2.5'%3E%3Cpath d='m7 12.5 3.2 3L17 9'/%3E%3C/svg%3E") center / 100% no-repeat; }
-.lead form label { display: block; margin-bottom: 12px; font: 500 15px/1.4 var(--body); }
-.lead .falt { display: flex; gap: 8px; padding: 6px; border: 1px solid #F5F0E54D; border-radius: 40px; background: #04141C33; }
-.lead .falt:focus-within { border-color: var(--orange); }
-.lead input { flex: 1; min-width: 0; padding: 0 18px; border: 0; background: none; color: inherit; font: 400 16px var(--body); }
-.lead input::placeholder { color: #F5F0E599; }
+.lead .in { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px var(--spalt); align-items: center; padding: clamp(36px, 5.5vw, 88px); border-radius: 28px; background: radial-gradient(120% 140% at 0% 0%, #17506a, var(--ink) 45%, #0A2C3B); color: var(--paper); }
+.lead .in::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 #FFFFFF1F; pointer-events: none; } /* tunn ljuskant upptill */
+.lead .e { margin-bottom: 20px; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.lead h2 { font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; max-width: 11em; }
+.lead h2 + p { max-width: 26em; margin-top: 20px; font-size: 18px; line-height: 1.5; opacity: .85; }
+/* Formuläret är en egen panel: först vad man får, sedan fältet */
+.lead form { padding: clamp(24px, 3vw, 36px); border-radius: 20px; background: #F5F0E50D; box-shadow: inset 0 0 0 1px #F5F0E51F; }
+.lead .t { margin-bottom: 20px; font: 600 17px/1.3 var(--body); }
+.lead ul { display: grid; gap: 14px; margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid #F5F0E526; }
+.lead li { display: flex; gap: 14px; align-items: baseline; font-size: 15px; line-height: 1.45; }
+/* Orange bock: samma orange som knappen */
+.lead li::before { content: ""; flex: none; translate: 0 5px; width: 22px; height: 22px; border-radius: 50%; background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23292929' stroke-width='2.8'%3E%3Cpath d='m7 12.5 3.2 3L17 9'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.lead form label { display: block; margin-bottom: 10px; font: 500 14px/1.4 var(--body); opacity: .8; }
+.lead .falt { display: flex; gap: 6px; padding: 6px; border-radius: 40px; background: var(--paper); color: var(--svart); box-shadow: 0 0 0 0 var(--orange); transition: box-shadow .15s; }
+.lead .falt:focus-within { box-shadow: 0 0 0 2px var(--orange); }
+.lead input { flex: 1; min-width: 0; padding: 0 14px; border: 0; background: none; color: inherit; font: 400 16px var(--body); }
+.lead input::placeholder { color: #2929298C; }
 .lead input:focus { outline: none; }
 .lead .btn { flex: none; border: 0; cursor: pointer; }
-.lead .btn:hover { background: var(--paper); color: var(--svart); }
-.lead small { display: block; margin-top: 14px; color: #F5F0E5B3; font-size: 13px; }
+.lead .btn:hover { background: var(--svart); color: var(--paper); }
+.lead small { display: block; margin-top: 14px; color: #F5F0E599; font-size: 13px; }
 .lead :focus-visible { outline-color: var(--orange); }
 @media (max-width: 820px) {
   .lead .in { grid-template-columns: 1fr; width: 100%; border-radius: 0; }
+  .lead .in::after { content: none; }
+  .lead form { padding: 0; background: none; box-shadow: none; } /* på mobil räcker kortet, ingen panel i panelen */
   .lead { padding-top: 0; }
   .lead .falt { flex-direction: column; border-radius: 28px; }
   .lead input { min-height: 48px; }
+  .lead .btn { justify-content: center; }
 }
 
 /* Artikeln: en nyhet i textspalten, med delning, en bild och de senaste nyheterna */
