@@ -120,7 +120,7 @@ h3 { font: 600 16px/1.5 var(--body); }
 html:has(.meny[open]) { overflow: hidden; }
 
 /* Hero: natthimmel, fyra kort som går ner över kanten */
-.hero { --kort: clamp(240px, 20vw, 300px); position: relative; isolation: isolate; margin-top: calc(-1 * var(--topp)); padding-top: clamp(160px, 17vw, 310px); color: var(--paper); }
+.hero { --kort: clamp(200px, 16vw, 240px); position: relative; isolation: isolate; margin-top: calc(-1 * var(--topp)); padding-top: clamp(160px, 17vw, 310px); color: var(--paper); }
 .hero::before, .stjarnor { content: ""; position: absolute; z-index: -2; inset: 0 0 calc(var(--kort) / 2); background: linear-gradient(#04141C, #0A2B39 45%, var(--ink)); }
 .stjarnor { z-index: -1; background: url(img/stjarnor-stilla.svg) 50% 0; -webkit-mask: linear-gradient(#000 30%, #0000 85%); mask: linear-gradient(#000 30%, #0000 85%); }
 /* Fyra lager med var sin grupp stjärnor som bleknar och tänds i egen takt */
@@ -134,7 +134,6 @@ html:has(.meny[open]) { overflow: hidden; }
 .kort a::after { position: absolute; top: 34px; right: 32px; }
 .kort small { display: block; font: 400 15px/20px var(--body); }
 .kort h2 { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; }
-.kort p { max-width: 24em; margin-top: 10px; color: #C5D8DD; }
 
 /* Ingress om lagen */
 .lag { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--spalt); align-items: first baseline; padding-block: var(--luft); }
@@ -198,7 +197,7 @@ html:has(.meny[open]) { overflow: hidden; }
   :root { --marginal: 20px; --luft: 104px; --topp: 72px; --tunn: 56px; }
   .logo svg { width: 190px; }
   .topp.rullad .logo svg { width: 172px; }
-  .hero { --kort: 220px; padding-top: 112px; }
+  .hero { --kort: 180px; padding-top: 112px; }
   .kort { margin-top: 48px; gap: 12px; }
   .kort a { padding: 24px; }
   .lag { grid-template-columns: 1fr; }
@@ -216,7 +215,7 @@ html:has(.meny[open]) { overflow: hidden; }
 }
 @media (max-width: 600px) {
   :root { --luft: 80px; }
-  .hero { --kort: 200px; }
+  .hero { --kort: 150px; }
   .kort { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .topp, .topp *, .topp *::after, .fot a::after { transition: none !important; } }
@@ -287,10 +286,10 @@ html:has(.meny[open]) { overflow: hidden; }
       <h1>Smart energiplanering gör dig mer beredd</h1>
     </div>
     <div class="kort">
-      <a href="https://batteriberedskap.cebonsales.workers.dev/#kommuner"><small>Beredskap för</small><div><h2>Kommuner</h2><p>Reservkraft till äldreomsorg, vatten och trygghetspunkter.</p></div></a>
-      <a href="https://batteriberedskap.cebonsales.workers.dev/#myndigheter"><small>Beredskap för</small><div><h2>Myndigheter</h2><p>Håll ledning och samband igång, och ställ rätt krav när ni köper in.</p></div></a>
-      <a href="https://batteriberedskap.cebonsales.workers.dev/#privatpersoner"><small>Beredskap för</small><div><h2>Privatpersoner</h2><p>En checklista för el hemma och råd om hur du förvarar batterier.</p></div></a>
-      <a href="https://batteriberedskap.cebonsales.workers.dev/#foretag"><small>Beredskap för</small><div><h2>Företag</h2><p>Håll verksamheten och kunderna igång när elen går.</p></div></a>
+      <a href="https://batteriberedskap.cebonsales.workers.dev/#kommuner"><small>Beredskap för</small><h2>Kommuner</h2></a>
+      <a href="https://batteriberedskap.cebonsales.workers.dev/#myndigheter"><small>Beredskap för</small><h2>Myndigheter</h2></a>
+      <a href="https://batteriberedskap.cebonsales.workers.dev/#privatpersoner"><small>Beredskap för</small><h2>Privatpersoner</h2></a>
+      <a href="https://batteriberedskap.cebonsales.workers.dev/#foretag"><small>Beredskap för</small><h2>Företag</h2></a>
     </div>
   </section>
 
@@ -308,8 +307,8 @@ html:has(.meny[open]) { overflow: hidden; }
       <p>I en kris måste det viktigaste fortsätta gå: medicinteknik, servrar, kylar och kommunikation. Med rätt batterilager klarar verksamheten avbrottet.</p>
       <a class="mer" href="https://batteriberedskap.cebonsales.workers.dev/#kommuner" aria-label="Läs mer: När inget fungerar">Läs mer</a>
     </div>
-    <img src="img/foto-avbrott.webp" width="1280" height="853" alt="" loading="lazy">
-    <img src="img/foto-vardag.webp" width="1280" height="853" alt="" loading="lazy">
+    <img src="img/foto-avbrott.webp" width="1280" height="854" alt="" loading="lazy">
+    <img src="img/foto-vardag.webp" width="1280" height="854" alt="" loading="lazy">
     <div>
       <h2>Ta kontroll över vardagen</h2>
       <p>Ett batterilager gör nytta även när elnätet fungerar. Det lagrar egen solel, kapar dyra effekttoppar och jämnar ut elanvändningen över dygnet. För offentlig sektor är det ett sätt att ta ansvar för sin egen förmåga att leverera samhällsservice.</p>
