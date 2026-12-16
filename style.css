@@ -445,11 +445,9 @@ html:has(.meny[open]) { overflow: hidden; }
 .kontakt .val:has(:focus-visible) { outline: 2px solid var(--svart); outline-offset: 3px; }
 .kontakt .btn { border: 0; cursor: pointer; }
 .kontakt form small { display: block; margin-top: 14px; color: #292929A6; font-size: 13px; }
-.vagar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-block: 120px var(--luft); }
-.vagar a { display: flex; flex-direction: column; gap: 8px; min-height: 160px; padding: 28px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px #2929290F; }
-.vagar h2 { font-size: 20px; line-height: 1.1; }
-.vagar p { color: #292929B3; font-size: 15px; }
-.vagar .mer { margin-top: auto; font-size: 14px; }
+/* Vägarna vidare: samma kort med foto som på Aktuellt (.lista), tre i bredd */
+.vagar { padding-block: 120px var(--luft); }
+.vagar .lista { grid-template-columns: repeat(3, 1fr); }
 /* Under 1180 blir textspalten för smal och texten rinner ut på det ljusa fältet: stapla i stället */
 @media (max-width: 1180px) {
   .kontakt .in { grid-template-columns: 1fr; }
@@ -464,7 +462,8 @@ html:has(.meny[open]) { overflow: hidden; }
   .nyheter:has([value=alla]:checked) .lista li:first-child { flex-direction: column; }
   .nyheter:has([value=alla]:checked) .lista li:first-child img { width: 100%; min-height: 0; aspect-ratio: 3 / 2; }
   .nyheter:has([value=alla]:checked) .lista li:first-child > div { padding: 24px 24px 16px; }
-  .vagar { grid-template-columns: 1fr; padding-top: 64px; }
+  .vagar { padding-top: 64px; }
+  .vagar .lista { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .lista { grid-template-columns: 1fr; }
