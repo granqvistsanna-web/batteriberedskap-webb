@@ -44,17 +44,18 @@ anmal.addEventListener('submit', e => { e.preventDefault(); anmal.querySelector(
 // Kontaktformuläret. Skiss: skickar inget än.
 const kontakt = document.querySelector('.kontakt form');
 kontakt?.addEventListener('submit', e => { e.preventDefault(); kontakt.querySelector('small').textContent = 'Tack! Vi hör av oss inom en arbetsdag.'; kontakt.reset(); });
-// Siffrorna räknas upp från noll när de kommer in i bild (årtalet rullar från 2002), och saktar in mot slutet. De väntar tills raden har tonat in.
+// Siffrorna rullar på plats som i en mätare: varje siffra är ett band 0–9 som glider upp, från höger till vänster, ett kort i taget. I årtalet rullar bara de två sista. De väntar tills raden har tonat in.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const rakna = new IntersectionObserver(alla => alla.filter(e => e.isIntersecting).forEach(({ target: t }) => {
-    rakna.unobserve(t);
-    const mal = +t.dataset.mal, fran = +t.textContent, start = performance.now() + 500;
-    const steg = nu => {
-      const p = Math.max(0, Math.min((nu - start) / 2000, 1));
-      t.textContent = Math.round(fran + (mal - fran) * (1 - (1 - p) ** 3));
-      if (p < 1) requestAnimationFrame(steg);
-    };
-    requestAnimationFrame(steg);
+  const rulla = new IntersectionObserver(alla => alla.filter(e => e.isIntersecting).forEach(({ target: t }) => {
+    rulla.unobserve(t);
+    const plats = [...t.closest('.fakta').querySelectorAll('strong')].indexOf(t);
+    setTimeout(() => [...t.querySelectorAll('.rulle')].reverse().forEach((b, j) => { b.style.transitionDelay = j * 90 + 'ms'; b.style.translate = `0 -${b.dataset.d}em`; }), 500 + plats * 150);
   }), { threshold: 1 });
-  document.querySelectorAll('.fakta strong').forEach(t => { if (/^\d+$/.test(t.textContent)) { t.dataset.mal = t.textContent; t.textContent = t.textContent > 999 ? t.textContent - 25 : 0; rakna.observe(t); } });
+  document.querySelectorAll('.fakta strong').forEach(t => {
+    const tal = t.textContent;
+    if (!/^\d+$/.test(tal)) return;
+    const band = '0123456789'.replace(/./g, '<span>$&</span>');
+    t.innerHTML = `<span class="las">${tal}</span>` + [...tal].map((d, k) => tal > 999 && k < 2 ? `<span aria-hidden="true">${d}</span>` : `<span class="kol" aria-hidden="true"><span>${d}</span><span class="rulle" data-d="${d}">${band}</span></span>`).join('');
+    rulla.observe(t);
+  });
 }
