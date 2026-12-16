@@ -88,6 +88,7 @@ h3 { font: 600 16px/1.5 var(--body); }
 .topp { --hojd: var(--topp); --kant: max(var(--marginal), (100% - 1400px) / 2); position: sticky; z-index: 5; top: 0; height: var(--hojd); margin-bottom: calc(var(--topp) - var(--hojd)); padding-inline: var(--kant); display: flex; align-items: center; color: var(--paper); transition: color .2s, background .2s, height .25s, margin .25s, translate .3s cubic-bezier(.2, .75, .15, 1); }
 .topp.rullad { --hojd: var(--tunn); }
 .topp.dold { translate: 0 -100%; }
+.topp.dold:has(.meny[open]) { translate: none; } /* en öppen meny drar alltid fram toppen, annars hamnar menyn utanför skärmen */
 /* Mörk toning bakom den smala raden över heron, så att länkarna syns när rubriken passerar under */
 .topp::before { content: ""; position: absolute; z-index: -2; inset: 0 0 -24px; background: linear-gradient(#04141Ce6 30%, #04141C00); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .topp.rullad:not(.vit)::before { opacity: 1; }
