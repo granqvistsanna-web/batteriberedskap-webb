@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Batteriberedskap för kommuner</title>
 <meta name="description" content="Från 2027 ska kommunen kunna hålla samhällsviktig verksamhet igång vid kris. Så säkrar ni elen till omsorg, vatten och ledning i fem steg.">
 <meta name="theme-color" content="#0F3E51">
@@ -28,6 +29,7 @@
       <li><a href="om.html">Om oss</a></li>
     </ul>
   </nav>
+  <a class="btn" href="kontakt.html">Kontakta oss</a>
   <!-- Smala skärmar: hela skärmen blir meny. Bara en av menyerna visas åt gången. -->
   <details class="meny">
     <summary><span>Meny</span><span>Stäng</span></summary>
@@ -90,6 +92,34 @@
     <img src="img/sida-delad-kommuner.webp" width="845" height="600" alt="" loading="lazy">
   </section>
 
+  <section class="fragor papper" id="fragor">
+    <div class="in">
+      <h2>Vanliga frågor</h2>
+      <div>
+        <details>
+          <summary>Vilka omfattas av kraven från 2027?</summary>
+          <p>Alla 290 kommuner och 21 regioner. De ska kunna upprätthålla sin samhällsviktiga verksamhet vid kriser och höjd beredskap.</p>
+        </details>
+        <details>
+          <summary>Måste vi ha batterier för att uppfylla kraven?</summary>
+          <p>Nej, lagen säger inte hur elen ska lösas. Men äldreomsorg, vatten, avlopp och ledning stannar utan el, så reservkraften behöver finnas med i planeringen.</p>
+        </details>
+        <details>
+          <summary>Kan vi behålla våra reservelverk?</summary>
+          <p>Ja. Batteriet tar över direkt och tyst, medan ett reservelverk kan gå länge på bränsle. Ofta fungerar de bäst tillsammans.</p>
+        </details>
+        <details>
+          <summary>Hur stort batterilager behöver vi?</summary>
+          <p>Det beror på vilka verksamheter som måste fungera, hur mycket el de behöver och hur länge. Utgå från er risk- och sårbarhetsanalys.</p>
+        </details>
+        <details>
+          <summary>Gör batterilagret nytta när elnätet fungerar?</summary>
+          <p>Ja. Det lagrar egen solel, kapar dyra effekttoppar och jämnar ut elanvändningen över dygnet.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="lead" id="kom-igang">
     <div class="in">
       <div>
@@ -127,9 +157,24 @@
     </ul>
   </section>
 
-  <nav class="puffar" aria-label="Andra sidor">
-    <a class="mer" style="--bild: url(img/sida-hero-myndighet.webp)" href="myndigheter.html">Batteriberedskap för organisation och myndighet</a>
-    <a class="mer" style="--bild: url(img/sida-hero-foretag.webp)" href="foretag.html">Batteriberedskap för företag</a>
+  <nav class="puffar in" aria-labelledby="fler">
+    <h2 id="fler">Beredskap för fler</h2>
+    <a href="myndigheter.html">
+      <div>
+        <h3>Batteriberedskap för organisation och myndighet</h3>
+        <p>Trygg elförsörjning i verksamheter som inte får stanna.</p>
+        <span class="mer">Läs mer</span>
+      </div>
+      <img src="img/sida-hero-myndighet.webp" style="--x: 40%" width="1690" height="797" alt="" loading="lazy">
+    </a>
+    <a href="foretag.html">
+      <div>
+        <h3>Batteriberedskap för företag</h3>
+        <p>Energilager, styrning och brandskydd som håller verksamheten igång.</p>
+        <span class="mer">Läs mer</span>
+      </div>
+      <img src="img/sida-hero-foretag.webp" style="--x: 85%" width="1690" height="800" alt="" loading="lazy">
+    </a>
   </nav>
 </main>
 
