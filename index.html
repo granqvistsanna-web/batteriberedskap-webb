@@ -30,6 +30,7 @@
       <li><a href="om.html">Om oss</a></li>
     </ul>
   </nav>
+  <a class="btn" href="kontakt.html">Kontakta oss</a>
   <!-- Smala skärmar: hela skärmen blir meny. Bara en av menyerna visas åt gången. -->
   <details class="meny">
     <summary><span>Meny</span><span>Stäng</span></summary>
@@ -51,10 +52,10 @@
       <h1>Smart energiplanering<br> gör dig mer beredd</h1>
     </div>
     <div class="kort">
-      <a style="--bild: url(img/kort-kommuner.webp); --x: 100%" href="kommuner.html"><small>Beredskap för</small><h2>Kommuner</h2></a>
-      <a style="--bild: url(img/kort-myndigheter.webp); --x: 55%" href="myndigheter.html"><small>Beredskap för</small><h2>Myndig&shy;heter</h2></a>
-      <a style="--bild: url(img/kort-privatpersoner.webp); --x: 90%" href="privatpersoner.html"><small>Beredskap för</small><h2>Privat&shy;personer</h2></a>
-      <a style="--bild: url(img/kort-foretag.webp); --x: 100%" href="foretag.html"><small>Beredskap för</small><h2>Företag</h2></a>
+      <a style="--bild: url(img/kort-kommuner.webp); --x: 100%" href="kommuner.html"><small>Beredskap för</small><h2>Kommuner</h2><p>Säkra elen till omsorg, vatten och ledning i fem steg.</p><span class="rund" aria-hidden="true"></span></a>
+      <a style="--bild: url(img/kort-myndigheter.webp); --x: 55%" href="myndigheter.html"><small>Beredskap för</small><h2>Myndig&shy;heter</h2><p>Upphandla energilagring som håller.</p><span class="rund" aria-hidden="true"></span></a>
+      <a style="--bild: url(img/kort-privatpersoner.webp); --x: 90%" href="privatpersoner.html"><small>Beredskap för</small><h2>Privat&shy;personer</h2><p>Ljus, värme, kommunikation och kyl när elen försvinner.</p><span class="rund" aria-hidden="true"></span></a>
+      <a style="--bild: url(img/kort-foretag.webp); --x: 100%" href="foretag.html"><small>Beredskap för</small><h2>Företag</h2><p>Håll kritiska funktioner igång vid störningar.</p><span class="rund" aria-hidden="true"></span></a>
     </div>
   </section>
 
@@ -65,24 +66,24 @@
       <p>Lagen säger inte hur elen ska lösas. Men äldreomsorg, vatten, avlopp och ledning stannar utan el, så reservkraften behöver finnas med i planeringen. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_he01f%C3%B6u5/">Läs beslutet hos riksdagen</a></p>
     </div>
     <ul class="fakta">
-      <li><strong>2027</strong>Beredskapsåret</li>
+      <li class="dagar"><strong>2027</strong><span>året då kraven börjar gälla</span></li>
       <li><strong>290</strong>kommuner omfattas av kraven</li>
       <li><strong>21</strong>regioner omfattas av kraven</li>
     </ul>
   </section>
 
-  <section class="delad">
+  <section class="delad rundad in">
     <div>
       <h2>När inget fungerar</h2>
       <p>I en kris måste det viktigaste fortsätta gå: medicinteknik, servrar, kylar och kommunikation. Med rätt batterilager klarar verksamheten avbrottet.</p>
-      <a class="mer" href="kommuner.html" aria-label="Läs mer: När inget fungerar">Läs mer</a>
+      <a class="mer" href="kommuner.html">Det här måste fungera</a>
     </div>
     <img src="img/foto-avbrott.webp" width="1280" height="854" alt="" loading="lazy">
     <img src="img/foto-vardag.webp" width="1280" height="854" alt="" loading="lazy">
     <div>
       <h2>Ta kontroll över vardagen</h2>
       <p>Ett batterilager gör nytta även när elnätet fungerar. Det lagrar egen solel, kapar dyra effekttoppar och jämnar ut elanvändningen över dygnet. För offentlig sektor är det ett sätt att ta ansvar för sin egen förmåga att leverera samhällsservice.</p>
-      <a class="mer" href="nyheter.html" aria-label="Läs mer: Ta kontroll över vardagen">Läs mer</a>
+      <a class="mer" href="artikel-effekttoppar.html">Så kapar ni effekttoppar</a>
     </div>
   </section>
 
@@ -90,8 +91,10 @@
     <div class="in">
       <div>
         <h2>Vilka verksamheter behöver batteriberedskap?</h2>
-        <p>Allt som ska fungera när elen är borta, från vården till vattnet.</p>
-        <a class="mer" href="kommuner.html#steg">Se de fem stegen för kommuner</a>
+        <div>
+          <p>Allt som ska fungera när elen är borta, från vården till vattnet.</p>
+          <a class="mer" href="kommuner.html#steg">Se de fem stegen för kommuner</a>
+        </div>
       </div>
       <ul>
         <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M11 4h6a1 1 0 0 1 1 1v5h5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-5v5a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-5H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h5V5a1 1 0 0 1 1-1z"/></svg><h3>Sjukhus och vård&shy;centraler</h3><p>Medicinteknik, journaler och läkemedel som måste hållas kalla.</p><ul class="taggar"><li>Medicinteknik</li><li>Journaler</li><li>Läkemedelskyla</li></ul></li>
@@ -105,25 +108,29 @@
 
   <section class="fragor" id="fragor">
     <div class="in">
-    <h2>Vanliga frågor</h2>
+    <div class="hjalp">
+      <h2>Vanliga frågor</h2>
+      <p>Hittar ni inte svaret? Fråga oss.</p>
+      <a class="mer" href="kontakt.html">Ställ en fråga</a>
+    </div>
     <div>
-      <details>
+      <details name="fraga">
         <summary>Vad är batteriberedskap?</summary>
         <p>Ett batterilager som håller igång det viktigaste när elen går, till exempel medicinteknik, servrar, kylar och kommunikation. När elnätet fungerar lagrar det egen solel och kapar effekttoppar.</p>
       </details>
-      <details>
+      <details name="fraga">
         <summary>Vad kräver den nya lagen?</summary>
         <p>Från den 1 januari 2027 ska kommuner och regioner kunna upprätthålla sin samhällsviktiga verksamhet vid kriser och höjd beredskap. Lagen säger inte hur elen ska lösas, men reservkraften behöver finnas med i planeringen.</p>
       </details>
-      <details>
+      <details name="fraga">
         <summary>Ersätter ett batterilager ett reservelverk?</summary>
         <p>Inte alltid. Batteriet tar över direkt och tyst, medan ett reservelverk kan gå länge på bränsle. Ofta fungerar de bäst tillsammans.</p>
       </details>
-      <details>
+      <details name="fraga">
         <summary>Hur länge räcker batterierna?</summary>
         <p>Det beror på hur mycket el verksamheten behöver och hur stort lagret är. Därför börjar vi med att kartlägga vad som måste fungera och hur länge.</p>
       </details>
-      <details>
+      <details name="fraga">
         <summary>Hur kommer vi igång?</summary>
         <p>Berätta vilka verksamheter som måste fungera, så hjälper vi er att ta reda på vad som krävs.</p>
       </details>
@@ -131,7 +138,7 @@
     </div>
   </section>
 
-  <section class="anmal" id="om">
+  <section class="anmal">
     <div class="in">
       <div>
         <h2>Vill ni komma igång?</h2>
