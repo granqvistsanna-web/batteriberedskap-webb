@@ -10,6 +10,7 @@
 
 /* Grund */
 * { box-sizing: border-box; margin: 0; }
+::selection { background: var(--orange); color: var(--svart); } /* markerad text i varumärkets orange */
 html { -webkit-text-size-adjust: 100%; background: var(--ink); }
 body { overflow-x: clip; background: var(--paper); color: var(--svart); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
@@ -80,6 +81,7 @@ h3 { font: 600 16px/1.5 var(--body); }
   .vem label { transition: background .2s, box-shadow .2s; }
   @keyframes laddar { from { background-size: 0 100%; } }
   .anmal .skickar .btn { animation: laddar .9s linear; }
+  .anmal :is(.falt, input) { transition: border-color .15s, background .15s, box-shadow .15s; }
   .tack { animation: upp .6s cubic-bezier(.2, .75, .15, 1); }
   .vem label::after { transition: background .2s, border-color .2s; }
   /* Vanliga frågor: svaret glider ut, texten tonar upp och plustecknet vrids till ett kryss */
@@ -242,7 +244,10 @@ html:has(.meny[open]) { overflow: hidden; }
 .vem label:has(:checked)::after { border-color: var(--orange); background-color: var(--orange); background-size: 100%; }
 .vem label:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 3px; }
 .anmal .falt { display: flex; gap: 8px; margin-top: 24px; padding: 6px; border: 1px solid #F5F0E54D; border-radius: 40px; }
-.anmal .falt:focus-within { border-color: var(--orange); }
+.anmal .falt:hover { border-color: #F5F0E580; }
+.anmal .falt:focus-within { border-color: var(--orange); background: #F5F0E50D; box-shadow: 0 0 0 4px #FD921526; }
+.anmal .vem label:not(:has(:checked)):hover { box-shadow: inset 0 0 0 1px #F5F0E580; }
+.anmal .vem label:not(:has(:checked)):hover::after { background-color: #F5F0E51A; }
 .anmal input { flex: 1; width: 0; min-width: 0; padding: 0 18px; border: 0; background: none; color: inherit; font: 400 16px var(--body); }
 .anmal input::placeholder { color: #F5F0E599; }
 .anmal input:focus { outline: none; }
@@ -350,12 +355,21 @@ html:has(.meny[open]) { overflow: hidden; }
   .vilka .in > ul > li:nth-child(n) { grid-column: span 3; }
   .vilka .in > ul > li:first-child { grid-column: 1 / -1; }
 }
+/* Prickarna under korten behövs bara när raden sveps, på telefon */
+.vilka .in > .prickar { display: none; }
 /* Telefon: korten blir en rad man sveper i, nästa kort tittar fram i kanten */
 @media (max-width: 600px) {
   .vilka .in > div { grid-template-columns: 1fr; margin-bottom: 16px; }
   .vilka .in > ul { grid-column: 1 / -1; display: flex; gap: 12px; margin-inline: calc(-1 * var(--marginal)); padding: 4px var(--marginal) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
   .vilka .in > ul::-webkit-scrollbar { display: none; }
+  .vilka .in > ul { overscroll-behavior-x: contain; } /* svepet ska inte backa sidan i webbläsaren */
   .vilka .in > ul > li:nth-child(n) { flex: 0 0 82%; padding: 24px; scroll-snap-align: start; }
+  .vilka .in > ul > li:last-child { scroll-snap-align: end; }
+  /* Prickar under raden: visar var man är och går att trycka på. Knappen är 24px för fingret, pricken 8px. */
+  .vilka .in > .prickar { grid-column: 1 / -1; display: flex; gap: 0; justify-content: center; margin: 0; }
+  .vilka .prickar button { flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
+  .vilka .prickar button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 4px; background: #29292940; transition: width .25s, background .25s; }
+  .vilka .prickar [aria-current]::before { width: 20px; background: var(--svart); }
 }
 
 /* Varumärken från Cebon. Loggorna är masker, så att de tar textens färg. */
@@ -485,7 +499,7 @@ html:has(.meny[open]) { overflow: hidden; }
 /* E-postuppmaningen på undersidorna: ett mörkblått kort med ett erbjudande till just den målgruppen */
 .lead { padding-top: var(--luft); }
 .fragor + .lead { padding-top: 0; } /* frågorna har redan luft under sig */
-.lead .in { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px var(--spalt); align-items: center; padding: clamp(36px, 5.5vw, 88px); border-radius: 28px; background: radial-gradient(120% 140% at 0% 0%, #17506a, var(--ink) 45%, #0A2C3B); color: var(--paper); }
+.lead .in { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(48px, 5vw, 80px); align-items: center; padding: clamp(36px, 5.5vw, 88px); border-radius: 28px; background: radial-gradient(120% 140% at 0% 0%, #17506a, var(--ink) 45%, #0A2C3B); color: var(--paper); }
 .lead .in::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 #FFFFFF1F; pointer-events: none; } /* tunn ljuskant upptill */
 .lead .e { margin-bottom: 20px; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
 .lead h2 { font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; max-width: 11em; }
@@ -498,12 +512,13 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Orange bock: samma orange som knappen */
 .lead li::before { content: ""; flex: none; translate: 0 5px; width: 22px; height: 22px; border-radius: 50%; background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23292929' stroke-width='2.8'%3E%3Cpath d='m7 12.5 3.2 3L17 9'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .lead form label { display: block; margin-bottom: 10px; font: 500 14px/1.4 var(--body); opacity: .8; }
-.lead .falt { display: flex; gap: 6px; padding: 6px; border-radius: 40px; background: var(--paper); color: var(--svart); box-shadow: 0 0 0 0 var(--orange); transition: box-shadow .15s; }
+.lead .falt { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 30px; background: var(--paper); color: var(--svart); box-shadow: 0 0 0 0 var(--orange); transition: box-shadow .15s; }
 .lead .falt:focus-within { box-shadow: 0 0 0 2px var(--orange); }
-.lead input { flex: 1; min-width: 0; padding: 0 14px; border: 0; background: none; color: inherit; font: 400 16px var(--body); }
+.lead input { flex: 1 1 13em; min-width: 0; min-height: 48px; padding: 0 14px; border: 0; background: none; color: inherit; font: 400 16px var(--body); }
 .lead input::placeholder { color: #2929298C; }
 .lead input:focus { outline: none; }
-.lead .btn { flex: none; border: 0; cursor: pointer; }
+/* Får fältet och knappen inte plats på en rad hamnar knappen under, i full bredd */
+.lead .btn { flex: 1 0 auto; justify-content: center; border: 0; cursor: pointer; }
 .lead .btn:hover { background: var(--svart); color: var(--paper); }
 .lead small { display: block; margin-top: 14px; color: #F5F0E599; font-size: 13px; }
 .lead :focus-visible { outline-color: var(--orange); }
@@ -512,9 +527,6 @@ html:has(.meny[open]) { overflow: hidden; }
   .lead .in::after { content: none; }
   .lead form { padding: 0; background: none; box-shadow: none; } /* på mobil räcker kortet, ingen panel i panelen */
   .lead { padding-top: 0; }
-  .lead .falt { flex-direction: column; border-radius: 28px; }
-  .lead input { min-height: 48px; }
-  .lead .btn { justify-content: center; }
 }
 
 /* Artikeln: en nyhet i textspalten, med delning, en bild och de senaste nyheterna */
@@ -607,12 +619,13 @@ html:has(.meny[open]) { overflow: hidden; }
   .vem { gap: 8px; }
   .vem label { min-height: 52px; padding-inline: 14px 38px; border-radius: 10px; font-size: 14px; }
   .vem label::after { top: calc(50% - 9px); right: 12px; width: 18px; height: 18px; }
-}
-/* De smalaste telefonerna: e-posten får inte plats bredvid knappen, så de staplas som i uppmaningen på undersidorna */
-@media (max-width: 380px) {
-  .anmal .falt { flex-direction: column; border-radius: 28px; }
-  .anmal input { width: auto; min-height: 48px; }
-  .anmal .falt .btn { justify-content: center; }
+  /* E-post: fältet och knappen som två egna delar, knappen i full bredd */
+  .anmal .falt { flex-direction: column; gap: 10px; padding: 0; border: 0; }
+  .anmal .falt:focus-within { background: none; box-shadow: none; }
+  .anmal input { width: auto; min-height: 52px; border-radius: 26px; background: #F5F0E50D; box-shadow: inset 0 0 0 1px #F5F0E54D; }
+  .anmal input:hover { box-shadow: inset 0 0 0 1px #F5F0E580; }
+  .anmal input:focus { box-shadow: inset 0 0 0 2px var(--orange), 0 0 0 4px #FD921526; }
+  .anmal .falt .btn { justify-content: center; min-height: 52px; }
 }
 /* Pekskärm: hovringen fastnar efter ett tryck (knappen blir svart och kortet står kvar upplyft), så den stängs av där det inte finns någon mus */
 @media (hover: none) {

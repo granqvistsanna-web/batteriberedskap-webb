@@ -63,8 +63,8 @@ const kontakt = document.querySelector('.kontakt form');
 kontakt?.addEventListener('submit', e => { e.preventDefault(); kontakt.querySelector('small').textContent = 'Tack! Vi hör av oss inom en arbetsdag.'; kontakt.reset(); });
 // Siffrorna rullar på plats som i en mätare: varje siffra är ett band 0–9 som glider upp, från höger till vänster, ett kort i taget. I årtalet rullar bara de två sista. De väntar tills raden har tonat in.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const rulla = new IntersectionObserver(alla => alla.filter(e => e.isIntersecting).forEach(({ target: t }) => {
-    rulla.unobserve(t);
+  const matare = new IntersectionObserver(alla => alla.filter(e => e.isIntersecting).forEach(({ target: t }) => {
+    matare.unobserve(t);
     const plats = [...t.closest('.fakta').querySelectorAll('strong')].indexOf(t);
     setTimeout(() => [...t.querySelectorAll('.rulle')].reverse().forEach((b, j) => { b.style.transitionDelay = j * 90 + 'ms'; b.style.translate = `0 -${b.dataset.d}em`; }), 500 + plats * 150);
   }), { threshold: 1 });
@@ -73,7 +73,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if (!/^\d+$/.test(tal)) return;
     const band = '0123456789'.replace(/./g, '<span>$&</span>');
     t.innerHTML = `<span class="las">${tal}</span>` + [...tal].map((d, k) => tal > 999 && k < 2 ? `<span aria-hidden="true">${d}</span>` : `<span class="kol" aria-hidden="true"><span>${d}</span><span class="rulle" data-d="${d}">${band}</span></span>`).join('');
-    rulla.observe(t);
+    matare.observe(t);
   });
 }
 
@@ -82,3 +82,21 @@ const lead = document.querySelector('.lead form');
 lead?.addEventListener('submit', e => { e.preventDefault(); lead.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; lead.reset(); });
 // Loggbandet: en kopia av listan efter originalet, så att bandet rullar utan glapp. Skärmläsare hör bara originalet.
 document.querySelectorAll('.loggband').forEach(b => { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', ''); b.append(k); });
+// Vilka-raden på telefon: prickarna visar vilket kort som syns, ett tryck sveper dit
+const rad = document.querySelector('.vilka .in > ul');
+if (rad) {
+  const kort = [...rad.children], prickar = document.createElement('div');
+  prickar.className = 'prickar';
+  prickar.innerHTML = kort.map(() => '<button type="button"></button>').join('');
+  const knappar = [...prickar.children], steg = () => kort[1].offsetLeft - kort[0].offsetLeft;
+  knappar.forEach((b, i) => {
+    b.setAttribute('aria-label', `Visa ${kort[i].querySelector('h3').textContent.replace(/\u00AD/g, '')}`);
+    b.onclick = () => rad.scrollTo({ left: i * steg(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  const markera = () => {
+    const i = rad.scrollLeft >= rad.scrollWidth - rad.clientWidth - 2 ? kort.length - 1 : Math.round(rad.scrollLeft / steg());
+    knappar.forEach((b, j) => b.toggleAttribute('aria-current', j === i));
+  };
+  rad.addEventListener('scroll', markera, { passive: true });
+  rad.after(prickar); markera();
+}
