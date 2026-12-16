@@ -30,7 +30,7 @@ a { color: inherit; text-decoration: none; }
 img { display: block; }
 ul { list-style: none; padding: 0; }
 p { text-wrap: pretty; }
-h1, h2 { font: 900 clamp(26px, 2.25vw, 32px)/1.1 var(--display); text-transform: uppercase; text-wrap: balance; }
+h1, h2 { font: 900 clamp(28px, 2.9vw, 42px)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; }
 h1 { font-size: clamp(min(36px, 8.6vw), 4.2vw, 60px); max-width: 13em; line-height: 1.05; }
 h3 { font: 600 16px/1.5 var(--body); }
 :focus-visible { outline: 2px solid var(--svart); outline-offset: 3px; }
@@ -67,6 +67,9 @@ h3 { font: 600 16px/1.5 var(--body); }
   .mer::after { transition: translate .2s cubic-bezier(.2, .75, .15, 1); }
   .kort a { transition: translate .25s cubic-bezier(.2, .75, .15, 1); }
   .kort a:hover { translate: 0 -4px; }
+  .vem label { transition: translate .25s cubic-bezier(.2, .75, .15, 1), filter .25s, box-shadow .2s; }
+  .vem label:hover { translate: 0 -4px; }
+  .vem label::after { transition: background .2s, border-color .2s; }
 }
 
 /* Toppen: genomskinlig över bilden. Göms när man rullar ner, kommer tillbaka smalare när man rullar upp: genomskinlig över heron, vit på resten av sidan. */
@@ -130,6 +133,10 @@ html:has(.meny[open]) { overflow: hidden; }
 .lag p:first-of-type { font-size: 20px; line-height: 1.5; }
 .lag div { display: grid; gap: 20px; max-width: 34em; }
 .lag a { text-decoration: underline; text-underline-offset: 3px; }
+/* Tre siffror under texten, på samma linje som resten av sidan */
+.fakta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px var(--gap, 24px); margin-top: 72px; }
+.fakta li { padding-top: 24px; border-top: 1px solid var(--linje); font-size: 15px; }
+.fakta strong { display: block; margin-bottom: 8px; white-space: nowrap; font: 900 clamp(40px, 5vw, 72px)/1 var(--display); text-transform: uppercase; }
 
 /* Två paneler: avbrottet med en tänd lykta, vardagen med batterilagret */
 .delad { display: grid; grid-template-columns: 1fr 1fr; }
@@ -143,9 +150,11 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Verksamheter */
 .vilka .in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--spalt); align-items: first baseline; padding-block: var(--luft); }
 .vilka .mer { margin-top: 16px; }
-.vilka li { padding: 24px 0 20px; border-bottom: 1px solid var(--linje); font: 900 clamp(18px, 1.55vw, 22px)/1.2 var(--display); text-transform: uppercase; }
+.vilka ol { counter-reset: n; list-style: none; padding: 0; }
+.vilka li { counter-increment: n; padding: 24px 0 20px 56px; border-bottom: 1px solid var(--linje); font: 900 clamp(18px, 1.55vw, 22px)/1.2 var(--display); text-transform: uppercase; }
 .vilka li:first-child { padding-top: 0; }
 .vilka li:last-child { border-bottom: 0; }
+.vilka li::before { content: "0" counter(n); display: inline-block; width: 56px; margin-left: -56px; font: 500 14px/1 var(--body); letter-spacing: .04em; color: #292929A6; }
 
 
 /* Vanliga frågor */
@@ -159,12 +168,24 @@ html:has(.meny[open]) { overflow: hidden; }
 .fragor [open] summary::after { rotate: 45deg; }
 .fragor details p { max-width: 36em; padding-bottom: 24px; }
 
-/* Sista uppmaningen, med e-postfält */
-.anmal { background: var(--ink); color: var(--paper); }
-.anmal .in { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--spalt); align-items: first baseline; padding-block: var(--luft); }
-.anmal p { max-width: 25em; font-size: 20px; line-height: 1.5; }
-.anmal form { display: flex; gap: 8px; max-width: 520px; margin-top: 32px; padding: 6px; border: 1px solid #F5F0E54D; border-radius: 40px; }
-.anmal form:focus-within { border-color: var(--orange); }
+/* Sista uppmaningen: vem du är och e-post. Bandet mörknar ner mot natten i sidfoten, så att de blir ett. */
+.anmal { background: linear-gradient(var(--ink), #04141C); color: var(--paper); }
+.anmal .in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--spalt); align-items: start; padding-block: var(--luft) 120px; }
+.anmal h2 { font-size: clamp(34px, 3.9vw, 56px); line-height: 1.02; max-width: 8em; }
+.anmal p { max-width: 22em; margin-top: 24px; font-size: 20px; line-height: 1.5; }
+.anmal fieldset { min-width: 0; padding: 0; border: 0; }
+.anmal legend { margin-bottom: 16px; font: 500 15px/1.4 var(--body); }
+.vem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.vem label { position: relative; display: flex; align-items: end; aspect-ratio: 3 / 4; padding: 16px; border-radius: 12px; overflow: hidden; cursor: pointer; background: linear-gradient(#04141C00 40%, #04141CE6), var(--bild) 50% 35% / cover var(--card); box-shadow: inset 0 0 0 1px #F5F0E533; font: 900 clamp(15px, 1.2vw, 18px)/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; hyphens: manual; }
+.vem input { position: absolute; opacity: 0; }
+/* Bocken: en tom ring som fylls orange */
+.vem label::after { content: ""; position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border: 1.5px solid var(--paper); border-radius: 50%; background: #04141C66 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23292929' stroke-width='2.5'%3E%3Cpath d='m7 12.5 3.2 3L17 9'/%3E%3C/svg%3E") center / 0 no-repeat; }
+.vem label:has(:checked) { box-shadow: inset 0 0 0 2px var(--orange); }
+.vem label:has(:checked)::after { border-color: var(--orange); background-color: var(--orange); background-size: 100%; }
+.vem:has(:checked) label:not(:has(:checked)) { filter: saturate(.5) brightness(.75); }
+.vem label:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 3px; }
+.anmal .falt { display: flex; gap: 8px; margin-top: 24px; padding: 6px; border: 1px solid #F5F0E54D; border-radius: 40px; }
+.anmal .falt:focus-within { border-color: var(--orange); }
 .anmal input { flex: 1; min-width: 0; padding: 0 18px; border: 0; background: none; color: inherit; font: 400 16px var(--body); }
 .anmal input::placeholder { color: #F5F0E599; }
 .anmal input:focus { outline: none; }
@@ -221,6 +242,9 @@ html:has(.meny[open]) { overflow: hidden; }
   .vilka .in { grid-template-columns: 1fr; }
   .anmal .in, .fragor .in { grid-template-columns: 1fr; }
   .anmal p { font-size: 18px; }
+  .fakta { gap: 16px; margin-top: 48px; }
+  .fakta li { font-size: 14px; }
+  .fakta strong { font-size: clamp(28px, 5vw, 40px); }
   .fot { grid-template-columns: 1fr; padding-top: 64px; }
   .fot ul { gap: 0 48px; }
   .scen { margin-top: 88px; }
@@ -228,6 +252,9 @@ html:has(.meny[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   :root { --luft: 80px; }
   .hero { --kol: 1; --aspekt: 16 / 10; }
+  .vem { grid-template-columns: 1fr 1fr; }
+  .fakta { grid-template-columns: 1fr; }
+  .vem label { aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) { .topp, .topp *, .topp *::after, .fot a::after { transition: none !important; } }
 </style>
@@ -278,6 +305,11 @@ html:has(.meny[open]) { overflow: hidden; }
       <p>Från den 1 januari 2027 ska kommuner och regioner kunna upprätthålla sin samhällsviktiga verksamhet vid kriser och höjd beredskap.</p>
       <p>Lagen säger inte hur elen ska lösas. Men äldreomsorg, vatten, avlopp och ledning stannar utan el, så reservkraften behöver finnas med i planeringen. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_he01f%C3%B6u5/">Läs beslutet hos riksdagen</a></p>
     </div>
+    <ul class="fakta">
+      <li><strong>1 jan 2027</strong>Lagen börjar gälla</li>
+      <li><strong>290</strong>kommuner ska kunna hålla verksamheten igång</li>
+      <li><strong>21</strong>regioner ska kunna hålla verksamheten igång</li>
+    </ul>
   </section>
 
   <section class="delad">
@@ -301,13 +333,13 @@ html:has(.meny[open]) { overflow: hidden; }
         <h2>Vilka verksamheter behöver batteriberedskap?</h2>
         <a class="mer" href="#kommuner">Se de fem stegen för kommuner</a>
       </div>
-      <ul>
+      <ol>
         <li>Sjukhus och vårdcentraler</li>
         <li>Äldreboenden och <span style="white-space: nowrap">LSS-boenden</span></li>
         <li>Skolor och kommunala fastigheter</li>
         <li>Räddningstjänst</li>
         <li>Teknisk förvaltning</li>
-      </ul>
+      </ol>
     </div>
   </section>
 
@@ -341,16 +373,28 @@ html:has(.meny[open]) { overflow: hidden; }
 
   <section class="anmal" id="om">
     <div class="in">
-      <h2>Vill ni komma igång?</h2>
       <div>
-        <p>Lämna er e-post så hör vi av oss och hjälper er att ta reda på vad som krävs.</p>
-        <form>
+        <h2>Vill ni komma igång?</h2>
+        <p>Berätta vem du är och lämna din e&#8209;post, så hör vi av oss med det som gäller just er.</p>
+      </div>
+      <!-- Samma fyra foton som i heron: sidan börjar och slutar med korten -->
+      <form>
+        <fieldset>
+          <legend>Jag vill ha information för mig som</legend>
+          <div class="vem">
+            <label style="--bild: url(img/kort-kommuner.webp)"><input type="radio" name="vem" value="kommun" data-ex="namn@kommun.se" required><span>Kommun</span></label>
+            <label style="--bild: url(img/kort-myndigheter.webp)"><input type="radio" name="vem" value="myndighet" data-ex="namn@myndighet.se"><span>Myndighet</span></label>
+            <label style="--bild: url(img/kort-privatpersoner.webp)"><input type="radio" name="vem" value="privatperson" data-ex="namn@mail.se"><span>Privat&shy;person</span></label>
+            <label style="--bild: url(img/kort-foretag.webp)"><input type="radio" name="vem" value="foretag" data-ex="namn@foretag.se"><span>Företag</span></label>
+          </div>
+        </fieldset>
+        <div class="falt">
           <label for="epost" style="position: absolute; clip-path: inset(50%)">E-post</label>
           <input id="epost" type="email" name="epost" placeholder="namn@kommun.se" autocomplete="email" required>
           <button class="btn">Skicka</button>
-        </form>
+        </div>
         <small role="status">Vi använder bara adressen för att kontakta er.</small>
-      </div>
+      </form>
     </div>
   </section>
 </main>
@@ -423,8 +467,10 @@ nar([document.querySelector('.scen')], { threshold: .5 });
 // Bara det som ligger under skärmkanten väntar, så att inget som redan syns försvinner
 const under = urval => [...document.querySelectorAll(urval)].filter(d => d.getBoundingClientRect().top > innerHeight && (d.classList.add('vantar'), true));
 nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka li, .anmal .in > *, .fragor .in > *'));
-// Skiss: formuläret skickar inget än
-document.querySelector('.anmal form').addEventListener('submit', e => { e.preventDefault(); e.target.nextElementSibling.textContent = 'Tack! Vi hör av oss inom kort.'; e.target.reset(); });
+// Exemplet i e-postfältet följer valet. Skiss: formuläret skickar inget än.
+const anmal = document.querySelector('.anmal form');
+anmal.addEventListener('change', e => { if (e.target.dataset.ex) anmal.epost.placeholder = e.target.dataset.ex; });
+anmal.addEventListener('submit', e => { e.preventDefault(); anmal.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; anmal.reset(); });
 </script>
 </body>
 </html>

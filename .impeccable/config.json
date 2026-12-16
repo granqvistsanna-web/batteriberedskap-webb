@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T19:51:43.187Z",
+        "reason": "Claude: #F5F0E5 is the brand's BEIGE from the client Figma file, noted in the CSS header of index.html"
+      }
+    ]
+  }
+}
