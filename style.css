@@ -231,7 +231,7 @@ html:has(.meny[open]) { overflow: hidden; }
 .anmal h2 { font-size: clamp(34px, 3.9vw, 56px); line-height: 1.02; max-width: 8em; }
 .anmal p { max-width: 22em; margin-top: 24px; font-size: 20px; line-height: 1.5; }
 .anmal fieldset { min-width: 0; padding: 0; border: 0; }
-.anmal legend { margin-bottom: 16px; font: 500 15px/1.4 var(--body); }
+.anmal legend { margin-bottom: 16px; padding: 0; font: 500 15px/1.4 var(--body); }
 .vem { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .vem label { position: relative; display: flex; align-items: center; min-height: 64px; padding: .2em 48px 0 20px; border-radius: 12px; cursor: pointer; background: #F5F0E50D; box-shadow: inset 0 0 0 1px #F5F0E54D; font: 900 clamp(15px, 1.2vw, 18px)/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; hyphens: manual; }
 .vem input { position: absolute; opacity: 0; }
@@ -288,6 +288,10 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Undersidor (Figma: PRIVATPERSON, FÖRETAG, MYNDIGHET/ORGANISATION): foto överst, en smal textspalt i mitten, brett foto, text bredvid foto, länkar till de andra sidorna */
 .sida { position: relative; isolation: isolate; display: flex; align-items: end; min-height: clamp(460px, 38vw, 640px); margin-top: calc(-1 * var(--topp)); padding-block: 160px clamp(56px, 7vw, 112px); color: var(--paper); }
 .sida::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(15deg, #04141CD9, #04141C00 65%), linear-gradient(#04141C99, #04141C00 30%); }
+/* Ljusa foton (vit tröja bakom rubriken) behöver mer skugga för att texten ska gå att läsa */
+.sida.ljus::before { background: linear-gradient(15deg, #04141CF2, #04141C00 75%), linear-gradient(#04141C99, #04141C00 30%); }
+/* På telefon flyttas bilden så att laddkontakten inte hamnar under texten */
+@media (max-width: 600px) { .sida.ljus > img { object-position: 15% 50%; } }
 .sida > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sida .in p { margin-bottom: 16px; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
 .sida h1 { max-width: 14em; }
@@ -346,9 +350,12 @@ html:has(.meny[open]) { overflow: hidden; }
   .vilka .in > ul > li:nth-child(n) { grid-column: span 3; }
   .vilka .in > ul > li:first-child { grid-column: 1 / -1; }
 }
+/* Telefon: korten blir en rad man sveper i, nästa kort tittar fram i kanten */
 @media (max-width: 600px) {
   .vilka .in > div { grid-template-columns: 1fr; margin-bottom: 16px; }
-  .vilka .in > ul > li:nth-child(n) { grid-column: 1 / -1; padding: 24px; }
+  .vilka .in > ul { grid-column: 1 / -1; display: flex; gap: 12px; margin-inline: calc(-1 * var(--marginal)); padding: 4px var(--marginal) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
+  .vilka .in > ul::-webkit-scrollbar { display: none; }
+  .vilka .in > ul > li:nth-child(n) { flex: 0 0 82%; padding: 24px; scroll-snap-align: start; }
 }
 
 /* Varumärken från Cebon. Loggorna är masker, så att de tar textens färg. */
@@ -430,7 +437,7 @@ html:has(.meny[open]) { overflow: hidden; }
 .kontakt textarea { min-height: 150px; resize: vertical; }
 .kontakt :is(input, textarea):focus { outline: 2px solid var(--svart); outline-offset: 1px; }
 .kontakt fieldset { margin: 4px 0 28px; padding: 0; border: 0; }
-.kontakt legend { margin-bottom: 8px; font-size: 13px; font-weight: 500; }
+.kontakt legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 500; }
 .kontakt fieldset div { display: flex; flex-wrap: wrap; gap: 8px; }
 .kontakt .val { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linje); font-size: 14px; cursor: pointer; }
 .kontakt .val input { position: absolute; opacity: 0; }
@@ -550,6 +557,11 @@ html:has(.meny[open]) { overflow: hidden; }
   .anmal .in, .fragor .in { grid-template-columns: 1fr; }
   .fragor .hjalp { position: static; }
   .delad.rundad > div:nth-child(n) { padding: 36px 24px; }
+  /* Foto och text blir ett kort, med tydlig luft till nästa par */
+  .delad.rundad { gap: 0; }
+  .delad.rundad > img { border-radius: 16px 16px 0 0; }
+  .delad.rundad > div { border-radius: 0 0 16px 16px; }
+  .delad.rundad > div:first-child { margin-bottom: 40px; }
   .anmal p { font-size: 18px; }
   .fakta { gap: 16px; margin-top: 48px; }
   .fakta li { font-size: 14px; }
@@ -559,10 +571,23 @@ html:has(.meny[open]) { overflow: hidden; }
 }
 @media (max-width: 600px) {
   :root { --luft: 80px; }
-  .hero { --aspekt: 4 / 5; }
-  .vem { grid-template-columns: 1fr; }
-  .fakta { grid-template-columns: 1fr 1fr; }
-  .fakta .dagar { grid-column: 1 / -1; }
+  /* Heron: mer luft under toppen och runt korten, mindre text i korten */
+  .hero { --aspekt: 4 / 5; --gap: 10px; padding-top: 136px; }
+  .kort { margin-top: 40px; }
+  .kort a { padding: 16px; border-radius: 14px; }
+  .kort small { font-size: 12px; opacity: .85; }
+  .kort h2 { font-size: 17px; }
+  .rund { right: 10px; bottom: 10px; width: 38px; height: 38px; }
+  .rund::after { -webkit-mask-size: 15px; mask-size: 15px; }
+  /* Siffrorna: en rad var, siffran till vänster och texten bredvid */
+  .fakta { grid-template-columns: 1fr; gap: 0; margin-top: 40px; }
+  .fakta li { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 16px; padding-block: 18px; }
+  .fakta li:last-child { border-bottom: 1px solid var(--linje); }
+  .fakta strong { margin: 0; font-size: 44px; }
+  /* Valen i formuläret: två och två, lägre */
+  .vem { gap: 8px; }
+  .vem label { min-height: 52px; padding-inline: 14px 38px; border-radius: 10px; font-size: 14px; }
+  .vem label::after { top: calc(50% - 9px); right: 12px; width: 18px; height: 18px; }
 }
 /* De smalaste telefonerna: e-posten får inte plats bredvid knappen, så de staplas som i uppmaningen på undersidorna */
 @media (max-width: 380px) {
