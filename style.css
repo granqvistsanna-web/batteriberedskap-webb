@@ -67,11 +67,10 @@ h3 { font: 600 16px/1.5 var(--body); }
   .meny nav > :nth-child(5) { --i: 4; } .meny nav > :nth-child(6) { --i: 5; } .meny nav > :nth-child(7) { --i: 6; }
   .mer::after { transition: translate .2s cubic-bezier(.2, .75, .15, 1); }
   .mer { transition: text-decoration-color .2s; }
-  .lag a { transition: text-decoration-color .2s; }
   .kort a { transition: flex-grow .6s cubic-bezier(.2, .75, .15, 1); }
   .rund, .rund::after { transition: background .2s; }
   .puffar img { transition: scale .6s cubic-bezier(.2, .75, .15, 1); }
-  /* Logotypen laddas första gången startsidan öppnas under besöket (klassen sätts i index.html): batteriets fält tonar på mjukt ett i taget, de orange först och det vita sist, och namnet glider fram */
+  /* Logotypen laddas första gången startsidan öppnas under besöket och när den laddas om (klassen sätts i index.html): batteriets fält tonar på mjukt ett i taget, de orange först och det vita sist, och namnet glider fram */
   @keyframes tand { from { opacity: 0; } }
   @keyframes namn { from { opacity: 0; translate: -3px 0; } }
   .forsta .logo g path { animation: tand .34s .08s cubic-bezier(.33, 0, .15, 1) backwards; }
@@ -134,7 +133,7 @@ html:has(.meny[open]) { overflow: hidden; }
   container-type: inline-size;
   --bredd: min(1400px, 100cqw - 2 * var(--marginal));
   --korthojd: calc((var(--bredd) - (var(--kol) - 1) * var(--gap)) / var(--kol) / (var(--aspekt)));
-  position: relative; isolation: isolate; margin-top: calc(-1 * var(--topp)); padding-top: clamp(150px, 13vw, 200px); color: var(--paper);
+  position: relative; isolation: isolate; margin-top: calc(-1 * var(--topp)); padding-top: clamp(192px, 15vw, 240px); color: var(--paper);
 }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0 0 calc(var(--korthojd) / 2); background: var(--ink); }
 .hero h1 { font-size: clamp(min(40px, 10vw), 5.4vw, 84px); line-height: 1; letter-spacing: -.01em; max-width: 12em; }
@@ -164,8 +163,6 @@ html:has(.meny[open]) { overflow: hidden; }
 .lag h2 { max-width: 14em; }
 .lag p:first-of-type { font-size: 20px; line-height: 1.5; }
 .lag div { display: grid; gap: 20px; max-width: 34em; }
-.lag a { text-decoration: underline 1px; text-underline-offset: 4px; }
-.lag a:is(:hover, :focus-visible) { text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
 /* Tre siffror under texten, på samma linje som resten av sidan */
 .fakta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px var(--gap, 24px); margin-top: 72px; }
 .fakta li { padding-top: 24px; border-top: 1px solid var(--linje); font-size: 15px; }
@@ -267,6 +264,14 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Natten: himlen bakom sidfoten */
 .natt { margin-top: -1px; position: relative; isolation: isolate; overflow: hidden; background: url(img/stjarnor-stilla.svg) 50% 0 no-repeat, linear-gradient(#04141C, #0A2B39 45%, #17556D 82%); color: var(--paper); }
 .natt :focus-visible { outline-color: var(--orange); }
+/* Några stjärnor tindrar: samma lager två gånger, det andra spegelvänt och i annan takt, så att de aldrig blinkar i kör */
+.natt::before, .natt::after { content: ""; position: absolute; z-index: -1; inset: 0; background: url(img/stjarnor-blink.svg) 50% 0 no-repeat; opacity: .5; pointer-events: none; }
+.natt::after { scale: -1 1; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tindra { 0%, 100% { opacity: .1; } 50% { opacity: .85; } }
+  .natt::before { animation: tindra 5.5s ease-in-out infinite; }
+  .natt::after { animation: tindra 8s ease-in-out -3s infinite; }
+}
 
 /* Sidfot */
 /* Samma två spalter som resten av sidan, så att länkarna står under texten i ljuset */
@@ -278,7 +283,7 @@ html:has(.meny[open]) { overflow: hidden; }
 .fot.in li a::after { inset-inline: 0; bottom: 9px; } /* hela ordet och närmare versalerna. .in behövs för att gå före den delade regeln med menyn */
 .fot :focus-visible { outline-color: var(--orange); } /* svart ring syns inte mot natten */
 /* Staden i landskapet. Den tänds del för del när den syns. */
-.scen { position: relative; left: 50%; width: max(100%, 1100px); aspect-ratio: 3600 / 1140; margin-top: 112px; translate: -50% 0; }
+.scen { position: relative; left: 50%; width: max(100%, 1100px); aspect-ratio: 3600 / 1140; margin-top: 112px; translate: -50% 0; pointer-events: none; } /* staden sticker upp över länkarna på breda skärmar och får inte ta klicken */
 .scen img { position: absolute; inset: 0; width: 100%; height: auto; }
 .scen :is(.stad, .slackt) { top: -22.8%; } /* landskapets överkant är 260 av 1140 ner i stadens bild */
 /* Släckta fönster ovanpå den tända staden, en del av staden i taget */
@@ -395,6 +400,7 @@ html:has(.meny[open]) { overflow: hidden; }
 .huvud { margin-top: calc(-1 * var(--topp)); padding: clamp(160px, 14vw, 200px) 0 clamp(64px, 7vw, 96px); background: var(--ink); color: var(--paper); }
 .huvud .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; }
 .huvud p { max-width: 26em; font-size: 18px; opacity: .85; }
+.fel .btn { margin-top: 24px; } /* 404.html */
 .nyheter { padding-block: 72px var(--luft); }
 /* Filtret: radioknappar, så att det fungerar utan skript */
 .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; padding: 0; border: 0; }
@@ -431,11 +437,12 @@ html:has(.meny[open]) { overflow: hidden; }
 .nyheter:has([value=alla]:checked) .lista li:first-child .mer { margin-top: 16px; font-size: 15px; }
 @media (prefers-reduced-motion: no-preference) {
   .lista li { transition: box-shadow .3s; }
-  .lista img { transition: scale .7s cubic-bezier(.2, .75, .15, 1); }
+  /* bilden zoomar inom sin ram: clip-path krymper lika mycket som bilden växer */
+  .lista img { clip-path: inset(0); transition: scale .7s cubic-bezier(.2, .75, .15, 1), clip-path .7s cubic-bezier(.2, .75, .15, 1); }
   .lista .mer { transition: text-decoration-color .2s; }
   .lista .mer::after { transition: translate .2s cubic-bezier(.2, .75, .15, 1); }
   .lista li:hover { box-shadow: 0 24px 48px -28px #04141C59; }
-  .lista li:hover img { scale: 1.04; }
+  .lista li:hover img { scale: 1.04; clip-path: inset(calc(50% - 50% / 1.04)); }
 }
 
 /* Kontakt: formuläret ligger på kort som sticker ner ur bandet */
@@ -465,9 +472,8 @@ html:has(.meny[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .kontakt :is(input:not([type=radio]), textarea, .val) { transition: background .15s, box-shadow .15s; }
 }
-/* Vägarna vidare: samma kort med foto som på Aktuellt (.lista), tre i bredd */
+/* Vägarna vidare: samma kort med foto som på Aktuellt (.lista), fyra i bredd */
 .vagar { padding-block: 120px var(--luft); }
-.vagar .lista { grid-template-columns: repeat(3, 1fr); }
 /* Under 1180 blir textspalten för smal och texten rinner ut på det ljusa fältet: stapla i stället */
 @media (max-width: 1180px) {
   .kontakt .in { grid-template-columns: 1fr; }
@@ -483,7 +489,6 @@ html:has(.meny[open]) { overflow: hidden; }
   .nyheter:has([value=alla]:checked) .lista li:first-child img { width: 100%; min-height: 0; aspect-ratio: 3 / 2; }
   .nyheter:has([value=alla]:checked) .lista li:first-child > div { padding: 24px 24px 16px; }
   .vagar { padding-top: 64px; }
-  .vagar .lista { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .lista { grid-template-columns: 1fr; }
@@ -535,11 +540,14 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Omslaget: artikelns foto, samma som på kortet, ligger till hälften uppe i det mörka bandet */
 .huvud:has(+ article > .omslag) { padding-bottom: calc(clamp(64px, 7vw, 96px) + var(--upp)); }
 :root { --upp: clamp(96px, 14vw, 240px); }
-.omslag { width: min(1080px, 100% - 2 * var(--marginal)); margin: calc(-1 * var(--upp)) auto 0; }
+/* Rubriken och fotot delar spalt, så att de börjar i samma kant */
+.huvud:has(+ article > .omslag) .in, .omslag { width: min(1080px, 100% - 2 * var(--marginal)); }
+.omslag { margin: calc(-1 * var(--upp)) auto 0; }
 .omslag img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; object-fit: cover; box-shadow: 0 30px 60px -30px #04141C66; }
 .artikel { padding-block: 72px var(--luft); }
-.artikel p a { text-decoration: underline 1px; text-underline-offset: 3px; }
-.artikel p a:hover { text-decoration-thickness: 2px; }
+.artikel > :is(p, ul) { font-size: clamp(17px, 1.25vw, 18px); line-height: 1.65; } /* brödtexten i artikeln: större och kortare rader än resten av sajten */
+:is(.artikel, .text, .fot, .lag) p a { text-decoration: underline 1px; text-underline-offset: 3px; }
+:is(.artikel, .text, .fot, .lag) p a:hover { text-decoration-thickness: 2px; }
 .dela { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--linje); color: #292929A6; font-size: 14px; }
 .dela ul { display: flex; gap: 4px; }
 .text .dela li { padding: 0; }
@@ -574,7 +582,7 @@ html:has(.meny[open]) { overflow: hidden; }
   :root { --marginal: 20px; --luft: 104px; --topp: 72px; --tunn: 56px; }
   .logo svg { width: 190px; }
   .topp.rullad .logo svg { width: 172px; }
-  .hero { --gap: 12px; padding-top: 112px; }
+  .hero { --gap: 12px; padding-top: 168px; }
   .kort a { padding: 18px; }
   .kort small { margin-bottom: 4px; font-size: 13px; }
   .rund { right: 12px; bottom: 12px; width: 44px; height: 44px; }
@@ -603,7 +611,7 @@ html:has(.meny[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   :root { --luft: 80px; }
   /* Heron: mer luft under toppen och runt korten, mindre text i korten */
-  .hero { --aspekt: 4 / 5; --gap: 10px; padding-top: 136px; }
+  .hero { --aspekt: 4 / 5; --gap: 10px; }
   .kort { margin-top: 40px; }
   .kort a { padding: 16px; border-radius: 14px; }
   .kort small { font-size: 12px; opacity: .85; }

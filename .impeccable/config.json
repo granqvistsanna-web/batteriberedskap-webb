@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-16T19:51:43.187Z",
         "reason": "Claude: #F5F0E5 is the brand's BEIGE from the client Figma file, noted in the CSS header of index.html"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "kontakt.html"
+        ],
+        "createdAt": "2026-12-17T08:19:36.253Z",
+        "reason": "Brand palette: beige background comes from the client's Figma (BEIGE token, noted on style.css line 1), not a default choice"
       }
     ]
   }
