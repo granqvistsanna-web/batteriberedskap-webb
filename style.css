@@ -67,7 +67,6 @@ h3 { font: 600 16px/1.5 var(--body); }
   .meny nav > :nth-child(5) { --i: 4; } .meny nav > :nth-child(6) { --i: 5; } .meny nav > :nth-child(7) { --i: 6; }
   .mer::after { transition: translate .2s cubic-bezier(.2, .75, .15, 1); }
   .mer { transition: text-decoration-color .2s; }
-  .lag a { transition: text-decoration-color .2s; }
   .kort a { transition: flex-grow .6s cubic-bezier(.2, .75, .15, 1); }
   .rund, .rund::after { transition: background .2s; }
   .puffar img { transition: scale .6s cubic-bezier(.2, .75, .15, 1); }
@@ -134,7 +133,7 @@ html:has(.meny[open]) { overflow: hidden; }
   container-type: inline-size;
   --bredd: min(1400px, 100cqw - 2 * var(--marginal));
   --korthojd: calc((var(--bredd) - (var(--kol) - 1) * var(--gap)) / var(--kol) / (var(--aspekt)));
-  position: relative; isolation: isolate; margin-top: calc(-1 * var(--topp)); padding-top: clamp(150px, 13vw, 200px); color: var(--paper);
+  position: relative; isolation: isolate; margin-top: calc(-1 * var(--topp)); padding-top: clamp(192px, 15vw, 240px); color: var(--paper);
 }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0 0 calc(var(--korthojd) / 2); background: var(--ink); }
 .hero h1 { font-size: clamp(min(40px, 10vw), 5.4vw, 84px); line-height: 1; letter-spacing: -.01em; max-width: 12em; }
@@ -164,8 +163,6 @@ html:has(.meny[open]) { overflow: hidden; }
 .lag h2 { max-width: 14em; }
 .lag p:first-of-type { font-size: 20px; line-height: 1.5; }
 .lag div { display: grid; gap: 20px; max-width: 34em; }
-.lag a { text-decoration: underline 1px; text-underline-offset: 4px; }
-.lag a:is(:hover, :focus-visible) { text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
 /* Tre siffror under texten, på samma linje som resten av sidan */
 .fakta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px var(--gap, 24px); margin-top: 72px; }
 .fakta li { padding-top: 24px; border-top: 1px solid var(--linje); font-size: 15px; }
@@ -267,6 +264,14 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Natten: himlen bakom sidfoten */
 .natt { margin-top: -1px; position: relative; isolation: isolate; overflow: hidden; background: url(img/stjarnor-stilla.svg) 50% 0 no-repeat, linear-gradient(#04141C, #0A2B39 45%, #17556D 82%); color: var(--paper); }
 .natt :focus-visible { outline-color: var(--orange); }
+/* Några stjärnor tindrar: samma lager två gånger, det andra spegelvänt och i annan takt, så att de aldrig blinkar i kör */
+.natt::before, .natt::after { content: ""; position: absolute; z-index: -1; inset: 0; background: url(img/stjarnor-blink.svg) 50% 0 no-repeat; opacity: .5; pointer-events: none; }
+.natt::after { scale: -1 1; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tindra { 0%, 100% { opacity: .1; } 50% { opacity: .85; } }
+  .natt::before { animation: tindra 5.5s ease-in-out infinite; }
+  .natt::after { animation: tindra 8s ease-in-out -3s infinite; }
+}
 
 /* Sidfot */
 /* Samma två spalter som resten av sidan, så att länkarna står under texten i ljuset */
@@ -535,11 +540,14 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Omslaget: artikelns foto, samma som på kortet, ligger till hälften uppe i det mörka bandet */
 .huvud:has(+ article > .omslag) { padding-bottom: calc(clamp(64px, 7vw, 96px) + var(--upp)); }
 :root { --upp: clamp(96px, 14vw, 240px); }
-.omslag { width: min(1080px, 100% - 2 * var(--marginal)); margin: calc(-1 * var(--upp)) auto 0; }
+/* Rubriken och fotot delar spalt, så att de börjar i samma kant */
+.huvud:has(+ article > .omslag) .in, .omslag { width: min(1080px, 100% - 2 * var(--marginal)); }
+.omslag { margin: calc(-1 * var(--upp)) auto 0; }
 .omslag img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; object-fit: cover; box-shadow: 0 30px 60px -30px #04141C66; }
 .artikel { padding-block: 72px var(--luft); }
-:is(.artikel, .text, .fot) p a { text-decoration: underline 1px; text-underline-offset: 3px; }
-:is(.artikel, .text, .fot) p a:hover { text-decoration-thickness: 2px; }
+.artikel > :is(p, ul) { font-size: clamp(17px, 1.25vw, 18px); line-height: 1.65; } /* brödtexten i artikeln: större och kortare rader än resten av sajten */
+:is(.artikel, .text, .fot, .lag) p a { text-decoration: underline 1px; text-underline-offset: 3px; }
+:is(.artikel, .text, .fot, .lag) p a:hover { text-decoration-thickness: 2px; }
 .dela { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--linje); color: #292929A6; font-size: 14px; }
 .dela ul { display: flex; gap: 4px; }
 .text .dela li { padding: 0; }
@@ -574,7 +582,7 @@ html:has(.meny[open]) { overflow: hidden; }
   :root { --marginal: 20px; --luft: 104px; --topp: 72px; --tunn: 56px; }
   .logo svg { width: 190px; }
   .topp.rullad .logo svg { width: 172px; }
-  .hero { --gap: 12px; padding-top: 112px; }
+  .hero { --gap: 12px; padding-top: 168px; }
   .kort a { padding: 18px; }
   .kort small { margin-bottom: 4px; font-size: 13px; }
   .rund { right: 12px; bottom: 12px; width: 44px; height: 44px; }
@@ -603,7 +611,7 @@ html:has(.meny[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   :root { --luft: 80px; }
   /* Heron: mer luft under toppen och runt korten, mindre text i korten */
-  .hero { --aspekt: 4 / 5; --gap: 10px; padding-top: 136px; }
+  .hero { --aspekt: 4 / 5; --gap: 10px; }
   .kort { margin-top: 40px; }
   .kort a { padding: 16px; border-radius: 14px; }
   .kort small { font-size: 12px; opacity: .85; }
