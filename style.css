@@ -356,18 +356,19 @@ html:has(.meny[open]) { overflow: hidden; }
   .vilka .in > ul > li:nth-child(n) { grid-column: span 3; }
   .vilka .in > ul > li:first-child { grid-column: 1 / -1; }
 }
-/* Prickarna under korten (heron och Vilka) behövs bara när raden sveps, på telefon */
+/* Prickarna under korten (heron, Vilka och vägarna vidare) behövs bara när raden sveps, på telefon */
 .prickar { display: none; }
-/* Telefon: korten blir en rad man sveper i, nästa kort tittar fram i kanten */
+/* Telefon: korten i Vilka och vägarna vidare (Kontakt, 404) blir en rad man sveper i, nästa kort tittar fram i kanten */
 @media (max-width: 600px) {
   .vilka .in > div { grid-template-columns: 1fr; margin-bottom: 16px; }
-  .vilka .in > ul { grid-column: 1 / -1; display: flex; gap: 12px; margin-inline: calc(-1 * var(--marginal)); padding: 4px var(--marginal) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
-  .vilka .in > ul::-webkit-scrollbar { display: none; }
-  .vilka .in > ul { overscroll-behavior-x: contain; } /* svepet ska inte backa sidan i webbläsaren */
-  .vilka .in > ul > li:nth-child(n) { flex: 0 0 82%; padding: 24px; scroll-snap-align: start; }
-  .vilka .in > ul > li:last-child { scroll-snap-align: end; }
+  :is(.vilka .in > ul, .vagar .lista) { grid-column: 1 / -1; display: flex; gap: 12px; margin-inline: calc(-1 * var(--marginal)); padding: 4px var(--marginal) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
+  :is(.vilka .in > ul, .vagar .lista)::-webkit-scrollbar { display: none; }
+  :is(.vilka .in > ul, .vagar .lista) { overscroll-behavior-x: contain; } /* svepet ska inte backa sidan i webbläsaren */
+  :is(.vilka .in > ul, .vagar .lista) > li:nth-child(n) { flex: 0 0 82%; scroll-snap-align: start; }
+  :is(.vilka .in > ul, .vagar .lista) > li:last-child { scroll-snap-align: end; }
+  .vilka .in > ul > li:nth-child(n) { padding: 24px; }
   /* Prickar under raden: visar var man är och går att trycka på. Knappen är 24px för fingret, pricken 8px. */
-  .vilka .in > .prickar { grid-column: 1 / -1; display: flex; gap: 0; justify-content: center; margin: 0; }
+  :is(.vilka .in, .vagar) > .prickar { grid-column: 1 / -1; display: flex; gap: 0; justify-content: center; margin: 0; }
   .prickar button { flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
   .prickar button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 4px; background: #29292940; transition: width .25s, background .25s; }
   .prickar [aria-current]::before { width: 20px; background: var(--svart); }
