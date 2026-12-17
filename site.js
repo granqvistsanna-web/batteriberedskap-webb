@@ -30,8 +30,8 @@ const nar = (delar, val) => {
   }), val ?? { rootMargin: '0px 0px -12%' });
   delar.forEach(d => oga.observe(d));
 };
-// Staden i sidfoten tänds när man har rullat så långt att den syns
-nar([document.querySelector('.scen')], { threshold: .5 });
+// Staden i sidfoten tänds när 200 px av den syns. Räknat i höjd, inte andel: på telefon är bilden bredare än skärmen och når aldrig halva.
+nar([document.querySelector('.scen')], { rootMargin: '0px 0px -200px' });
 // Bara det som ligger under skärmkanten väntar, så att inget som redan syns försvinner
 const under = urval => [...document.querySelectorAll(urval)].filter(d => d.getBoundingClientRect().top > innerHeight && (d.classList.add('vantar'), true));
 nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka .in > ul > li, .anmal .in > *, .fragor .in > *, .text > *, .puffar a, .lead .in > *, .loggor, .lista li, .bild, .senaste li'));
@@ -89,15 +89,39 @@ const lead = document.querySelector('.lead form');
 lead?.addEventListener('submit', e => { e.preventDefault(); lead.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; lead.reset(); });
 // Loggbandet: en kopia av listan efter originalet, så att bandet rullar utan glapp. Skärmläsare hör bara originalet.
 document.querySelectorAll('.loggband').forEach(b => { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', ''); b.append(k); });
-// Vilka-raden på telefon: prickarna visar vilket kort som syns, ett tryck sveper dit
-const rad = document.querySelector('.vilka .in > ul');
-if (rad?.children.length > 1) {
+// På pekskärm går bandet med skript i stället för CSS, så att det kan dras åt båda hållen med fingret. Efter ett svep glider det ut och går sedan tillbaka till sin takt.
+const band = document.querySelector('.loggband');
+if (band && matchMedia('(pointer: coarse)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  band.classList.add('dra');
+  const listor = [...band.children];
+  let x = 0, fart = 0, drar = null, forra = 0;
+  const steg = t => {
+    const dt = Math.min(t - (forra || t), 50), w = listor[0].offsetWidth, takt = -w / 40000; // en lista på 40 s, som i CSS
+    forra = t;
+    if (!drar) { fart += (takt - fart) * Math.min(1, dt / 600); x += fart * dt; }
+    x = ((x % w) - w) % w; // alltid inom en lista, så att kopian fyller på
+    listor.forEach(l => l.style.translate = `${x}px 0`);
+    requestAnimationFrame(steg);
+  };
+  band.addEventListener('pointerdown', e => { drar = { x: e.clientX, t: e.timeStamp }; band.setPointerCapture(e.pointerId); });
+  band.addEventListener('pointermove', e => {
+    if (!drar) return;
+    const dx = e.clientX - drar.x;
+    x += dx; fart = dx / Math.max(e.timeStamp - drar.t, 8);
+    drar = { x: e.clientX, t: e.timeStamp };
+  });
+  ['pointerup', 'pointercancel'].forEach(h => band.addEventListener(h, () => { drar = null; }));
+  requestAnimationFrame(steg);
+}
+// Raderna man sveper i på telefon (heron och Vilka): prickarna visar vilket kort som syns, ett tryck sveper dit
+document.querySelectorAll('.hero .kort, .vilka .in > ul').forEach(rad => {
+  if (rad.children.length < 2) return;
   const kort = [...rad.children], prickar = document.createElement('div');
   prickar.className = 'prickar';
   prickar.innerHTML = kort.map(() => '<button type="button"></button>').join('');
   const knappar = [...prickar.children], steg = () => kort[1].offsetLeft - kort[0].offsetLeft;
   knappar.forEach((b, i) => {
-    b.setAttribute('aria-label', `Visa ${kort[i].querySelector('h3').textContent.replace(/\u00AD/g, '')}`);
+    b.setAttribute('aria-label', `Visa ${kort[i].querySelector('h2, h3').textContent.replace(/\u00AD/g, '')}`);
     b.onclick = () => rad.scrollTo({ left: i * steg(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   const markera = () => {
@@ -106,7 +130,7 @@ if (rad?.children.length > 1) {
   };
   rad.addEventListener('scroll', markera, { passive: true });
   rad.after(prickar); markera();
-}
+});
 // Filtret i Aktuellt: skärmläsare får höra hur många nyheter som visas efter ett byte
 const filter = document.querySelector('.filter');
 filter?.addEventListener('change', () => {
