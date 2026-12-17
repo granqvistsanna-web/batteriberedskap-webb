@@ -198,16 +198,12 @@ html:has(.meny[open]) { overflow: hidden; }
 .vilka .in > ul { display: contents; }
 .vilka .in > ul > li { grid-column: span 2; display: flex; flex-direction: column; gap: 12px; padding: 32px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px #2929290F; }
 .vilka .in > ul > li:nth-child(-n + 2) { grid-column: span 3; }
-/* Ikonerna ritas på samma rutnät (28) med samma streck, på en rund beige platta */
-.vilka svg { flex: none; width: 56px; height: 56px; padding: 12px; border-radius: 50%; background: var(--paper); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* Ikonerna ritas på samma rutnät (28) med samma streck, fritt på kortet med luft ner till rubriken */
+.vilka svg { flex: none; width: 32px; height: 32px; margin-bottom: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .vilka h3 { font: 900 clamp(18px, 1.35vw, 21px)/1.1 var(--display); text-transform: uppercase; }
 .vilka li p { margin-bottom: 12px; line-height: 1.5; color: #292929B8; }
 .taggar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-.taggar li { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 12px; border-radius: 32px; background: var(--paper); font-size: 14px; line-height: 1.4; }
-/* Ett batterifält i varje märke. De laddas i tur och ordning när man pekar på kortet, på pekskärm när kortet syns. */
-.taggar li::before { content: ""; width: 6px; height: 12px; border-radius: 2px; background: var(--linje); transition: background .25s; }
-.taggar li:nth-child(2)::before { transition-delay: .11s; } .taggar li:nth-child(3)::before { transition-delay: .22s; } .taggar li:nth-child(4)::before { transition-delay: .33s; }
-.vilka .in > ul > li:hover .taggar li::before { background: var(--orange); }
+.taggar li { padding: 6px 14px; border-radius: 32px; background: var(--paper); font-size: 14px; line-height: 1.4; }
 
 
 /* Vanliga frågor */
@@ -360,8 +356,8 @@ html:has(.meny[open]) { overflow: hidden; }
   .vilka .in > ul > li:nth-child(n) { grid-column: span 3; }
   .vilka .in > ul > li:first-child { grid-column: 1 / -1; }
 }
-/* Prickarna under korten behövs bara när raden sveps, på telefon */
-.vilka .in > .prickar { display: none; }
+/* Prickarna under korten (heron och Vilka) behövs bara när raden sveps, på telefon */
+.prickar { display: none; }
 /* Telefon: korten blir en rad man sveper i, nästa kort tittar fram i kanten */
 @media (max-width: 600px) {
   .vilka .in > div { grid-template-columns: 1fr; margin-bottom: 16px; }
@@ -372,9 +368,9 @@ html:has(.meny[open]) { overflow: hidden; }
   .vilka .in > ul > li:last-child { scroll-snap-align: end; }
   /* Prickar under raden: visar var man är och går att trycka på. Knappen är 24px för fingret, pricken 8px. */
   .vilka .in > .prickar { grid-column: 1 / -1; display: flex; gap: 0; justify-content: center; margin: 0; }
-  .vilka .prickar button { flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
-  .vilka .prickar button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 4px; background: #29292940; transition: width .25s, background .25s; }
-  .vilka .prickar [aria-current]::before { width: 20px; background: var(--svart); }
+  .prickar button { flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
+  .prickar button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 4px; background: #29292940; transition: width .25s, background .25s; }
+  .prickar [aria-current]::before { width: 20px; background: var(--svart); }
 }
 
 /* Varumärken från Cebon. Loggorna är masker, så att de tar textens färg. */
@@ -388,6 +384,9 @@ html:has(.meny[open]) { overflow: hidden; }
   .loggor ul { animation: rulla 40s linear infinite; }
   @keyframes rulla { to { translate: -100% 0; } }
 }
+/* Pekskärm: skriptet flyttar bandet och fingret kan dra det i sidled. Lodräta svep rullar sidan som vanligt. */
+.loggband.dra { touch-action: pan-y; cursor: grab; }
+.loggband.dra ul { animation: none; }
 /* Utan rörelse: en vanlig rad som bryts, utan kopian */
 @media (prefers-reduced-motion: reduce) {
   .loggband { flex-wrap: wrap; justify-content: center; gap: 32px 48px; -webkit-mask: none; mask: none; }
@@ -606,18 +605,24 @@ html:has(.meny[open]) { overflow: hidden; }
   .fakta li { font-size: 14px; }
   .fot { grid-template-columns: 1fr; padding-top: 64px; }
   .fot ul { gap: 0 48px; margin-top: -12px; }
-  .scen { margin-top: 88px; }
+  /* Smalt: staden lite större och närmare länkarna, och utsnittet följer batteriet, sjukhuset och vattentornet i stället för skogen mitt i bilden */
+  .scen { width: max(100%, 1250px); margin-top: 56px; translate: -63% 0; }
 }
 @media (max-width: 600px) {
   :root { --luft: 80px; }
-  /* Heron: mer luft under toppen och runt korten, mindre text i korten */
-  .hero { --aspekt: 4 / 5; --gap: 10px; }
-  .kort { margin-top: 40px; }
-  .kort a { padding: 16px; border-radius: 14px; }
-  .kort small { font-size: 12px; opacity: .85; }
-  .kort h2 { font-size: 17px; }
-  .rund { right: 10px; bottom: 10px; width: 38px; height: 38px; }
-  .rund::after { -webkit-mask-size: 15px; mask-size: 15px; }
+  /* Heron: ett stort kort i taget i en rad man sveper i, nästa kort tittar fram i kanten. Plattan slutar mitt på korten (82 % av bredden, 4:5). */
+  .hero { --korthojd: calc((100cqw - 2 * var(--marginal)) * .82 * 5 / 4); padding-top: 144px; }
+  .kort { display: flex; gap: 12px; width: auto; margin-top: 44px; padding: 0 var(--marginal) 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
+  .kort::-webkit-scrollbar { display: none; }
+  .kort a { flex: 0 0 82%; aspect-ratio: 4 / 5; padding: 22px; border-radius: 20px; scroll-snap-align: start; }
+  .kort a:last-child { scroll-snap-align: end; }
+  .kort small { margin-bottom: 4px; font-size: 13px; }
+  .kort h2 { font-size: 26px; } /* PRIVATPERSONER på en rad ner till 360 px breda telefoner */
+  /* Pilen är orange från början: på telefon finns ingen hovring som visar att kortet går att trycka på */
+  .rund { right: 18px; bottom: 18px; width: 52px; height: 52px; background: var(--orange); box-shadow: none; }
+  .rund::after { background: var(--svart); }
+  .hero .prickar { display: flex; justify-content: center; margin-top: 14px; }
+  .hero::before { bottom: calc(var(--korthojd) / 2 + 42px); } /* prickarna (14 + 24) och radens 4 px ligger också under korten */
   /* Siffrorna: en rad var, siffran till vänster och texten bredvid */
   .fakta { grid-template-columns: 1fr; gap: 0; margin-top: 40px; }
   .fakta li { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 16px; padding-block: 18px; }
@@ -639,6 +644,5 @@ html:has(.meny[open]) { overflow: hidden; }
 @media (hover: none) {
   .btn:hover, :is(.anmal, .lead) .btn:hover { background: var(--orange); color: var(--svart); }
   .puffar a:hover img { scale: none; }
-  .vilka li.syns .taggar li::before { background: var(--orange); }
 }
 @media (prefers-reduced-motion: reduce) { .topp, .topp *, .topp *::after, .fot a::after { transition: none !important; } }
