@@ -113,8 +113,8 @@ if (band && matchMedia('(pointer: coarse)').matches && !matchMedia('(prefers-red
   ['pointerup', 'pointercancel'].forEach(h => band.addEventListener(h, () => { drar = null; }));
   requestAnimationFrame(steg);
 }
-// Raderna man sveper i på telefon (heron och Vilka): prickarna visar vilket kort som syns, ett tryck sveper dit
-document.querySelectorAll('.hero .kort, .vilka .in > ul').forEach(rad => {
+// Raderna man sveper i på telefon (heron, Vilka och vägarna vidare): prickarna visar vilket kort som syns, ett tryck sveper dit
+document.querySelectorAll('.hero .kort, .vilka .in > ul, .vagar .lista').forEach(rad => {
   if (rad.children.length < 2) return;
   const kort = [...rad.children], prickar = document.createElement('div');
   prickar.className = 'prickar';
