@@ -67,7 +67,7 @@ document.querySelectorAll('.kontakt form, .lead form').forEach(form => {
 });
 // Kontaktformuläret. Skiss: skickar inget än.
 const kontakt = document.querySelector('.kontakt form');
-kontakt?.addEventListener('submit', e => { e.preventDefault(); kontakt.querySelector('small').textContent = 'Tack! Vi hör av oss inom en arbetsdag.'; kontakt.reset(); });
+kontakt?.addEventListener('submit', e => { e.preventDefault(); kontakt.querySelector('small').textContent = 'Tack! Vi hör av oss.'; kontakt.reset(); });
 // Siffrorna rullar på plats som i en mätare: varje siffra är ett band 0–9 som glider upp, från höger till vänster, ett kort i taget. I årtalet rullar bara de två sista. De väntar tills raden har tonat in.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const matare = new IntersectionObserver(alla => alla.filter(e => e.isIntersecting).forEach(({ target: t }) => {
