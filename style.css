@@ -357,7 +357,7 @@ html:has(.meny[open]) { overflow: hidden; }
   .vilka .in > ul > li:first-child { grid-column: 1 / -1; }
 }
 /* Prickarna under korten (heron, Vilka och vägarna vidare) behövs bara när raden sveps, på telefon */
-.prickar { display: none; }
+.prickar, .vilka .in > .prickar { display: none; } /* den andra väljaren går före .vilka .in > div */
 /* Telefon: korten i Vilka och vägarna vidare (Kontakt, 404) blir en rad man sveper i, nästa kort tittar fram i kanten */
 @media (max-width: 600px) {
   .vilka .in > div { grid-template-columns: 1fr; margin-bottom: 16px; }
