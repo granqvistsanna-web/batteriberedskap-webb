@@ -606,8 +606,9 @@ html:has(.meny[open]) { overflow: hidden; }
   .fakta li { font-size: 14px; }
   .fot { grid-template-columns: 1fr; padding-top: 64px; }
   .fot ul { gap: 0 48px; margin-top: -12px; }
-  /* Smalt: staden lite större och närmare länkarna, och utsnittet följer batteriet, sjukhuset och vattentornet i stället för skogen mitt i bilden */
-  .scen { width: max(100%, 1250px); margin-top: 56px; translate: -63% 0; }
+  /* Smalt: staden lite större och närmare länkarna, och utsnittet följer batteriet, sjukhuset och vattentornet i stället för skogen mitt i bilden.
+     Kullarna börjar strax under länkarna, och en bit av den mörka marken under husen skärs bort (.natt klipper det som sticker ut). */
+  .scen { width: max(100%, 1250px); margin-block: 24px -56px; translate: -63% 0; }
 }
 @media (max-width: 600px) {
   :root { --luft: 80px; }
