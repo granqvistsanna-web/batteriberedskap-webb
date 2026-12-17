@@ -614,7 +614,7 @@ html:has(.meny[open]) { overflow: hidden; }
   :root { --luft: 80px; }
   /* Heron: ett stort kort i taget i en rad man sveper i, nästa kort tittar fram i kanten. Plattan slutar mitt på korten (82 % av bredden, 4:5). */
   .hero { --korthojd: calc((100cqw - 2 * var(--marginal)) * .82 * 5 / 4); padding-top: 144px; }
-  .kort { display: flex; gap: 12px; width: auto; margin-top: 44px; padding: 0 var(--marginal) 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
+  .kort { display: flex; gap: 12px; width: auto; margin-top: 64px; padding: 0 var(--marginal) 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
   .kort::-webkit-scrollbar { display: none; }
   .kort a { flex: 0 0 82%; aspect-ratio: 4 / 5; padding: 22px; border-radius: 20px; scroll-snap-align: start; }
   .kort a:last-child { scroll-snap-align: end; }
