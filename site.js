@@ -44,6 +44,7 @@ if (anmal) {
   anmal.addEventListener('input', e => { if (e.target.dataset.ex) anmal.epost.placeholder = e.target.dataset.ex; visa(grund); });
   anmal.addEventListener('submit', e => {
     e.preventDefault();
+    if (anmal.matches('.skickar')) return; // Enter i fältet medan det skickas ska inte ge två tack
     if (!anmal.vem.value) return visa('Välj vem du är, så skickar vi rätt information.', anmal.vem[0]);
     if (!anmal.epost.checkValidity()) return visa(`Skriv en e-postadress, till exempel ${anmal.epost.placeholder}.`, anmal.epost);
     anmal.classList.add('skickar'); knapp.textContent = 'Skickar';
@@ -58,6 +59,12 @@ if (anmal) {
     }, 900);
   });
 }
+// Kontakt- och e-postformulären använder webbläsarens kontroll, men med felmeddelanden på svenska
+const svenska = f => f.validity.valueMissing ? (f.type === 'radio' ? 'Välj ett av alternativen.' : f.type === 'email' ? 'Skriv din e-postadress.' : 'Fyll i det här fältet.') : f.validity.typeMismatch ? 'Skriv en e-postadress, till exempel namn@foretag.se.' : '';
+document.querySelectorAll('.kontakt form, .lead form').forEach(form => {
+  form.addEventListener('invalid', e => e.target.setCustomValidity(svenska(e.target)), true);
+  form.addEventListener('input', e => form.querySelectorAll(`[name="${e.target.name}"]`).forEach(f => f.setCustomValidity('')));
+});
 // Kontaktformuläret. Skiss: skickar inget än.
 const kontakt = document.querySelector('.kontakt form');
 kontakt?.addEventListener('submit', e => { e.preventDefault(); kontakt.querySelector('small').textContent = 'Tack! Vi hör av oss inom en arbetsdag.'; kontakt.reset(); });
@@ -84,7 +91,7 @@ lead?.addEventListener('submit', e => { e.preventDefault(); lead.querySelector('
 document.querySelectorAll('.loggband').forEach(b => { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', ''); b.append(k); });
 // Vilka-raden på telefon: prickarna visar vilket kort som syns, ett tryck sveper dit
 const rad = document.querySelector('.vilka .in > ul');
-if (rad) {
+if (rad?.children.length > 1) {
   const kort = [...rad.children], prickar = document.createElement('div');
   prickar.className = 'prickar';
   prickar.innerHTML = kort.map(() => '<button type="button"></button>').join('');
@@ -100,3 +107,9 @@ if (rad) {
   rad.addEventListener('scroll', markera, { passive: true });
   rad.after(prickar); markera();
 }
+// Filtret i Aktuellt: skärmläsare får höra hur många nyheter som visas efter ett byte
+const filter = document.querySelector('.filter');
+filter?.addEventListener('change', () => {
+  const n = [...document.querySelectorAll('.lista li')].filter(li => li.offsetParent).length;
+  document.querySelector('.antal').textContent = n ? `Visar ${n} ${n === 1 ? 'nyhet' : 'nyheter'}.` : 'Inga nyheter här än.';
+});
