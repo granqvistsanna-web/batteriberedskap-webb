@@ -185,7 +185,7 @@ html:has(.meny[open]) { overflow: hidden; }
 
 /* Vanliga frågor */
 .fragor { background: var(--sand); }
-.fragor.papper { background: none; } /* efter en sektion som redan är sand */
+.fragor.papper, .fragor:has(+ .lead) { background: none; } /* efter en sandsektion, eller före lead-kortet som ligger på sidans bakgrund */
 .fragor .in { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--spalt); align-items: start; padding-block: var(--luft); }
 .fragor .hjalp { position: sticky; top: 112px; }
 .fragor .hjalp p { margin-block: 16px 8px; }
@@ -302,6 +302,7 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Text bredvid foto, på sidans egen färg */
 .delad.ljus > div { background: var(--sand); color: var(--svart); } /* en ton mörkare än sidan, så att text och foto blir ett par */
 .delad.ljus > div.mork { background: var(--ink); color: var(--paper); } /* startsidans avbrott: mörkt, som natten utan el */
+.delad.ljus > div.varm { background: #FFD5A4; } /* startsidans vardag: varm persika, skild från frågorna under */
 
 /* Länkar till de andra undersidorna: två kort i full bredd, texten på sand och fotot orört bredvid */
 .puffar { padding-block: 24px clamp(72px, 9vw, 128px); }
