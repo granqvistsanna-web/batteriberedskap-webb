@@ -183,11 +183,6 @@ html:has(.meny[open]) { overflow: hidden; }
 .delad .mer { margin-bottom: -14px; }
 .mer { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; font: 900 15px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
 
-/* Startsidan och Om oss: panelerna står med raka hörn på sidans linje, som på cebon.com */
-.delad.rundad { gap: 16px; }
-.delad.rundad > div { min-height: clamp(380px, 32vw, 460px); padding: 48px clamp(32px, 4.5vw, 64px); }
-.delad.rundad > img + div { background: var(--sand); }
-
 /* Vanliga frågor */
 .fragor { background: var(--sand); }
 .fragor.papper { background: none; } /* efter en sektion som redan är sand */
@@ -576,10 +571,7 @@ html:has(.meny[open]) { overflow: hidden; }
   .delad > div:first-child + img ~ * { order: 2; }
   .anmal .in, .fragor .in { grid-template-columns: 1fr; }
   .fragor .hjalp { position: static; }
-  .delad.rundad > div:nth-child(n) { padding: 36px 24px; }
   /* Foto och text blir ett kort, med tydlig luft till nästa par */
-  .delad.rundad { gap: 0; }
-  .delad.rundad > div:first-child { margin-bottom: 40px; }
   .anmal p { font-size: 18px; }
   .fakta { gap: 16px; margin-top: 48px; }
   .fakta li { font-size: 14px; }
