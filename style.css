@@ -255,8 +255,14 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Samma två spalter som resten av sidan, så att länkarna står under texten i ljuset */
 .fot { display: grid; grid-template-columns: 1fr 1fr; gap: 48px var(--spalt); padding-top: 104px; border-top: 1px solid #F5F0E533; }
 .fot svg { display: block; width: 168px; height: auto; fill: currentColor; }
+/* Batteriberedskap by Cebon: samma höjd på båda loggorna, "by" i mitten */
+.avsandare { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.avsandare a:first-child svg { width: 224px; }
+.avsandare a:last-child svg { width: 92px; }
+.avsandare span { font-size: 15px; opacity: .7; }
+.fot .ladd { fill: var(--orange); }
 .fot p { max-width: 30em; margin-top: 28px; }
-.fot ul { display: grid; grid-template: repeat(4, auto) / repeat(2, max-content); grid-auto-flow: column; gap: 0 72px; place-content: start; justify-items: start; margin-top: 58px; } /* första länken i höjd med brödtexten under logotypen */
+.fot ul { display: grid; grid-template: repeat(4, auto) / repeat(2, max-content); grid-auto-flow: column; gap: 0 72px; place-content: start; justify-items: start; margin-top: 42px; } /* första länken i höjd med brödtexten under logotypen */
 .fot li a { position: relative; display: flex; align-items: center; min-height: 44px; font: 900 18px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
 .fot.in li a::after { inset-inline: 0; bottom: 9px; } /* hela ordet och närmare versalerna. .in behövs för att gå före den delade regeln med menyn */
 .fot :focus-visible { outline-color: var(--orange); } /* svart ring syns inte mot natten */
@@ -578,6 +584,9 @@ html:has(.meny[open]) { overflow: hidden; }
   .fakta { gap: 16px; margin-top: 48px; }
   .fakta li { font-size: 14px; }
   .fot { grid-template-columns: 1fr; padding-top: 64px; }
+  .avsandare { gap: 10px; }
+  .avsandare a:first-child svg { width: 184px; }
+  .avsandare a:last-child svg { width: 76px; }
   .fot ul { gap: 0 48px; margin-top: -12px; }
   /* Smalt: staden lite större och närmare länkarna, och utsnittet följer batteriet, sjukhuset och vattentornet i stället för skogen mitt i bilden.
      Kullarna börjar strax under länkarna, och en bit av den mörka marken under husen skärs bort (.natt klipper det som sticker ut). */
