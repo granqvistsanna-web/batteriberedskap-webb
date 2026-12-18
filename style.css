@@ -49,9 +49,9 @@ h3 { font: 600 16px/1.5 var(--body); }
   /* Det som ligger under skärmkanten när sidan öppnas kommer fram när man rullar dit (skriptet sätter klasserna) */
   .vantar:not(.syns) { opacity: 0; }
   .vantar.syns { animation: upp .8s cubic-bezier(.2, .75, .15, 1) backwards; }
-  /* I artiklarna stör det läsningen: bara en kort, lätt toning, utan kö */
+  /* I artiklarna och undersidornas långa texter stör det läsningen: bara en kort, lätt toning, utan kö */
   @keyframes lite { from { opacity: 0; translate: 0 6px; } }
-  .artikel > .vantar.syns { animation: lite .4s ease-out backwards; animation-delay: 0s !important; }
+  :is(.artikel, .text) > .vantar.syns { animation: lite .4s ease-out backwards; animation-delay: 0s !important; }
   @keyframes ljusna { from { filter: brightness(.35); } }
   .delad > img.vantar:not(.syns) { opacity: 1; filter: brightness(.35); }
   .delad > img.vantar.syns { animation: ljusna 1.4s ease-out backwards; }
