@@ -189,23 +189,6 @@ html:has(.meny[open]) { overflow: hidden; }
 .delad.rundad > div { min-height: clamp(380px, 32vw, 460px); padding: 48px clamp(32px, 4.5vw, 64px); }
 .delad.rundad > img + div { background: var(--sand); }
 
-/* Verksamheter */
-/* Vilka verksamheter: vita kort på rad, så att de inte liknar listan med vanliga frågor */
-/* Rubriken överst, sedan två breda kort och tre smala */
-.vilka .in { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; padding-block: var(--luft); }
-.vilka .in > div { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px var(--spalt); align-items: end; margin-bottom: 40px; }
-.vilka .in > div p { max-width: 26em; margin-bottom: 8px; font-size: 18px; line-height: 1.5; }
-.vilka .in > ul { display: contents; }
-.vilka .in > ul > li { grid-column: span 2; display: flex; flex-direction: column; gap: 12px; padding: 32px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px #2929290F; }
-.vilka .in > ul > li:nth-child(-n + 2) { grid-column: span 3; }
-/* Ikonerna ritas på samma rutnät (28) med samma streck, fritt på kortet med luft ner till rubriken */
-.vilka svg { flex: none; width: 32px; height: 32px; margin-bottom: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.vilka h3 { font: 900 clamp(18px, 1.35vw, 21px)/1.1 var(--display); text-transform: uppercase; }
-.vilka li p { margin-bottom: 12px; line-height: 1.5; color: #292929B8; }
-.taggar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-.taggar li { padding: 6px 14px; border-radius: 32px; background: var(--paper); font-size: 14px; line-height: 1.4; }
-
-
 /* Vanliga frågor */
 .fragor { background: var(--sand); }
 .fragor.papper { background: none; } /* efter en sektion som redan är sand */
@@ -351,24 +334,17 @@ html:has(.meny[open]) { overflow: hidden; }
   .puffar .mer { margin-top: 0; }
 }
 
-/* Vården över hela bredden, sedan två och två */
-@media (max-width: 1100px) {
-  .vilka .in > ul > li:nth-child(n) { grid-column: span 3; }
-  .vilka .in > ul > li:first-child { grid-column: 1 / -1; }
-}
-/* Prickarna under korten (heron, Vilka och vägarna vidare) behövs bara när raden sveps, på telefon */
-.prickar, .vilka .in > .prickar { display: none; } /* den andra väljaren går före .vilka .in > div */
-/* Telefon: korten i Vilka och vägarna vidare (Kontakt, 404) blir en rad man sveper i, nästa kort tittar fram i kanten */
+/* Prickarna under korten (heron och vägarna vidare) behövs bara när raden sveps, på telefon */
+.prickar { display: none; }
+/* Telefon: korten i vägarna vidare (Kontakt, 404) blir en rad man sveper i, nästa kort tittar fram i kanten */
 @media (max-width: 600px) {
-  .vilka .in > div { grid-template-columns: 1fr; margin-bottom: 16px; }
-  :is(.vilka .in > ul, .vagar .lista) { grid-column: 1 / -1; display: flex; gap: 12px; margin-inline: calc(-1 * var(--marginal)); padding: 4px var(--marginal) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
-  :is(.vilka .in > ul, .vagar .lista)::-webkit-scrollbar { display: none; }
-  :is(.vilka .in > ul, .vagar .lista) { overscroll-behavior-x: contain; } /* svepet ska inte backa sidan i webbläsaren */
-  :is(.vilka .in > ul, .vagar .lista) > li:nth-child(n) { flex: 0 0 82%; scroll-snap-align: start; }
-  :is(.vilka .in > ul, .vagar .lista) > li:last-child { scroll-snap-align: end; }
-  .vilka .in > ul > li:nth-child(n) { padding: 24px; }
+  .vagar .lista { grid-column: 1 / -1; display: flex; gap: 12px; margin-inline: calc(-1 * var(--marginal)); padding: 4px var(--marginal) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
+  .vagar .lista::-webkit-scrollbar { display: none; }
+  .vagar .lista { overscroll-behavior-x: contain; } /* svepet ska inte backa sidan i webbläsaren */
+  .vagar .lista > li:nth-child(n) { flex: 0 0 82%; scroll-snap-align: start; }
+  .vagar .lista > li:last-child { scroll-snap-align: end; }
   /* Prickar under raden: visar var man är och går att trycka på. Knappen är 24px för fingret, pricken 8px. */
-  :is(.vilka .in, .vagar) > .prickar { grid-column: 1 / -1; display: flex; gap: 0; justify-content: center; margin: 0; }
+  .vagar > .prickar { grid-column: 1 / -1; display: flex; gap: 0; justify-content: center; margin: 0; }
   .prickar button { flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
   .prickar button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 4px; background: #29292940; transition: width .25s, background .25s; }
   .prickar [aria-current]::before { width: 20px; background: var(--svart); }

@@ -34,7 +34,7 @@ const nar = (delar, val) => {
 nar([document.querySelector('.scen')], { rootMargin: '0px 0px -200px' });
 // Bara det som ligger under skärmkanten väntar, så att inget som redan syns försvinner
 const under = urval => [...document.querySelectorAll(urval)].filter(d => d.getBoundingClientRect().top > innerHeight && (d.classList.add('vantar'), true));
-nar(under('.lag > *, .delad > div > *, .delad > img, .vilka .in > div, .vilka .in > ul > li, .anmal .in > *, .fragor .in > *, .text > *, .puffar a, .lead .in > *, .loggor, .lista li, .bild, .senaste li'));
+nar(under('.lag > *, .delad > div > *, .delad > img, .anmal .in > *, .fragor .in > *, .text > *, .puffar a, .lead .in > *, .loggor, .lista li, .bild, .senaste li'));
 // Exemplet i e-postfältet följer valet. Skiss: formuläret skickar inget än.
 const anmal = document.querySelector('.anmal form');
 if (anmal) {
@@ -113,8 +113,8 @@ if (band && matchMedia('(pointer: coarse)').matches && !matchMedia('(prefers-red
   ['pointerup', 'pointercancel'].forEach(h => band.addEventListener(h, () => { drar = null; }));
   requestAnimationFrame(steg);
 }
-// Raderna man sveper i på telefon (heron, Vilka och vägarna vidare): prickarna visar vilket kort som syns, ett tryck sveper dit
-document.querySelectorAll('.hero .kort, .vilka .in > ul, .vagar .lista').forEach(rad => {
+// Raderna man sveper i på telefon (heron och vägarna vidare): prickarna visar vilket kort som syns, ett tryck sveper dit
+document.querySelectorAll('.hero .kort, .vagar .lista').forEach(rad => {
   if (rad.children.length < 2) return;
   const kort = [...rad.children], prickar = document.createElement('div');
   prickar.className = 'prickar';
