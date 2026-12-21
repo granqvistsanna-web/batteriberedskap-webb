@@ -535,8 +535,8 @@ html:has(.meny[open]) { overflow: hidden; }
 .omslag img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; object-fit: cover; box-shadow: 0 30px 60px -30px #04141C66; }
 .artikel { padding-block: 72px var(--luft); }
 .artikel > :is(p, ul) { font-size: clamp(17px, 1.25vw, 18px); line-height: 1.65; } /* brödtexten i artikeln: större och kortare rader än resten av sajten */
-:is(.artikel, .text, .fot, .lag) p a:not(.mer) { text-decoration: underline 1px; text-underline-offset: 3px; }
-:is(.artikel, .text, .fot, .lag) p a:not(.mer):hover { text-decoration-thickness: 2px; }
+:is(.artikel, .text, .fot, .lag, .hjalp) p a:not(.mer) { text-decoration: underline 1px; text-underline-offset: 3px; }
+:is(.artikel, .text, .fot, .lag, .hjalp) p a:not(.mer):hover { text-decoration-thickness: 2px; }
 .dela { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--linje); color: #292929B3; font-size: 14px; } /* B3: 4,5:1 mot sidans beige */
 .dela ul { display: flex; gap: 4px; }
 .dela a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--svart); }
