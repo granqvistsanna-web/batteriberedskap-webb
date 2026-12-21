@@ -89,7 +89,9 @@ h3 { font: 600 16px/1.5 var(--body); }
   .fragor details[open]::details-content { block-size: auto; }
   .fragor details p { opacity: 0; translate: 0 -8px; transition: opacity .3s, translate .45s cubic-bezier(.2, .75, .15, 1); }
   .fragor details[open] p { opacity: 1; translate: 0; transition-delay: .08s; }
+  .fragor summary { transition: color .2s; }
   .fragor summary::after { transition: rotate .35s cubic-bezier(.2, .75, .15, 1); }
+  .filter label, .dela a { transition: background .2s, color .2s, box-shadow .2s; }
 }
 
 /* Toppen: genomskinlig över bilden. Göms när man rullar ner, kommer tillbaka smalare när man rullar upp: genomskinlig över heron, beige som sidan på resten. */
@@ -113,6 +115,8 @@ h3 { font: 600 16px/1.5 var(--body); }
 /* Strecket fylls från vänster, som ett batteri som laddas, och åker ut åt höger. Samma i sidfoten. */
 :is(.topp > nav > ul > li > a, .fot li a)::after { content: ""; position: absolute; inset: auto 14px 5px; height: 3px; border-radius: 2px; background: var(--orange); scale: 0 1; transform-origin: 100% 50%; transition: scale .35s cubic-bezier(.2, .75, .15, 1); }
 :is(.topp > nav > ul > li > a, .fot li a):is(:hover, :focus-visible)::after { scale: 1; transform-origin: 0 50%; }
+/* Sidan man är på: strecket står kvar, som i telefonmenyn */
+.topp > nav > ul > li > a[aria-current=page]::after { scale: 1; }
 
 .meny { display: none; }
 .meny summary { position: relative; z-index: 1; display: flex; align-items: center; min-height: 48px; margin-right: -12px; padding: .2em 12px 0; font: 900 15px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; cursor: pointer; list-style: none; }
@@ -195,6 +199,8 @@ html:has(.meny[open]) { overflow: hidden; }
 .fragor summary::-webkit-details-marker { display: none; }
 .fragor summary::after { content: ""; flex: none; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M0 7h14M7 0v14'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M0 7h14M7 0v14'/%3E%3C/svg%3E") center/contain no-repeat; }
 .fragor [open] summary::after { rotate: 45deg; }
+/* Frågan man pekar på blir mörkblå, så att raden svarar innan man klickar */
+.fragor summary:hover { color: var(--ink); }
 .fragor details p { max-width: 36em; padding-bottom: 24px; }
 
 /* Sista uppmaningen: vem du är och e-post. Bandet mörknar ner mot natten i sidfoten, så att de blir ett. */
@@ -232,6 +238,7 @@ html:has(.meny[open]) { overflow: hidden; }
 .tack h3 { font: 900 28px/1 var(--display); text-transform: uppercase; }
 .anmal .tack p { margin-block: 16px 12px; overflow-wrap: anywhere; }
 .tack button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.tack button:hover { text-decoration-thickness: 2px; }
 .anmal :focus-visible { outline-color: var(--orange); }
 
 /* Natten: himlen bakom sidfoten */
@@ -385,6 +392,7 @@ html:has(.meny[open]) { overflow: hidden; }
 .filter legend, .antal { position: absolute; clip-path: inset(50%); }
 .filter label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linje); font-size: 14px; cursor: pointer; }
 .filter input { position: absolute; opacity: 0; }
+.filter label:hover { background: var(--sand); box-shadow: inset 0 0 0 1px #29292966; }
 .filter label:has(:checked) { background: var(--svart); color: var(--paper); box-shadow: none; }
 .filter label:has(:focus-visible) { outline: 2px solid var(--svart); outline-offset: 3px; }
 .nyheter:has([value=kommuner]:checked) .lista li:not([data-kat=kommuner]),
@@ -404,8 +412,9 @@ html:has(.meny[open]) { overflow: hidden; }
 .lista li:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 .lista :is(h2, h3) + p { color: #292929B3; font-size: 15px; }
 .lista .mer { margin-top: auto; font-size: 14px; }
-.lista li:hover .mer { text-decoration-color: var(--orange); }
-.lista li:hover .mer::after { translate: 5px 0; }
+/* Tangentbordet får samma svar som musen */
+.lista li:is(:hover, :has(a:focus-visible)) .mer { text-decoration-color: var(--orange); }
+.lista li:is(:hover, :has(a:focus-visible)) .mer::after { translate: 5px 0; }
 /* Med alla nyheter synliga blir den senaste ett brett kort: fotot till vänster, större rubrik */
 .nyheter:has([value=alla]:checked) .lista li:first-child { grid-column: 1 / -1; flex-direction: row; }
 .nyheter:has([value=alla]:checked) .lista li:first-child img { flex: none; width: 58%; aspect-ratio: auto; min-height: clamp(320px, 30vw, 460px); }
@@ -498,7 +507,7 @@ html:has(.meny[open]) { overflow: hidden; }
 .lead .falt { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 30px; background: var(--paper); color: var(--svart); box-shadow: 0 0 0 0 var(--orange); transition: box-shadow .15s; }
 .lead .falt:focus-within { box-shadow: 0 0 0 2px var(--orange); }
 .lead input { flex: 1 1 13em; min-width: 0; min-height: 48px; padding: 0 14px; border: 0; background: none; color: inherit; font: 400 16px var(--body); }
-.lead input::placeholder { color: #2929298C; }
+.lead input::placeholder { color: #292929A6; }
 .lead input:focus { outline: none; }
 /* Får fältet och knappen inte plats på en rad hamnar knappen under, i full bredd */
 .lead .btn { flex: 1 0 auto; justify-content: center; border: 0; cursor: pointer; }
@@ -526,7 +535,7 @@ html:has(.meny[open]) { overflow: hidden; }
 .artikel > :is(p, ul) { font-size: clamp(17px, 1.25vw, 18px); line-height: 1.65; } /* brödtexten i artikeln: större och kortare rader än resten av sajten */
 :is(.artikel, .text, .fot, .lag) p a { text-decoration: underline 1px; text-underline-offset: 3px; }
 :is(.artikel, .text, .fot, .lag) p a:hover { text-decoration-thickness: 2px; }
-.dela { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--linje); color: #292929A6; font-size: 14px; }
+.dela { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--linje); color: #292929B3; font-size: 14px; } /* B3: 4,5:1 mot sidans beige */
 .dela ul { display: flex; gap: 4px; }
 .text .dela li { padding: 0; }
 .text .dela li::before { content: none; }
