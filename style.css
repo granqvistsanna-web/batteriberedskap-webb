@@ -181,7 +181,7 @@ html:has(.meny[open]) { overflow: hidden; }
 /* Två paneler: avbrottet med en tänd lykta, vardagen med batterilagret */
 .delad { display: grid; grid-template-columns: 1fr 1fr; }
 .delad > div { display: flex; flex-direction: column; align-items: start; justify-content: center; min-height: clamp(420px, 35.5vw, 600px); padding: 64px calc(var(--spalt) / 2) 64px max(var(--marginal), (100vw - 1400px) / 2); background: var(--ink); color: var(--paper); }
-.delad > img + div { padding-inline: calc(var(--spalt) / 2) max(var(--marginal), (100vw - 1400px) / 2); background: #FFD5A4; color: var(--svart); }
+.delad > img + div { padding-inline: calc(var(--spalt) / 2) max(var(--marginal), (100vw - 1400px) / 2); }
 .delad > img { width: 100%; height: 0; min-height: 100%; object-fit: cover; }
 .delad p { max-width: 33em; margin-block: 16px 12px; }
 .delad .mer { margin-bottom: -14px; }
