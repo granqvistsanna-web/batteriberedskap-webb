@@ -41,7 +41,11 @@ nar(under('.lag > *, .delad > div > *, .delad > img, .anmal .in > *, .fragor .in
 const anmal = document.querySelector('.anmal form');
 if (anmal) {
   const not = anmal.querySelector('small'), knapp = anmal.querySelector('.btn'), grund = not.textContent;
-  const visa = (text, falt) => { not.textContent = text; not.classList.toggle('fel', !!falt); falt?.focus(); };
+  const visa = (text, falt) => {
+    not.textContent = text; not.classList.toggle('fel', !!falt);
+    anmal.querySelectorAll('[aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
+    falt?.setAttribute('aria-invalid', 'true'); falt?.focus();
+  };
   anmal.noValidate = true; // egna felmeddelanden på svenska i stället för webbläsarens
   anmal.addEventListener('input', e => { if (e.target.dataset.ex) anmal.epost.placeholder = e.target.dataset.ex; visa(grund); });
   anmal.addEventListener('submit', e => {
