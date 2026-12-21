@@ -2,6 +2,8 @@ const topp = document.querySelector('.topp'), meny = topp.querySelector('.meny')
 // Esc stänger menyn på smala skärmar, och den ska inte ligga kvar öppen när fönstret blir brett
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && meny.open) { meny.open = false; meny.querySelector('summary').focus(); } });
 matchMedia('(min-width: 1181px)').addEventListener('change', () => { meny.open = false; });
+// Menyn täcker hela skärmen: medan den är öppen går det inte att tabba till sidan bakom
+meny.addEventListener('toggle', () => document.querySelectorAll('main, .natt').forEach(d => d.inert = meny.open));
 // Toppen göms på väg ner och visas på väg upp. Över herons himmel är den genomskinlig, efter den beige som sidan.
 const hero = document.querySelector('.hero, .sida, .huvud');
 const farg = () => topp.classList.toggle('vit', scrollY > hero.offsetHeight - (parseFloat(getComputedStyle(hero, '::before').bottom) || 0) - 60);
@@ -88,7 +90,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const lead = document.querySelector('.lead form');
 lead?.addEventListener('submit', e => { e.preventDefault(); lead.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; lead.reset(); });
 // Loggbandet: en kopia av listan efter originalet, så att bandet rullar utan glapp. Skärmläsare hör bara originalet.
-document.querySelectorAll('.loggband').forEach(b => { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', ''); b.append(k); });
+document.querySelectorAll('.loggband').forEach(b => { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', 'true'); b.append(k); });
 // På pekskärm går bandet med skript i stället för CSS, så att det kan dras åt båda hållen med fingret. Efter ett svep glider det ut och går sedan tillbaka till sin takt.
 const band = document.querySelector('.loggband');
 if (band && matchMedia('(pointer: coarse)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -126,7 +128,7 @@ document.querySelectorAll('.hero .kort, .vagar .lista').forEach(rad => {
   });
   const markera = () => {
     const i = rad.scrollLeft >= rad.scrollWidth - rad.clientWidth - 2 ? kort.length - 1 : Math.round(rad.scrollLeft / steg());
-    knappar.forEach((b, j) => b.toggleAttribute('aria-current', j === i));
+    knappar.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   };
   rad.addEventListener('scroll', markera, { passive: true });
   rad.after(prickar); markera();
