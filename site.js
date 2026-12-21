@@ -36,7 +36,7 @@ const nar = (delar, val) => {
 nar([document.querySelector('.scen')], { rootMargin: '0px 0px -200px' });
 // Bara det som ligger under skärmkanten väntar, så att inget som redan syns försvinner
 const under = urval => [...document.querySelectorAll(urval)].filter(d => d.getBoundingClientRect().top > innerHeight && (d.classList.add('vantar'), true));
-nar(under('.lag > *, .delad > div > *, .delad > img, .anmal .in > *, .fragor .in > *, .text > *, .puffar a, .lead .in > *, .loggor, .lista li, .bild, .senaste li'));
+nar(under('.lag > *, .delad > div > *, .delad > img, .anmal .in > *, .fragor .in > *, .text > *, .lead .in > *, .loggor, .lista li, .bild, .senaste li'));
 // Exemplet i e-postfältet följer valet. Skiss: formuläret skickar inget än.
 const anmal = document.querySelector('.anmal form');
 if (anmal) {
@@ -93,8 +93,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // E-postuppmaningen på undersidorna. Skiss: skickar inget än.
 const lead = document.querySelector('.lead form');
 lead?.addEventListener('submit', e => { e.preventDefault(); lead.querySelector('small').textContent = 'Tack! Vi hör av oss inom kort.'; lead.reset(); });
-// Loggbandet: en kopia av listan efter originalet, så att bandet rullar utan glapp. Skärmläsare hör bara originalet.
-document.querySelectorAll('.loggband').forEach(b => { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', 'true'); b.append(k); });
+// Loggbandet: kopior av listan efter originalet tills bandet är fullt en lista bortom kanten, så att det rullar utan glapp även på breda skärmar. Skärmläsare hör bara originalet.
+// Bandet står still när det inte syns (klassen av).
+document.querySelectorAll('.loggband').forEach(b => {
+  const fyll = () => { const w = b.firstElementChild.offsetWidth; while (w && b.children.length * w < b.clientWidth + w) { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', 'true'); b.append(k); } };
+  fyll(); addEventListener('resize', fyll);
+  new IntersectionObserver(([e]) => b.classList.toggle('av', !e.isIntersecting)).observe(b);
+});
 // På pekskärm går bandet med skript i stället för CSS, så att det kan dras åt båda hållen med fingret. Efter ett svep glider det ut och går sedan tillbaka till sin takt.
 const band = document.querySelector('.loggband');
 if (band && matchMedia('(pointer: coarse)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -104,6 +109,7 @@ if (band && matchMedia('(pointer: coarse)').matches && !matchMedia('(prefers-red
   const steg = t => {
     const dt = Math.min(t - (forra || t), 50), w = listor[0].offsetWidth, takt = -w / 40000; // en lista på 40 s, som i CSS
     forra = t;
+    if (band.classList.contains('av')) return requestAnimationFrame(steg);
     if (!drar) { fart += (takt - fart) * Math.min(1, dt / 600); x += fart * dt; }
     x = ((x % w) - w) % w; // alltid inom en lista, så att kopian fyller på
     listor.forEach(l => l.style.translate = `${x}px 0`);
