@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Lösenordsspärr: sidan är inte publicerad än. Utan upplåsning i den här webbläsaren skickas besökaren till losenord.html. -->
-<script>if (localStorage.getItem("las") !== "oppen") location.replace("losenord.html?till=" + encodeURIComponent(location.pathname.split("/").pop() + location.hash))</script>
+<!-- Lösenordsspärr: sidan är inte publicerad än. Utan upplåsning i den här webbläsaren ligger sidan suddig bakom en lösenordsruta (site.js). -->
+<script>if (localStorage.getItem("las") !== "oppen") document.documentElement.classList.add("last")</script>
 <meta name="robots" content="noindex">
 <title>Så förvarar du elcykelns batteri säkert i vinter</title>
 <meta name="description" content="Kyla, laddning och förvaring: så tar du hand om elcykelns batteri under vintern och minskar risken för brand.">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <link rel="preload" href="fonts/uni-sans-heavy.woff2" as="font" type="font/woff2" crossorigin>
 <!-- ?v= ändras när style.css eller site.js ändras, så att webbläsare hämtar de nya filerna i stället för en gammal kopia -->
-<link rel="stylesheet" href="style.css?v=20261221g">
+<link rel="stylesheet" href="style.css?v=20261221i">
 </head>
 <body>
 <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
@@ -176,7 +176,7 @@
   </footer>
 </div>
 
-<script src="site.js?v=20261221c"></script>
+<script src="site.js?v=20261221f"></script>
 <script>
 // Delningslänkarna får sidans egen adress
 for (const a of document.querySelectorAll('[data-dela]')) a.href = a.dataset.dela + encodeURIComponent(location.href);

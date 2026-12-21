@@ -1,3 +1,31 @@
+// Lösenordsspärr: sidor som inte är publicerade än (html har klassen last) visar en ruta som inte går att stänga utan rätt lösenord.
+// Det är ett hinder för nyfikna, inget riktigt skydd: lösenordet står här och sidan går att läsa i källkoden.
+if (document.documentElement.classList.contains('last')) {
+  const d = document.createElement('dialog');
+  d.className = 'sparr';
+  d.setAttribute('aria-labelledby', 'sparr-rubrik');
+  d.innerHTML = `<form>
+    <p class="ovan">Under uppbyggnad</p>
+    <h2 id="sparr-rubrik">Den här sidan är inte klar än</h2>
+    <p>Vi bygger fortfarande den här sidan. Har du fått ett lösenord kan du se den redan nu.</p>
+    <label for="sparr-losen">Lösenord</label>
+    <input id="sparr-losen" type="password" autocomplete="current-password" aria-describedby="sparr-fel" required>
+    <small id="sparr-fel" role="alert"></small>
+    <button class="btn">Visa sidan</button>
+    <a class="tillbaka" href="./">Till startsidan</a>
+  </form>`;
+  document.body.append(d);
+  d.addEventListener('cancel', e => e.preventDefault()); // Esc stänger inte rutan
+  const f = d.querySelector('form'), losen = f.querySelector('input');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (losen.value !== 'welcom') { losen.setAttribute('aria-invalid', 'true'); f.querySelector('small').textContent = 'Fel lösenord. Försök igen.'; losen.select(); return; }
+    localStorage.setItem('las', 'oppen');
+    document.documentElement.classList.remove('last');
+    d.close(); d.remove();
+  });
+  d.showModal();
+}
 const topp = document.querySelector('.topp'), meny = topp.querySelector('.meny');
 // Esc stänger menyn på smala skärmar, och den ska inte ligga kvar öppen när fönstret blir brett
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && meny.open) { meny.open = false; meny.querySelector('summary').focus(); } });
@@ -36,7 +64,7 @@ const nar = (delar, val) => {
 nar([document.querySelector('.scen')], { rootMargin: '0px 0px -200px' });
 // Bara det som ligger under skärmkanten väntar, så att inget som redan syns försvinner
 const under = urval => [...document.querySelectorAll(urval)].filter(d => d.getBoundingClientRect().top > innerHeight && (d.classList.add('vantar'), true));
-nar(under('.lag > *, .delad > div > *, .delad > img, .anmal .in > *, .fragor .in > *, .text > *, .lead .in > *, .loggor, .lista li, .bild, .senaste li'));
+nar(under('.lag > *, .delad > div > *, .delad > img, .anmal .in > *, .fragor .in > *, .text > *, .puffar a, .lead .in > *, .loggor, .lista li, .bild, .senaste li'));
 // Exemplet i e-postfältet följer valet. Skiss: formuläret skickar inget än.
 const anmal = document.querySelector('.anmal form');
 if (anmal) {
@@ -96,7 +124,13 @@ lead?.addEventListener('submit', e => { e.preventDefault(); lead.querySelector('
 // Loggbandet: kopior av listan efter originalet tills bandet är fullt en lista bortom kanten, så att det rullar utan glapp även på breda skärmar. Skärmläsare hör bara originalet.
 // Bandet står still när det inte syns (klassen av).
 document.querySelectorAll('.loggband').forEach(b => {
-  const fyll = () => { const w = b.firstElementChild.offsetWidth; while (w && b.children.length * w < b.clientWidth + w) { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', 'true'); b.append(k); } };
+  const fyll = () => {
+    const w = b.firstElementChild.offsetWidth;
+    while (w && b.children.length * w < b.clientWidth + w) { const k = b.firstElementChild.cloneNode(true); k.setAttribute('aria-hidden', 'true'); b.append(k); }
+    // Nya kopior börjar sin animation från noll en bildruta senare: när alla har startat ställs de i takt med originalet, annars hoppar bandet
+    const anim = [...b.children].flatMap(l => l.getAnimations());
+    Promise.all(anim.map(a => a.ready)).then(() => { const t = anim[0]?.currentTime; anim.forEach(a => a.currentTime = t); });
+  };
   fyll(); addEventListener('resize', fyll);
   new IntersectionObserver(([e]) => b.classList.toggle('av', !e.isIntersecting)).observe(b);
 });
@@ -104,15 +138,14 @@ document.querySelectorAll('.loggband').forEach(b => {
 const band = document.querySelector('.loggband');
 if (band && matchMedia('(pointer: coarse)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   band.classList.add('dra');
-  const listor = [...band.children];
   let x = 0, fart = 0, drar = null, forra = 0;
   const steg = t => {
-    const dt = Math.min(t - (forra || t), 50), w = listor[0].offsetWidth, takt = -w / 40000; // en lista på 40 s, som i CSS
+    const dt = Math.min(t - (forra || t), 50), w = band.firstElementChild.offsetWidth, takt = -w / 40000; // en lista på 40 s, som i CSS
     forra = t;
     if (band.classList.contains('av')) return requestAnimationFrame(steg);
     if (!drar) { fart += (takt - fart) * Math.min(1, dt / 600); x += fart * dt; }
     x = ((x % w) - w) % w; // alltid inom en lista, så att kopian fyller på
-    listor.forEach(l => l.style.translate = `${x}px 0`);
+    [...band.children].forEach(l => l.style.translate = `${x}px 0`);
     requestAnimationFrame(steg);
   };
   band.addEventListener('pointerdown', e => { drar = { x: e.clientX, t: e.timeStamp }; band.setPointerCapture(e.pointerId); });

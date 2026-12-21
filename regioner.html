@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Lösenordsspärr: sidan är inte publicerad än. Utan upplåsning i den här webbläsaren skickas besökaren till losenord.html. -->
-<script>if (localStorage.getItem("las") !== "oppen") location.replace("losenord.html?till=" + encodeURIComponent(location.pathname.split("/").pop() + location.hash))</script>
+<!-- Lösenordsspärr: sidan är inte publicerad än. Utan upplåsning i den här webbläsaren ligger sidan suddig bakom en lösenordsruta (site.js). -->
+<script>if (localStorage.getItem("las") !== "oppen") document.documentElement.classList.add("last")</script>
 <meta name="robots" content="noindex">
 <title>Batteriberedskap för regioner</title>
 <meta name="description" content="Från 2027 ska kommuner och regioner säkra energin till sin samhällsviktiga verksamhet. Så upphandlar ni energilagring som håller.">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <link rel="preload" href="fonts/uni-sans-heavy.woff2" as="font" type="font/woff2" crossorigin>
 <!-- ?v= ändras när style.css eller site.js ändras, så att webbläsare hämtar de nya filerna i stället för en gammal kopia -->
-<link rel="stylesheet" href="style.css?v=20261221g">
+<link rel="stylesheet" href="style.css?v=20261221i">
 </head>
 <body>
 <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
@@ -150,6 +150,26 @@
     </div>
   </section>
 
+  <nav class="puffar in" aria-labelledby="fler">
+    <h2 id="fler">Beredskap för fler</h2>
+    <a href="kommuner.html">
+      <div>
+        <h3>Batteriberedskap för kommuner</h3>
+        <p>Reservkraft för vård, omsorg, vatten och avlopp.</p>
+        <span class="mer">Läs mer</span>
+      </div>
+      <img src="img/sida-hero-kommuner.webp" style="--x: 50%" width="1200" height="800" alt="" loading="lazy">
+    </a>
+    <a href="foretag.html">
+      <div>
+        <h3>Batteriberedskap för företag</h3>
+        <p>Energilager och brandskydd som håller verksamheten igång.</p>
+        <span class="mer">Läs mer</span>
+      </div>
+      <img src="img/sida-hero-foretag.webp" style="--x: 85%" width="1690" height="800" alt="" loading="lazy">
+    </a>
+  </nav>
+
 </main>
 
 <!-- Natten: himlen bakom sidfoten -->
@@ -188,6 +208,6 @@
   </footer>
 </div>
 
-<script src="site.js?v=20261221c"></script>
+<script src="site.js?v=20261221f"></script>
 </body>
 </html>
