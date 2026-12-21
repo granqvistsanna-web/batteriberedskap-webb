@@ -599,6 +599,7 @@ html:has(.meny[open]) { overflow: hidden; }
 }
 @media (max-width: 600px) {
   :root { --luft: 80px; }
+  .fot ul { grid-template: none / none; grid-auto-flow: row; } /* en spalt: Privatpersoner + Om batteriberedskap får inte plats bredvid varandra */
   /* Heron: ett stort kort i taget i en rad man sveper i, nästa kort tittar fram i kanten. Plattan slutar mitt på korten (82 % av bredden, 4:5). */
   .hero { --korthojd: calc((100cqw - 2 * var(--marginal)) * .82 * 5 / 4); padding-top: 144px; }
   .kort { display: flex; gap: 12px; width: auto; margin-top: 64px; padding: 0 var(--marginal) 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marginal); scrollbar-width: none; }
