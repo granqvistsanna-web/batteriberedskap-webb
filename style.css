@@ -305,6 +305,8 @@ html:has(.meny[open]) { overflow: hidden; }
 .text h3 + * { margin-top: 8px; }
 .text > ul { padding-left: 1.25em; list-style: "–  "; } /* en riktig markör: med list-style: none slutar Safari läsa upp den som en lista */
 .text > ul li + li { margin-top: 8px; }
+.text .mer { display: inline; padding-block: 12px; line-height: 1.3; } /* lång länk som bryts: pilen följer sista ordet i stället för att hamna i kanten */
+.text .mer::after { display: inline-block; margin-left: 10px; vertical-align: middle; }
 
 .band { width: 100%; height: auto; aspect-ratio: 1690 / 581; object-fit: cover; }
 
